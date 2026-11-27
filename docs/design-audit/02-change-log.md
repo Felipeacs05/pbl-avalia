@@ -153,3 +153,20 @@ FICHA DE IMPACTO #8
 9. Risco e reversão: commit isolado [visual-only] na branch design/desktop-redesign, reversível via git revert.
 ```
 
+## FASE 3 — Autenticação (`N1` Login e `N2` Cadastro)
+
+```
+FICHA DE IMPACTO #9
+1. Ponto do projeto que será manipulado: frontend/src/app/page.tsx, frontend/src/components/features/auth/LoginAuth.tsx, frontend/src/app/register/page.tsx, frontend/src/components/features/auth/RegisterAuth.tsx
+2. O que exatamente muda:
+   - page.tsx (N1 Login) e register/page.tsx (N2 Register): em lg:, layout dividido em grid 44%/1fr com painel esquerdo decorativo da marca (quadrado 88 px raio 25 bg-primary + capelo + "Avalia" 64/700, aria-hidden="true") e coluna direita centralizada (max-w 440 px úteis + padding 40 px) com marca pequena (32 px + "Avalia" 20/700) e <h1> 32/700 alinhado à esquerda (mantendo os textos reais "Acessar Conta" e "Criar Nova Conta").
+   - LoginAuth.tsx e RegisterAuth.tsx: em lg:, campos altura 48 px bg-bg padding 0 14 px texto 15 px, rótulos 14/600, gap 18 px, botão submit pílula 48 px, link de rodapé accent bold; no Register, gap 16 px nas 2 colunas de senha e modificadores lg:file:* no <input type="file"> nativo (sem alterar texto nativo do navegador).
+3. Baseado em quê (evidência): before/login__desktop__default.png e before/register__desktop__default.png (cartão estreito solto sem marca "Avalia") + artboards N1 e N2 + Seções 5 e 6 (N1/N2).
+4. Origem: problemas relatados #1 e #3 ("Avalia" ausente no login/cadastro) + especificação artboards N1 e N2
+5. Zona: VERDE e VERDE COM RESSALVA (acréscimo apenas de decoração visual hidden lg:flex da marca)
+6. É APENAS VISUAL? sim
+7. O que NÃO muda: useAuth, useRegistration, handleSubmit, validações, inputs/ids/labels, textos existentes ("Acessar Conta", "Criar Nova Conta", "Entrar", "Cadastrar", "Esqueci minha senha"), links, toasts, roles e 0 pixels abaixo de lg.
+8. Verificação: npx eslint src tests + npx tsc --noEmit + npm run build + Vitest (144/144) + git diff --name-only.
+9. Risco e reversão: commit isolado [visual-only] na branch design/desktop-redesign, reversível via git revert.
+```
+

@@ -20,7 +20,7 @@ export function LoginAuth() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 w-full max-w-sm">
+    <form onSubmit={handleSubmit} className="space-y-4 w-full max-w-sm lg:max-w-none lg:space-y-[18px]">
       {/* Exibe a mensagem de erro vermelha se a autenticação falhar */}
       {error && (
         <div role="alert" className="p-3 text-xs font-semibold text-on-danger-container bg-danger-container rounded-xl border border-danger/40">
@@ -29,7 +29,7 @@ export function LoginAuth() {
       )}
 
       <div>
-        <label htmlFor="email" className="block text-sm font-medium text-on-surface mb-1">E-mail</label>
+        <label htmlFor="email" className="block text-sm font-medium lg:font-semibold text-on-surface mb-1 lg:mb-1.5">E-mail</label>
         <input
           id="email"
           type="email"
@@ -38,12 +38,12 @@ export function LoginAuth() {
           required
           placeholder="seu@email.com"
           disabled={isLoading}
-          className="w-full min-h-11 p-3 border border-outline-strong bg-surface-high rounded-xl focus:outline-none focus:ring-2 focus:ring-accent text-on-surface placeholder:text-on-surface-variant disabled:opacity-60"
+          className="w-full min-h-11 lg:h-12 lg:min-h-12 p-3 lg:px-3.5 lg:py-0 border border-outline-strong bg-surface-high lg:bg-bg rounded-xl focus:outline-none focus:ring-2 focus:ring-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent text-on-surface lg:text-[15px] placeholder:text-on-surface-variant disabled:opacity-60"
         />
       </div>
 
       <div>
-        <label htmlFor="password" className="block text-sm font-medium text-on-surface mb-1">Senha</label>
+        <label htmlFor="password" className="block text-sm font-medium lg:font-semibold text-on-surface mb-1 lg:mb-1.5">Senha</label>
         <input
           id="password"
           type="password"
@@ -52,22 +52,27 @@ export function LoginAuth() {
           required
           placeholder="••••••••"
           disabled={isLoading}
-          className="w-full min-h-11 p-3 border border-outline-strong bg-surface-high rounded-xl focus:outline-none focus:ring-2 focus:ring-accent text-on-surface placeholder:text-on-surface-variant disabled:opacity-60"
+          className="w-full min-h-11 lg:h-12 lg:min-h-12 p-3 lg:px-3.5 lg:py-0 border border-outline-strong bg-surface-high lg:bg-bg rounded-xl focus:outline-none focus:ring-2 focus:ring-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent text-on-surface lg:text-[15px] placeholder:text-on-surface-variant disabled:opacity-60"
         />
       </div>
 
       <div className="text-right -mt-2">
-        <Link href="/forgot-password" className="text-xs font-semibold text-accent hover:underline">
+        <Link href="/forgot-password" className="text-xs font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded">
           Esqueci minha senha
         </Link>
       </div>
 
-      <LoginButton text={isLoading ? "Entrando..." : "Entrar"} type="submit" disabled={isLoading} />
+      <LoginButton
+        text={isLoading ? "Entrando..." : "Entrar"}
+        type="submit"
+        disabled={isLoading}
+        className="lg:h-12 lg:min-h-12 lg:py-0 lg:px-6 lg:rounded-full lg:text-[15px]"
+      />
 
       <div className="text-center pt-2">
         <p className="text-sm text-on-surface-variant">
           Não tem uma conta?{" "}
-          <Link href="/register" className="font-semibold text-accent hover:underline">
+          <Link href="/register" className="font-semibold lg:font-bold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded">
             Cadastre-se
           </Link>
         </p>
