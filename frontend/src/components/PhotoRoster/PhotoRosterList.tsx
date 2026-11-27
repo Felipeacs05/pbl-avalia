@@ -59,21 +59,21 @@ export function PhotoRosterList({ roomId }: PhotoRosterListProps) {
   };
 
   return (
-    <div className="w-full max-w-5xl mx-auto flex flex-col items-center">
+    <div className="w-full max-w-5xl lg:max-w-none mx-auto flex flex-col items-center lg:items-start">
       {/* 1. Destaque Central: Título "Carômetro" (informativo, sem formato de pílula/botão) */}
-      <div className="w-full mb-6 sm:mb-8 text-center">
-        <h2 className="text-2xl sm:text-3xl font-bold text-on-surface tracking-tight">
+      <div className="w-full mb-6 sm:mb-8 lg:mb-6 text-center lg:text-left">
+        <h2 className="text-2xl sm:text-3xl lg:text-[32px] lg:leading-[1.15] font-bold text-on-surface tracking-tight">
           Carômetro
         </h2>
       </div>
 
       {/* 2. Conteúdo / Lista de Alunos */}
       {isLoading ? (
-        <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+        <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-3.5 sm:gap-4 lg:gap-5">
           {[1, 2, 3].map((n) => (
             <div
               key={n}
-              className="w-full h-16 bg-surface-high/80 rounded-full animate-pulse"
+              className="w-full h-16 lg:h-44 bg-surface-high/80 rounded-full lg:rounded-[20px] animate-pulse"
             />
           ))}
         </div>
@@ -100,8 +100,8 @@ export function PhotoRosterList({ roomId }: PhotoRosterListProps) {
           </p>
         </div>
       ) : (
-        /* Responsividade: Mobile 1 coluna | Desktop Grid 2 a 3 colunas */
-        <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+        /* Responsividade: Mobile 1 coluna | Tablet 2 colunas | Desktop auto-fill 220px */
+        <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-3.5 sm:gap-4 lg:gap-5">
           {students.map((student) => (
             <StudentCard
               key={student.id}

@@ -14,10 +14,10 @@ export function ProfilePanel() {
   const password = useChangePassword();
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-6 lg:space-y-0 lg:grid lg:grid-cols-2 lg:gap-6 lg:items-start">
       <ThemeSelector />
 
-      <section className="bg-surface border border-outline p-5 sm:p-6 rounded-3xl shadow-sm">
+      <section className="bg-surface border border-outline p-5 sm:p-6 lg:p-6 rounded-3xl lg:rounded-[20px] shadow-sm">
         <h2 className="text-lg font-bold text-on-surface mb-4">Dados do perfil</h2>
         <ProfileForm
           key={profile.email || "anonymous"}
@@ -31,7 +31,7 @@ export function ProfilePanel() {
         />
       </section>
 
-      <section className="bg-surface border border-outline p-5 sm:p-6 rounded-3xl shadow-sm">
+      <section className="bg-surface border border-outline p-5 sm:p-6 lg:p-6 rounded-3xl lg:rounded-[20px] shadow-sm">
         <h2 className="text-lg font-bold text-on-surface mb-4">Alterar senha</h2>
         <ChangePasswordForm
           isSubmitting={password.isSubmitting}

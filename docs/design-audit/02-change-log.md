@@ -188,3 +188,27 @@ FICHA DE IMPACTO #10
 9. Risco e reversão: commit isolado [visual-only] na branch design/desktop-redesign, reversível via git revert.
 ```
 
+
+
+## FASE 5 — Telas Internas (`N5`, `N6`, `N7`, `N8` e `N9`)
+
+```
+FICHA DE IMPACTO #11
+1. Ponto do projeto que será manipulado:
+   - N5/N7: frontend/src/app/teacher-rooms/[id]/disciplines/page.tsx, components/PhotoRoster/PhotoRosterList.tsx, StudentCard.tsx
+   - N6: frontend/src/app/teacher-rooms/[id]/problems/[problemId]/page.tsx
+   - N8: frontend/src/app/student-rooms/[id]/page.tsx
+   - N9: frontend/src/app/profile/page.tsx, components/features/profile/ProfilePanel.tsx, ProfileForm.tsx, ProfilePhotoUpload.tsx, ChangePasswordForm.tsx, ThemeSelector.tsx
+2. O que exatamente muda:
+   - N5 (teacher-disciplines) & N7 (teacher-carometro): sidebar desktopOnly 264 px (BottomTabBar), cabeçalho 64 px com chip retangular lg:rounded-lg e compartilhar circular tonal, abas de topo 48 px (DisciplineTabBar desktopMode="top-tabs"), banner colorido via getRoomHueLgBgClass, layout em 2 colunas (minmax(0,1fr) 340px a partir de 1100 px úteis, colapsando para 1 coluna abaixo) com botão "+ Novo Problema" em DOM único (fixed bottom-[80px] abaixo de lg, lg:static no topo da coluna direita), "Ver Relatório Final da Turma" outline pílula 48 px e ReportExportPanel desktopSidebar; no Carômetro (N7), título 32/700 à esquerda, grade auto-fill minmax(220px,1fr) gap-5 e StudentCard vertical centralizado com avatar 80 px, nome completo com quebra de linha (sem truncar) e botão remover 44×44 no canto superior direito.
+   - N6 (teacher-problem): sidebar desktopOnly 264 px, ProblemDetailsHeader desktopShell (sem abas), ramo mobile (md:hidden) 100% intocado, ramo md/desktop transformado apenas em lg: com banner colorido full-width no topo, PastSessionsList à esquerda e painel 340 px à direita contendo "Iniciar Sessão" (primário pílula 48 px sem ícone), ReleaseEvaluationButton (desktopOutline), "Enviar Feedback", "Extrair Relatório do Problema" e "Critérios e Pesos" (outline pílula 48 px sem ícone).
+   - N8 (student-room-detail): sidebar desktopOnly 264 px (Aluno ativo), ProblemDetailsHeader desktopShell, ramo mobile 100% intocado, ramo md/desktop transformado apenas em lg: com banner colorido full-width (preservando nome e descrição), lista "Problemas" à esquerda com cards lg:rounded-[20px] e chevron circular 44 px, e botão "Sair da Sala" outline de perigo (lg:border-danger-outline lg:text-danger lg:rounded-full) na coluna direita.
+   - N9 (profile): sidebar 264 px (Perfil ativo), cabeçalho 64 px em lg: reutilizando HeaderBackButton (router.back()) + <h1> "Meu perfil" movido em DOM único (sem compartilhar), grade em 2 colunas iguais em lg: para "Dados do perfil" (avatar 96 px ao lado da pílula tonal "Alterar foto de perfil" + dica, inputs 48 px bg-bg, e-mail desabilitado surface-high, botão Salvar pílula 48 px) e "Alterar senha" (inputs 48 px bg-bg, botão pílula 48 px), mantendo ThemeSelector compacto em lg:col-span-2.
+3. Baseado em quê (evidência): before/teacher-disciplines__desktop__default.png (barra inferior cobrindo exportação), before/teacher-problem__desktop__default.png (header flutuante e colunas invertidas), before/teacher-carometro__desktop__default.png (nomes truncados e barra inferior), before/student-room-detail__desktop__default.png (header flutuante sem sidebar), before/profile__desktop__default.png (coluna estreita sem botão voltar) + artboards N5–N9 + Seções 4, 5 e 6.
+4. Origem: problemas relatados #1, #2, #3, #4, #5 + especificação artboards N5, N6, N7, N8 e N9
+5. Zona: VERDE e VERDE COM RESSALVA (reordenação visual/wrapper lg:, reuso de HeaderBackButton e BottomTabBar desktopOnly sem alterar comportamento/handlers)
+6. É APENAS VISUAL? sim
+7. O que NÃO muda: hooks, services, tipos, rotas, modais, handlers, textos existentes, aria-labels/roles/data-testids de testes, ramo mobile md:hidden, telas fora de escopo e 0 pixels abaixo de lg (390×844 e 768×1024).
+8. Verificação: npx eslint src tests + npx tsc --noEmit + npm run build + Vitest (144/144) + git diff --name-only.
+9. Risco e reversão: commit isolado [visual-only] na branch design/desktop-redesign, reversível via git revert.
+```

@@ -12,7 +12,7 @@ interface ChangePasswordFormProps {
 }
 
 const inputClassName =
-  "w-full min-h-11 p-3 bg-surface-high border border-outline-strong rounded-xl focus:outline-none focus:ring-2 focus:ring-accent text-on-surface placeholder:text-on-surface-variant disabled:opacity-60";
+  "w-full min-h-11 lg:h-12 lg:min-h-12 p-3 lg:px-3.5 lg:py-0 bg-surface-high lg:bg-bg border border-outline-strong rounded-xl focus:outline-none focus:ring-2 focus:ring-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent text-on-surface lg:text-[15px] placeholder:text-on-surface-variant disabled:opacity-60";
 
 // A troca exige a senha atual (confirmação da senha anterior, pela US)
 export function ChangePasswordForm({ isSubmitting = false, successMessage, error, onSubmit }: ChangePasswordFormProps) {
@@ -39,7 +39,7 @@ export function ChangePasswordForm({ isSubmitting = false, successMessage, error
       )}
 
       <div>
-        <label htmlFor="current-password" className="block text-sm font-medium text-on-surface mb-1">Senha atual</label>
+        <label htmlFor="current-password" className="block text-sm font-medium lg:font-semibold text-on-surface mb-1 lg:mb-1.5">Senha atual</label>
         <input
           id="current-password"
           type="password"
@@ -52,7 +52,7 @@ export function ChangePasswordForm({ isSubmitting = false, successMessage, error
       </div>
 
       <div>
-        <label htmlFor="new-password" className="block text-sm font-medium text-on-surface mb-1">Nova senha</label>
+        <label htmlFor="new-password" className="block text-sm font-medium lg:font-semibold text-on-surface mb-1 lg:mb-1.5">Nova senha</label>
         <input
           id="new-password"
           type="password"
@@ -64,7 +64,12 @@ export function ChangePasswordForm({ isSubmitting = false, successMessage, error
         />
       </div>
 
-      <LoginButton text="Alterar senha" type="submit" disabled={isSubmitting} />
+      <LoginButton
+        text="Alterar senha"
+        type="submit"
+        disabled={isSubmitting}
+        className="lg:h-12 lg:min-h-12 lg:py-0 lg:px-6 lg:rounded-full lg:text-[15px]"
+      />
     </form>
   );
 }
