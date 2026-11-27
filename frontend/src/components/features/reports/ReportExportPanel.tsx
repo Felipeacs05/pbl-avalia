@@ -12,6 +12,7 @@ export interface ReportExportPanelProps {
   title?: string;
   description?: string;
   className?: string;
+  desktopSidebar?: boolean;
 }
 
 function getDefaultScopeHeading(scope: ReportScope): {
@@ -45,6 +46,7 @@ export function ReportExportPanel({
   title,
   description,
   className = "",
+  desktopSidebar = false,
 }: ReportExportPanelProps) {
   const { isGenerating, error, isSuccess, exportReport } =
     useReportExport(scope);
@@ -53,21 +55,41 @@ export function ReportExportPanel({
   return (
     <section
       aria-label={title ?? defaults.title}
-      className={`w-full bg-surface border border-outline rounded-3xl p-5 sm:p-6 shadow-xs flex flex-col gap-4 ${className}`}
+      className={`w-full bg-surface border border-outline rounded-3xl p-5 sm:p-6 shadow-xs flex flex-col gap-4 ${
+        desktopSidebar ? "lg:rounded-[20px] lg:p-5 lg:gap-3.5" : ""
+      } ${className}`}
     >
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div className="flex items-start sm:items-center gap-3.5">
+      <div
+        className={`flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 ${
+          desktopSidebar ? "lg:flex-col lg:items-start" : ""
+        }`}
+      >
+        <div
+          className={`flex items-start sm:items-center gap-3.5 ${
+            desktopSidebar ? "lg:items-start lg:gap-3.5" : ""
+          }`}
+        >
           <div
             aria-hidden="true"
-            className="w-11 h-11 rounded-2xl bg-primary-container text-on-primary-container flex items-center justify-center shrink-0"
+            className={`w-11 h-11 rounded-2xl bg-primary-container text-on-primary-container flex items-center justify-center shrink-0 ${
+              desktopSidebar ? "lg:w-12 lg:h-12 lg:rounded-[14px]" : ""
+            }`}
           >
             <Download size={20} aria-hidden="true" />
           </div>
           <div className="flex flex-col">
-            <h2 className="text-base sm:text-lg font-bold text-on-surface leading-snug">
+            <h2
+              className={`text-base sm:text-lg font-bold text-on-surface leading-snug ${
+                desktopSidebar ? "lg:text-base" : ""
+              }`}
+            >
               {title ?? defaults.title}
             </h2>
-            <p className="text-xs sm:text-sm text-on-surface-variant mt-0.5 leading-relaxed">
+            <p
+              className={`text-xs sm:text-sm text-on-surface-variant mt-0.5 leading-relaxed ${
+                desktopSidebar ? "lg:text-sm lg:mt-1" : ""
+              }`}
+            >
               {description ?? defaults.description}
             </p>
           </div>
@@ -86,6 +108,7 @@ export function ReportExportPanel({
         isGenerating={isGenerating}
         error={error}
         variant="panel"
+        desktopSidebar={desktopSidebar}
       />
     </section>
   );

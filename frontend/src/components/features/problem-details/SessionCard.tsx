@@ -43,16 +43,16 @@ export function SessionCard({
       }}
       aria-label={`Sessão ${session.displayDate} - ${session.statusLabel}`}
       data-testid={`past-session-card-${session.id}`}
-      className={`w-full text-left bg-surface border border-outline border-l-4 ${accentClass} text-on-surface rounded-3xl p-5 shadow-sm transition-all hover:bg-surface-high hover:border-outline-strong active:scale-[0.99] cursor-pointer group`}
+      className={`w-full text-left bg-surface border border-outline border-l-4 ${accentClass} text-on-surface rounded-3xl lg:rounded-[20px] p-5 lg:px-6 lg:py-5 shadow-sm transition-all hover:bg-surface-high hover:border-outline-strong active:scale-[0.99] cursor-pointer group lg:flex lg:items-center lg:gap-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`}
     >
       {/* Top row: Date + Status chip */}
-      <div className="flex items-center justify-between gap-3 mb-4">
-        <p className="text-3xl font-bold tracking-tight text-on-surface tabular-nums">
+      <div className="flex items-center justify-between gap-3 mb-4 lg:mb-0 lg:justify-start lg:gap-4 lg:flex-1">
+        <p className="text-3xl lg:text-[32px] lg:leading-none font-bold tracking-tight text-on-surface tabular-nums">
           {session.displayDate}
         </p>
 
         <span
-          className={`text-xs font-semibold px-3 py-1 rounded-xl border shrink-0 ${
+          className={`text-xs font-semibold px-3 py-1 rounded-xl lg:rounded-lg border lg:border-0 shrink-0 ${
             isInProgress
               ? "bg-success-container text-on-success-container border-success/40"
               : "bg-surface-high text-on-surface-variant border-outline"
@@ -63,10 +63,10 @@ export function SessionCard({
       </div>
 
       {/* Divider */}
-      <div className="w-full h-px bg-outline/70 mb-3.5" />
+      <div className="w-full h-px bg-outline/70 mb-3.5 lg:hidden" />
 
       {/* Footer actions */}
-      <div className="flex items-center justify-end gap-2">
+      <div className="flex items-center justify-end gap-2 lg:shrink-0">
           {onEvaluate && (
             <button
               type="button"
@@ -76,7 +76,7 @@ export function SessionCard({
               }}
               aria-label={`Avaliar alunos da sessão ${session.displayDate}`}
               title="Avaliar alunos"
-              className="min-w-11 min-h-11 w-11 h-11 rounded-2xl bg-surface-high border border-outline flex items-center justify-center text-on-surface hover:bg-primary-container hover:text-accent active:scale-95 transition-colors cursor-pointer"
+              className="min-w-11 min-h-11 w-11 h-11 rounded-2xl lg:rounded-full bg-surface-high lg:bg-primary-container border border-outline lg:border-0 flex items-center justify-center text-on-surface lg:text-on-primary-container hover:bg-primary-container hover:text-accent lg:hover:brightness-110 active:scale-95 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <ClipboardCheck size={18} aria-hidden="true" />
             </button>
@@ -90,12 +90,12 @@ export function SessionCard({
               }}
               aria-label={`Extrair relatório da sessão ${session.displayDate}`}
               title="Extrair relatório da sessão"
-              className="min-w-11 min-h-11 w-11 h-11 rounded-2xl bg-surface-high border border-outline flex items-center justify-center text-on-surface hover:bg-primary-container hover:text-accent active:scale-95 transition-colors cursor-pointer"
+              className="min-w-11 min-h-11 w-11 h-11 rounded-2xl lg:rounded-full bg-surface-high lg:bg-primary-container border border-outline lg:border-0 flex items-center justify-center text-on-surface lg:text-on-primary-container hover:bg-primary-container hover:text-accent lg:hover:brightness-110 active:scale-95 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <BarChart3 size={18} aria-hidden="true" />
             </button>
           ) : (
-            <div className="min-w-11 min-h-11 w-11 h-11 rounded-2xl bg-surface-high border border-outline flex items-center justify-center text-on-surface-variant group-hover:text-accent transition-colors">
+            <div className="min-w-11 min-h-11 w-11 h-11 rounded-2xl lg:rounded-full bg-surface-high lg:bg-primary-container border border-outline lg:border-0 flex items-center justify-center text-on-surface-variant lg:text-on-primary-container group-hover:text-accent transition-colors">
               <BarChart3 size={18} aria-hidden="true" />
             </div>
           )}

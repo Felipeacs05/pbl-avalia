@@ -10,6 +10,7 @@ export interface ReportExportActionsProps {
   isGenerating: boolean;
   error: string | null;
   variant?: "panel" | "modal";
+  desktopSidebar?: boolean;
 }
 
 export function ReportExportActions({
@@ -17,6 +18,7 @@ export function ReportExportActions({
   isGenerating,
   error,
   variant = "panel",
+  desktopSidebar = false,
 }: ReportExportActionsProps) {
   const handleSelectFormat = (format: ExportFormat) => {
     if (isGenerating) return;
@@ -51,18 +53,30 @@ export function ReportExportActions({
         </div>
       )}
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
+      <div
+        className={`grid grid-cols-1 sm:grid-cols-2 gap-3 w-full ${
+          desktopSidebar ? "lg:grid-cols-1 lg:gap-3" : ""
+        }`}
+      >
         <button
           type="button"
           disabled={isGenerating}
           onClick={() => handleSelectFormat("PDF")}
           className={
             isModal
-              ? "w-full min-h-[46px] bg-primary hover:bg-primary-hover-hover text-on-primary py-3 px-4 rounded-xl font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              : "w-full min-h-[46px] bg-primary-container hover:bg-primary text-on-primary-container hover:text-on-primary border border-outline-strong py-3 px-4 rounded-xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              ? "w-full min-h-[46px] bg-primary hover:bg-primary-hover text-on-primary py-3 px-4 rounded-xl font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              : `w-full min-h-[46px] bg-primary-container hover:bg-primary text-on-primary-container hover:text-on-primary border border-outline-strong py-3 px-4 rounded-xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                  desktopSidebar
+                    ? "lg:h-12 lg:min-h-12 lg:py-0 lg:px-6 lg:rounded-full lg:text-[15px] lg:border-0 lg:shadow-none lg:hover:bg-primary-container lg:hover:text-on-primary-container lg:hover:brightness-110"
+                    : ""
+                }`
           }
         >
-          <FileText size={18} aria-hidden="true" className="shrink-0" />
+          <FileText
+            size={18}
+            aria-hidden="true"
+            className={`shrink-0 ${desktopSidebar ? "lg:hidden" : ""}`}
+          />
           <span>Exportar Relatório em PDF</span>
         </button>
 
@@ -70,9 +84,17 @@ export function ReportExportActions({
           type="button"
           disabled={isGenerating}
           onClick={() => handleSelectFormat("XLSX")}
-          className="w-full min-h-[46px] bg-surface-high hover:bg-primary-container text-on-surface hover:text-on-primary-container border border-outline-strong py-3 px-4 rounded-xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className={`w-full min-h-[46px] bg-surface-high hover:bg-primary-container text-on-surface hover:text-on-primary-container border border-outline-strong py-3 px-4 rounded-xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+            desktopSidebar
+              ? "lg:h-12 lg:min-h-12 lg:py-0 lg:px-6 lg:rounded-full lg:bg-primary-container lg:text-on-primary-container lg:text-[15px] lg:border-0 lg:shadow-none lg:hover:brightness-110"
+              : ""
+          }`}
         >
-          <FileSpreadsheet size={18} aria-hidden="true" className="shrink-0" />
+          <FileSpreadsheet
+            size={18}
+            aria-hidden="true"
+            className={`shrink-0 ${desktopSidebar ? "lg:hidden" : ""}`}
+          />
           <span>Exportar Planilha (Excel)</span>
         </button>
       </div>

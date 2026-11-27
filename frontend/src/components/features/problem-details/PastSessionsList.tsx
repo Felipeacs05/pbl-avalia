@@ -21,7 +21,7 @@ export function PastSessionsList({
 }: PastSessionsListProps) {
   return (
     <section className="w-full">
-      <h2 className="text-lg font-bold text-on-surface text-center md:text-left mb-4">
+      <h2 className="text-lg font-bold text-on-surface text-center md:text-left mb-4 lg:mb-3.5">
         Sessões Passadas
       </h2>
 

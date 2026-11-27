@@ -5,12 +5,12 @@ interface PrimaryButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   icon?: React.ReactNode;
 }
 
-export function PrimaryButton({ children, icon, ...props }: PrimaryButtonProps) {
+export function PrimaryButton({ children, icon, className = "", ...props }: PrimaryButtonProps) {
   return (
     <button
       {...props}
       type={props.type ?? "button"}
-      className="w-full min-h-11 bg-primary hover:brightness-110 active:scale-[0.99] text-on-primary py-3 px-5 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60 disabled:cursor-not-allowed"
+      className={`w-full min-h-11 bg-primary hover:brightness-110 active:scale-[0.99] text-on-primary py-3 px-5 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60 disabled:cursor-not-allowed ${className}`}
     >
       {icon && <span className="text-lg font-bold">{icon}</span>}
       {children}

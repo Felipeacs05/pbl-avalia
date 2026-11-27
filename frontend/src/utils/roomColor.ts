@@ -26,6 +26,21 @@ export function getRoomHueIndex(key: string): number {
   return (hash >>> 0) % ROOM_HUE_COUNT;
 }
 
+const ROOM_HUE_LG_BG_CLASSES = [
+  "lg:bg-room-0",
+  "lg:bg-room-1",
+  "lg:bg-room-2",
+  "lg:bg-room-3",
+  "lg:bg-room-4",
+  "lg:bg-room-5",
+  "lg:bg-room-6",
+  "lg:bg-room-7",
+] as const;
+
 export function getRoomHueBgClass(codeOrId: string): string {
   return ROOM_HUE_BG_CLASSES[getRoomHueIndex(codeOrId)];
+}
+
+export function getRoomHueLgBgClass(codeOrId: string): string {
+  return ROOM_HUE_LG_BG_CLASSES[getRoomHueIndex(codeOrId)];
 }

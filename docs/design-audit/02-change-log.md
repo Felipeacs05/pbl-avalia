@@ -130,3 +130,26 @@ FICHA DE IMPACTO #7
 9. Risco e reversão: commit isolado [visual-only] na branch design/desktop-redesign, reversível via git revert.
 ```
 
+## FASE 2 — Peças Compartilhadas (Apenas em `lg:` e/ou Opt-in)
+
+```
+FICHA DE IMPACTO #8
+1. Ponto do projeto que será manipulado: frontend/src/utils/roomColor.ts, ui/PrimaryButton.tsx, ui/LoginButton.tsx, ui/IconButton.tsx, disciplines/DisciplineTabBar.tsx, disciplines/DisciplineHeader.tsx, disciplines/ProblemCard.tsx, problem-details/SessionCard.tsx, problem-details/PastSessionsList.tsx, problem-details/ReleaseEvaluationButton.tsx, reports/ReportExportPanel.tsx, reports/ReportExportActions.tsx
+2. O que exatamente muda:
+   - roomColor.ts: adição de helper puro getRoomHueLgBgClass() retornando classes estáticas lg:bg-room-0..7 para aplicar a cor da disciplina apenas em lg: sem afetar mobile/tablet.
+   - PrimaryButton.tsx, LoginButton.tsx, IconButton.tsx: suporte a className opcional e prop opt-in desktopTonal (em lg:, 44×44 circular bg-primary-container text-on-primary-container), preservando base < lg e telas fora de escopo.
+   - DisciplineTabBar.tsx: wrapper semântico <nav aria-label="Abas da turma">, aria-current="page" na aba ativa e prop opt-in desktopMode="top-tabs" (deixando /groups fora de escopo intocada): em lg:, linha fixa de 48 px no topo abaixo do header, sem ícones, sublinhado 3 px accent.
+   - DisciplineHeader.tsx: prop opt-in bannerLgBgClass para renderizar o banner colorido full-width (min-h-148, rounded-3xl, 32/700 on-primary à esquerda, descrição on-primary-subtle) apenas em lg:.
+   - ProblemCard.tsx: layout CSS Grid em 2 colunas apenas em lg: (título+descrição à esquerda, 3 ícones 44×44 centralizados à direita, sem divisor), mantendo <h3> filho direto da raiz (contrato US05).
+   - SessionCard.tsx e PastSessionsList.tsx: linha única horizontal em lg: (data 32/700, tag retangular verde rounded-lg, espaçador e 2 botões circulares 44×44 em bg-primary-container) e título 18/700 com mb-3.5.
+   - ReleaseEvaluationButton.tsx: prop opt-in desktopOutline para botão outline pílula 48 px em lg: no painel N6.
+   - ReportExportPanel.tsx e ReportExportActions.tsx: prop opt-in desktopSidebar (deixando /reports/final e EvaluationSessionView intocados) para empilhar botões tonais pílula 48 px em largura total na coluna de 340 px da N5.
+3. Baseado em quê (evidência): before/teacher-disciplines__desktop__default.png (barra inferior cobrindo exportação, cards em coluna única), before/teacher-problem__desktop__default.png (sessão com divisor vertical), before/teacher-carometro__desktop__default.png + artboards N5, N6, N7 + Seções 4.4–4.6 e 5.
+4. Origem: problemas relatados #1, #4, #5 + especificação das peças compartilhadas (Seções 4.4, 4.5, 5)
+5. Zona: VERDE e VERDE COM RESSALVA (helpers de classe estática e props opt-in sem alterar comportamento/handlers)
+6. É APENAS VISUAL? sim
+7. O que NÃO muda: assinaturas existentes, props obrigatórias, handlers, textos, roles, aria-label existentes, data-testid, hooks, services, rotas, telas fora de escopo (/groups, /reports/final, /evaluate, etc.) e 0 pixels abaixo de lg.
+8. Verificação: npx eslint src tests + npx tsc --noEmit + npm run build + Vitest (144/144) + git diff --name-only.
+9. Risco e reversão: commit isolado [visual-only] na branch design/desktop-redesign, reversível via git revert.
+```
+
