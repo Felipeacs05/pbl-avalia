@@ -44,12 +44,29 @@ public class EmailVerificationController {
         return ResponseEntity.ok(Map.of("message", "E-mail verificado com sucesso."));
     }
 
+    @Operation(summary = "Confirmar e-mail (alias compatível com frontend US22)")
+    @PostMapping("/verify-email")
+    public ResponseEntity<Map<String, String>> verifyEmailAlias(
+            @RequestBody(required = false) Map<String, String> payload
+    ) {
+        String rawToken = payload != null
+                ? (payload.get("token") != null && !payload.get("token").isBlank()
+                        ? payload.get("token")
+                        : payload.get("code"))
+                : null;
+        if (rawToken == null || rawToken.isBlank()) {
+            throw new IllegalArgumentException("O token é obrigatório.");
+        }
+        emailVerificationService.verify(rawToken.trim());
+        return ResponseEntity.ok(Map.of("message", "E-mail verificado com sucesso."));
+    }
+
     @Operation(summary = "Reenviar e-mail de verificação")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Solicitação recebida. A resposta não revela se o e-mail está cadastrado."),
             @ApiResponse(responseCode = "400", description = "E-mail ausente ou inválido")
     })
-    @PostMapping("/email/resend")
+    @PostMapping({"/email/resend", "/resend-verification"})
     public ResponseEntity<Map<String, String>> resendEmailVerification(
             @Valid @RequestBody ResendEmailRequest request
     ) throws MessagingException {
