@@ -13,12 +13,10 @@ interface SessionTitleProps {
 export function SessionTitle({ dateLabel }: SessionTitleProps) {
   return (
     <div className="w-full flex flex-col items-center">
-      <div className="w-full max-w-[280px] sm:max-w-xs bg-white border-2 border-[#0099FF] rounded-2xl py-2.5 px-6 shadow-sm text-center">
-        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
-          Sessão
-        </h1>
-      </div>
-      <p className="mt-4 text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
+      <h1 className="text-2xl sm:text-3xl font-bold text-on-surface tracking-tight">
+        Sessão
+      </h1>
+      <p className="mt-1 text-base sm:text-lg font-medium text-on-surface-variant tracking-tight">
         Dia {dateLabel || "24/03"}
       </p>
     </div>

@@ -33,7 +33,7 @@ export default function AssessmentGradeAdjustmentPage() {
   }, [assessmentId]);
 
   return (
-    <div className="w-full min-h-screen bg-[#F5F5F7] text-gray-800 flex flex-col font-sans">
+    <div className="w-full min-h-screen bg-bg text-gray-800 flex flex-col font-sans">
       <header className="w-full bg-white/80 backdrop-blur-md border-b border-gray-200/70 sticky top-0 z-40 px-4 sm:px-6 py-3 flex items-center justify-between">
         <button
           type="button"
@@ -44,7 +44,7 @@ export default function AssessmentGradeAdjustmentPage() {
           <ArrowLeft size={22} />
         </button>
 
-        <div className="bg-[#C5CCE8] text-[#2E3A70] text-xs font-semibold px-6 py-1.5 rounded-full tracking-wide select-none border border-[#9BA7D6]">
+        <div className="bg-primary-container text-accent text-xs font-semibold px-6 py-1.5 rounded-full tracking-wide select-none border border-outline-strong">
           TEC499 - 2026.2
         </div>
 
@@ -62,7 +62,7 @@ export default function AssessmentGradeAdjustmentPage() {
 
         {isLoading || !assessment ? (
           <div className="py-16 flex flex-col items-center justify-center gap-3">
-            <div className="w-8 h-8 border-3 border-[#4354A0] border-t-transparent rounded-full animate-spin" />
+            <div className="w-8 h-8 border-3 border-outline-strong border-t-transparent rounded-full animate-spin" />
             <p className="text-sm text-gray-500">Carregando autoavaliação...</p>
           </div>
         ) : (

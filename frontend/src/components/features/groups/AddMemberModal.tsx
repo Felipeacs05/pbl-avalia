@@ -36,7 +36,7 @@ export function AddMemberModal({ students, onSubmit, onClose }: AddMemberModalPr
       }}
     >
       <div
-        className="bg-[#4354A0] w-full max-w-sm rounded-3xl p-6 text-white shadow-2xl relative"
+        className="bg-primary w-full max-w-sm rounded-3xl p-6 text-white shadow-2xl relative"
         role="dialog"
         aria-modal="true"
         onClick={(e) => e.stopPropagation()}
@@ -65,7 +65,7 @@ export function AddMemberModal({ students, onSubmit, onClose }: AddMemberModalPr
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4 mb-2">
-          <div className="space-y-2 max-h-48 overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-[#757DC3] scrollbar-track-transparent">
+          <div className="space-y-2 max-h-48 overflow-y-auto pr-2">
             {students.map((student) => (
               <label
                 key={student.id}
@@ -77,7 +77,7 @@ export function AddMemberModal({ students, onSubmit, onClose }: AddMemberModalPr
                   value={student.id}
                   checked={selectedStudentId === student.id}
                   onChange={(e) => setSelectedStudentId(e.target.value)}
-                  className="h-4 w-4 text-[#757DC3] focus:ring-[#757DC3] bg-white border-transparent"
+                  className="h-4 w-4 text-accent focus:ring-accent bg-white border-transparent"
                   aria-label={student.name}
                 />
                 <span className="text-sm font-medium">{student.name}</span>
@@ -93,7 +93,7 @@ export function AddMemberModal({ students, onSubmit, onClose }: AddMemberModalPr
           <button
             type="submit"
             disabled={!selectedStudentId || isSubmitting}
-            className="w-full bg-[#757DC3] hover:bg-[#636BAE] text-white py-3 rounded-xl font-bold text-sm shadow-md transition-colors disabled:opacity-70 disabled:cursor-not-allowed mt-2"
+            className="w-full bg-primary hover:bg-primary text-white py-3 rounded-xl font-bold text-sm shadow-md transition-colors disabled:opacity-70 disabled:cursor-not-allowed mt-2"
             aria-label="Adicionar"
           >
             {isSubmitting ? "Adicionando..." : "Adicionar"}

@@ -103,7 +103,7 @@ function EditGradeModalContent({
       aria-modal="true"
       aria-labelledby={titleId}
       data-testid="edit-grade-modal"
-      className="fixed inset-0 z-50 bg-[#F5F5F5] flex flex-col overflow-y-auto font-sans"
+      className="fixed inset-0 z-50 bg-bg flex flex-col overflow-y-auto font-sans"
     >
       {/* Top Header responsivo idêntico às demais telas */}
       <ProblemDetailsHeader
@@ -149,7 +149,7 @@ function EditGradeModalContent({
           </div>
 
           {/* Barra do aluno com input de nota editável à direita */}
-          <div className="w-full rounded-full bg-gradient-to-r from-[#313B72] to-[#4354A0] border-[3px] border-[#6473BC] p-2 pr-3 text-white shadow-md flex items-center justify-between gap-3">
+          <div className="w-full rounded-full bg-gradient-to-r from-primary to-primary-container border-[3px] border-outline-strong p-2 pr-3 text-white shadow-md flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <Avatar
                 src={student.avatarUrl}
@@ -179,7 +179,7 @@ function EditGradeModalContent({
                   if (localError) setLocalError(null);
                 }}
                 disabled={isSubmitting}
-                className="w-[82px] py-1.5 px-3 rounded-full bg-[#364385] border-2 border-[#7585CC] text-center font-bold text-white text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-white shadow-inner"
+                className="w-[82px] py-1.5 px-3 rounded-full bg-primary border-2 border-outline-strong text-center font-bold text-white text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-white shadow-inner"
               />
             </div>
           </div>
@@ -191,7 +191,7 @@ function EditGradeModalContent({
               disabled={!canSave}
               aria-label="Salvar Nota"
               data-testid="save-adjusted-grade-btn"
-              className="w-full bg-[#757DC3] hover:bg-[#636BAE] active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full bg-primary hover:bg-primary active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Plus size={18} strokeWidth={2.5} aria-hidden="true" />
               <span>{isSubmitting ? "Salvando..." : "Salvar Nota"}</span>
@@ -220,7 +220,7 @@ function EditGradeModalContent({
             }}
             disabled={isSubmitting}
             placeholder="Descreva obrigatoriamente o motivo pedagógico para a alteração da nota..."
-            className="w-full rounded-[1.5rem] border border-gray-300 bg-white p-4 text-sm sm:text-base text-gray-900 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#4354A0] resize-none min-h-[185px]"
+            className="w-full rounded-[1.5rem] border border-gray-300 bg-white p-4 text-sm sm:text-base text-gray-900 shadow-xs focus:outline-none focus:ring-2 focus:ring-accent resize-none min-h-[185px]"
           />
 
           {!isGradeChanged && isValidNumber && (
@@ -254,7 +254,7 @@ function EditGradeModalContent({
               type="submit"
               disabled={!canSave}
               aria-label="Salvar Nota"
-              className="w-full bg-[#757DC3] hover:bg-[#636BAE] active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full bg-primary hover:bg-primary active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Plus size={18} strokeWidth={2.5} aria-hidden="true" />
               <span>{isSubmitting ? "Salvando..." : "Salvar Nota"}</span>

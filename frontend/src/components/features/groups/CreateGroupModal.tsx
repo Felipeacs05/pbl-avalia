@@ -35,7 +35,7 @@ export function CreateGroupModal({ onSubmit, onClose }: CreateGroupModalProps) {
       }}
     >
       <div
-        className="bg-[#4354A0] w-full max-w-sm rounded-3xl p-6 text-white shadow-2xl relative"
+        className="bg-primary w-full max-w-sm rounded-3xl p-6 text-white shadow-2xl relative"
         role="dialog"
         aria-modal="true"
         onClick={(e) => e.stopPropagation()}
@@ -86,7 +86,7 @@ export function CreateGroupModal({ onSubmit, onClose }: CreateGroupModalProps) {
               placeholder="Ex: Grupo 1"
               maxLength={50}
               className={`w-full bg-white text-gray-900 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 transition-all ${
-                name.length > 50 ? "ring-2 ring-red-400" : "focus:ring-[#757DC3]"
+                name.length > 50 ? "ring-2 ring-red-400" : "focus:ring-accent"
               }`}
               required
             />
@@ -95,7 +95,7 @@ export function CreateGroupModal({ onSubmit, onClose }: CreateGroupModalProps) {
           <button
             type="submit"
             disabled={!name.trim() || isSubmitting}
-            className="w-full bg-[#757DC3] hover:bg-[#636BAE] text-white py-3 rounded-xl font-bold text-sm shadow-md transition-colors disabled:opacity-70 disabled:cursor-not-allowed mt-2"
+            className="w-full bg-primary hover:bg-primary text-white py-3 rounded-xl font-bold text-sm shadow-md transition-colors disabled:opacity-70 disabled:cursor-not-allowed mt-2"
             aria-label="Criar"
           >
             {isSubmitting ? "Criando..." : "Criar"}

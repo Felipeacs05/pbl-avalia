@@ -94,7 +94,7 @@ export function StudentPerformanceTableView({
   const isLoading = isRosterLoading || isEvaluationLoading || isPresetLoading;
 
   return (
-    <div className="w-full min-h-screen bg-[#F5F5F7] text-gray-800 flex flex-col justify-between font-sans">
+    <div className="w-full min-h-screen bg-bg text-gray-800 flex flex-col justify-between font-sans">
       {/* Toast Feedback (Reutilizado) */}
       {toastMessage && (
         <Toast
@@ -122,14 +122,14 @@ export function StudentPerformanceTableView({
           <ArrowLeft size={22} />
         </button>
 
-        <div className="bg-[#C5CCE8] text-[#2E3A70] text-xs font-semibold px-5 py-1.5 rounded-full tracking-wide select-none">
+        <div className="bg-primary-container text-accent text-xs font-semibold px-5 py-1.5 rounded-full tracking-wide select-none">
           {roomCodeTag}
         </div>
 
         <button
           onClick={handleShare}
           type="button"
-          className="min-h-11 min-w-11 w-11 h-11 rounded-full bg-[#C5CCE8] text-[#2E3A70] flex items-center justify-center hover:bg-[#B7BFDF] active:scale-95 transition-all cursor-pointer"
+          className="min-h-11 min-w-11 w-11 h-11 rounded-full bg-primary-container text-accent flex items-center justify-center hover:bg-primary active:scale-95 transition-all cursor-pointer"
           aria-label="Compartilhar avaliação"
           title="Copiar link da avaliação"
         >
@@ -151,7 +151,7 @@ export function StudentPerformanceTableView({
 
         {isLoading ? (
           <div className="py-20 flex flex-col items-center justify-center gap-3">
-            <div className="w-8 h-8 border-3 border-[#4354A0] border-t-transparent rounded-full animate-spin" />
+            <div className="w-8 h-8 border-3 border-outline-strong border-t-transparent rounded-full animate-spin" />
             <p className="text-sm text-gray-500 animate-pulse font-medium">
               Carregando critérios de avaliação...
             </p>
@@ -189,7 +189,7 @@ export function StudentPerformanceTableView({
                 {tags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#D1D5DB]/60 border border-gray-400/60 text-gray-700"
+                    className="px-3.5 py-1.5 rounded-full text-xs font-medium bg-primary/60 border border-gray-400/60 text-gray-700"
                   >
                     {tag}
                   </span>
@@ -201,11 +201,11 @@ export function StudentPerformanceTableView({
             <section className="flex flex-col gap-2">
               <div className="flex items-center justify-between px-1">
                 <h2 className="text-sm font-bold text-gray-700 flex items-center gap-1.5">
-                  <User size={16} className="text-[#4354A0]" />
+                  <User size={16} className="text-accent" />
                   <span>Autoavaliação do Aluno</span>
                 </h2>
                 {evaluation?.selfEvaluation?.score !== undefined && (
-                  <span className="text-xs font-bold text-[#4354A0] bg-[#EEEDF8] px-2.5 py-1 rounded-full border border-[#757DC3]/30">
+                  <span className="text-xs font-bold text-accent bg-primary-container px-2.5 py-1 rounded-full border border-outline-strong/30">
                     Nota: {evaluation.selfEvaluation.score.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} / 10
                   </span>
                 )}
@@ -230,7 +230,7 @@ export function StudentPerformanceTableView({
             <section className="flex flex-col gap-2">
               <div className="flex items-center justify-between px-1">
                 <h2 className="text-sm font-bold text-gray-700 flex items-center gap-1.5">
-                  <Users size={16} className="text-[#4354A0]" />
+                  <Users size={16} className="text-accent" />
                   <span>Avaliações dos Colegas (Avaliação entre Pares)</span>
                 </h2>
                 {evaluation?.peerEvaluations && evaluation.peerEvaluations.length > 0 && (
@@ -254,7 +254,7 @@ export function StudentPerformanceTableView({
                         <span className="text-xs font-bold text-gray-800">
                           {peer.evaluatorName}
                         </span>
-                        <span className="text-xs font-bold text-[#4354A0] bg-[#EEEDF8] px-2 py-0.5 rounded-md">
+                        <span className="text-xs font-bold text-accent bg-primary-container px-2 py-0.5 rounded-md">
                           Nota {peer.score.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
                         </span>
                       </div>
@@ -283,7 +283,7 @@ export function StudentPerformanceTableView({
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Adicione observações ou feedback para o aluno..."
                 rows={4}
-                className="w-full bg-white rounded-2xl border border-gray-200/90 p-4 min-h-[120px] text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#757DC3] shadow-xs resize-none"
+                className="w-full bg-white rounded-2xl border border-gray-200/90 p-4 min-h-[120px] text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-accent shadow-xs resize-none"
               />
             </section>
 
@@ -293,7 +293,7 @@ export function StudentPerformanceTableView({
                 type="button"
                 onClick={handleSave}
                 disabled={isSaving}
-                className="w-full bg-[#757DC3] hover:bg-[#6870B5] active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                className="w-full bg-primary hover:bg-primary active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 <Plus size={20} />
                 <span>

@@ -130,14 +130,14 @@ export default function StudentSessionDashboardPage() {
 
   if (!hasAccess) {
     return isCheckingAccess ? (
-      <main className="w-full min-h-screen bg-[#F5F5F5] flex items-center justify-center">
+      <main className="w-full min-h-screen bg-bg flex items-center justify-center">
         <p className="text-sm text-gray-500">Carregando...</p>
       </main>
     ) : null;
   }
 
   return (
-    <main className="w-full min-h-screen bg-[#F5F5F5] font-sans relative flex flex-col">
+    <main className="w-full min-h-screen bg-bg font-sans relative flex flex-col">
       {/* Header responsivo igual ao fluxo do professor */}
       <ProblemDetailsHeader
         disciplineTag={disciplineTag}
@@ -184,7 +184,7 @@ export default function StudentSessionDashboardPage() {
             type="button"
             onClick={handleOpenMyFeedbacks}
             data-testid="open-my-feedbacks-btn-mobile"
-            className="rounded-2xl bg-[#BCC4E8] hover:bg-[#AEB7E2] border-2 border-[#D5DAF2] py-3.5 px-2 flex flex-col items-center justify-center gap-1.5 shadow-xs transition-all active:scale-95 cursor-pointer"
+            className="rounded-2xl bg-primary-container hover:bg-primary-container border-2 border-outline py-3.5 px-2 flex flex-col items-center justify-center gap-1.5 shadow-xs transition-all active:scale-95 cursor-pointer"
           >
             <MessageSquare size={24} className="text-gray-900" strokeWidth={2.2} />
             <span className="text-xs font-bold text-gray-900 leading-tight text-center">
@@ -197,10 +197,10 @@ export default function StudentSessionDashboardPage() {
           <button
             type="button"
             onClick={() => setActiveModal("self")}
-            className="rounded-2xl bg-[#E2E4EC] hover:bg-[#D5D8E4] border-2 border-[#C8CCDC] py-3.5 px-2 flex flex-col items-center justify-center gap-1.5 shadow-xs transition-all active:scale-95 cursor-pointer"
+            className="rounded-2xl bg-primary-container hover:bg-primary-container border-2 border-outline py-3.5 px-2 flex flex-col items-center justify-center gap-1.5 shadow-xs transition-all active:scale-95 cursor-pointer"
           >
-            <UserCheck size={24} className="text-[#3E4875]" strokeWidth={2.2} />
-            <span className="text-xs font-bold text-[#3E4875] leading-tight text-center">
+            <UserCheck size={24} className="text-accent" strokeWidth={2.2} />
+            <span className="text-xs font-bold text-accent leading-tight text-center">
               Autoavaliação
             </span>
           </button>
@@ -208,10 +208,10 @@ export default function StudentSessionDashboardPage() {
           <button
             type="button"
             onClick={() => setActiveModal("peer")}
-            className="rounded-2xl bg-[#E2E4EC] hover:bg-[#D5D8E4] border-2 border-[#C8CCDC] py-3.5 px-2 flex flex-col items-center justify-center gap-1.5 shadow-xs transition-all active:scale-95 cursor-pointer"
+            className="rounded-2xl bg-primary-container hover:bg-primary-container border-2 border-outline py-3.5 px-2 flex flex-col items-center justify-center gap-1.5 shadow-xs transition-all active:scale-95 cursor-pointer"
           >
-            <Users size={24} className="text-[#3E4875]" strokeWidth={2.2} />
-            <span className="text-xs font-bold text-[#3E4875] leading-tight text-center">
+            <Users size={24} className="text-accent" strokeWidth={2.2} />
+            <span className="text-xs font-bold text-accent leading-tight text-center">
               Avaliação por
               <br />
               pares
@@ -232,7 +232,7 @@ export default function StudentSessionDashboardPage() {
             </h1>
             <div className="w-full h-px bg-gray-200 mb-3" />
             <div className="flex items-center justify-between">
-              <p className="text-sm font-semibold text-[#4354A0]">
+              <p className="text-sm font-semibold text-accent">
                 Sessão de {sessionDateLabel}
               </p>
               {sessionSummary?.isClosed && (
@@ -258,10 +258,10 @@ export default function StudentSessionDashboardPage() {
               type="button"
               onClick={handleOpenMyFeedbacks}
               data-testid="open-my-feedbacks-btn"
-              className="rounded-2xl bg-[#BCC4E8] hover:bg-[#AEB7E2] border-2 border-[#D5DAF2] py-4 px-3 flex flex-col items-center justify-center gap-2 shadow-xs transition-all hover:shadow-md active:scale-95 cursor-pointer"
+              className="rounded-2xl bg-primary-container hover:bg-primary-container border-2 border-outline py-4 px-3 flex flex-col items-center justify-center gap-2 shadow-xs transition-all hover:shadow-md active:scale-95 cursor-pointer"
             >
-              <MessageSquare size={26} className="text-[#182860]" strokeWidth={2.2} />
-              <span className="text-xs sm:text-sm font-bold text-[#182860] leading-tight text-center">
+              <MessageSquare size={26} className="text-accent" strokeWidth={2.2} />
+              <span className="text-xs sm:text-sm font-bold text-accent leading-tight text-center">
                 Meu feedback
               </span>
             </button>
@@ -269,9 +269,9 @@ export default function StudentSessionDashboardPage() {
             <button
               type="button"
               onClick={() => setActiveModal("self")}
-              className="rounded-2xl bg-white hover:bg-[#EEEDF8] border-2 border-gray-200 hover:border-[#757DC3]/50 py-4 px-3 flex flex-col items-center justify-center gap-2 shadow-xs transition-all hover:shadow-md active:scale-95 cursor-pointer"
+              className="rounded-2xl bg-white hover:bg-primary-container border-2 border-gray-200 hover:border-outline-strong/50 py-4 px-3 flex flex-col items-center justify-center gap-2 shadow-xs transition-all hover:shadow-md active:scale-95 cursor-pointer"
             >
-              <UserCheck size={26} className="text-[#4354A0]" strokeWidth={2.2} />
+              <UserCheck size={26} className="text-accent" strokeWidth={2.2} />
               <span className="text-xs sm:text-sm font-bold text-gray-700 leading-tight text-center">
                 Autoavaliação
               </span>
@@ -280,9 +280,9 @@ export default function StudentSessionDashboardPage() {
             <button
               type="button"
               onClick={() => setActiveModal("peer")}
-              className="rounded-2xl bg-white hover:bg-[#EEEDF8] border-2 border-gray-200 hover:border-[#757DC3]/50 py-4 px-3 flex flex-col items-center justify-center gap-2 shadow-xs transition-all hover:shadow-md active:scale-95 cursor-pointer"
+              className="rounded-2xl bg-white hover:bg-primary-container border-2 border-gray-200 hover:border-outline-strong/50 py-4 px-3 flex flex-col items-center justify-center gap-2 shadow-xs transition-all hover:shadow-md active:scale-95 cursor-pointer"
             >
-              <Users size={26} className="text-[#4354A0]" strokeWidth={2.2} />
+              <Users size={26} className="text-accent" strokeWidth={2.2} />
               <span className="text-xs sm:text-sm font-bold text-gray-700 leading-tight text-center">
                 Avaliação por pares
               </span>

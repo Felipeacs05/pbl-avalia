@@ -20,7 +20,7 @@ export function CriteriaWeightsPage({
     useCriteriaWeights(performanceTableId);
 
   return (
-    <div className="w-full min-h-screen bg-[#F5F5F7] text-gray-800 flex flex-col font-sans">
+    <div className="w-full min-h-screen bg-bg text-gray-800 flex flex-col font-sans">
       {/* aviso de sucesso ao salvar */}
       {successMessage && (
         <Toast message={successMessage} type="success" onClose={clearSuccessMessage} />
@@ -58,7 +58,7 @@ export function CriteriaWeightsPage({
 
         {isLoading ? (
           <div className="py-20 flex flex-col items-center justify-center gap-3">
-            <div className="w-8 h-8 border-3 border-[#4354A0] border-t-transparent rounded-full animate-spin" />
+            <div className="w-8 h-8 border-3 border-outline-strong border-t-transparent rounded-full animate-spin" />
             <p className="text-sm text-gray-500 animate-pulse font-medium">
               Carregando critérios...
             </p>

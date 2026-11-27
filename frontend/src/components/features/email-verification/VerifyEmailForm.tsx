@@ -59,7 +59,7 @@ export function VerifyEmailForm({
           onChange={(e) => setCode(e.target.value)}
           placeholder="000000"
           disabled={isSubmitting}
-          className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#757DC3] text-black text-center tracking-widest placeholder-gray-400 disabled:opacity-60"
+          className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent text-black text-center tracking-widest placeholder-gray-400 disabled:opacity-60"
         />
       </div>
 
@@ -69,7 +69,7 @@ export function VerifyEmailForm({
         type="button"
         onClick={() => void onResend()}
         disabled={isSubmitting}
-        className="w-full text-sm font-semibold text-[#182860] hover:text-[#757DC3] hover:underline disabled:opacity-60 disabled:cursor-not-allowed disabled:no-underline"
+        className="w-full text-sm font-semibold text-accent hover:text-accent hover:underline disabled:opacity-60 disabled:cursor-not-allowed disabled:no-underline"
       >
         Reenviar e-mail
       </button>

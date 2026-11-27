@@ -90,7 +90,7 @@ export function TutorGroupsPanel({ roomId }: { roomId: string }) {
 
         <button
           onClick={() => setIsCreateOpen(true)}
-          className="bg-[#4354A0] hover:bg-[#34427E] text-white px-5 py-2.5 rounded-xl font-semibold text-sm shadow-sm transition-all flex items-center gap-2 cursor-pointer"
+          className="bg-primary hover:bg-primary text-white px-5 py-2.5 rounded-xl font-semibold text-sm shadow-sm transition-all flex items-center gap-2 cursor-pointer"
         >
           <Plus size={18} strokeWidth={2.5} />
           Criar grupo

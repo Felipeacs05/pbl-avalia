@@ -74,7 +74,7 @@ export function GradeAdjustmentForm({
       data-testid="grade-adjustment-form"
     >
       {/* Card superior do aluno no padrão visual azul/índigo do Avalia */}
-      <div className="w-full rounded-[2rem] bg-gradient-to-r from-[#313B72] to-[#4354A0] border-[3px] border-[#6473BC] p-3 sm:p-4 text-white shadow-md flex flex-col gap-3">
+      <div className="w-full rounded-[2rem] bg-gradient-to-r from-primary to-primary-container border-[3px] border-outline-strong p-3 sm:p-4 text-white shadow-md flex flex-col gap-3">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <Avatar
@@ -124,7 +124,7 @@ export function GradeAdjustmentForm({
           }}
           disabled={isSubmitting}
           placeholder="0,0 a 10,0"
-          className="w-full rounded-2xl border border-gray-300 bg-white px-4 py-3 text-base font-semibold text-gray-900 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#4354A0] disabled:opacity-60"
+          className="w-full rounded-2xl border border-gray-300 bg-white px-4 py-3 text-base font-semibold text-gray-900 shadow-xs focus:outline-none focus:ring-2 focus:ring-accent disabled:opacity-60"
         />
       </div>
 
@@ -146,7 +146,7 @@ export function GradeAdjustmentForm({
           }}
           disabled={isSubmitting}
           placeholder="Descreva o motivo pedagógico para o ajuste da nota de autoavaliação..."
-          className="w-full rounded-[1.5rem] border border-gray-300 bg-white p-4 text-sm sm:text-base text-gray-900 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#4354A0] resize-none disabled:opacity-60"
+          className="w-full rounded-[1.5rem] border border-gray-300 bg-white p-4 text-sm sm:text-base text-gray-900 shadow-xs focus:outline-none focus:ring-2 focus:ring-accent resize-none disabled:opacity-60"
         />
       </div>
 
@@ -165,7 +165,7 @@ export function GradeAdjustmentForm({
         type="submit"
         disabled={isSubmitting}
         aria-label="Salvar ajuste"
-        className="w-full bg-[#757DC3] hover:bg-[#636BAE] active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+        className="w-full bg-primary hover:bg-primary active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
       >
         <Plus size={18} strokeWidth={2.5} aria-hidden="true" />
         <span>Salvar ajuste</span>

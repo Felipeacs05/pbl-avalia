@@ -82,7 +82,7 @@ export function ProblemsPage({ roomId }: { roomId: string }) {
         <button
           type="button"
           onClick={() => setIsCreating(true)}
-          className="px-4 py-2 bg-[#4354A0] text-white rounded-xl text-sm font-semibold"
+          className="px-4 py-2 bg-primary text-white rounded-xl text-sm font-semibold"
         >
           Criar Novo Problema
         </button>
@@ -109,7 +109,7 @@ export function ProblemsPage({ roomId }: { roomId: string }) {
             <button
               type="button"
               onClick={handleCreate}
-              className="px-4 py-2 bg-[#4354A0] text-white rounded-lg text-sm font-semibold"
+              className="px-4 py-2 bg-primary text-white rounded-lg text-sm font-semibold"
             >
               Criar
             </button>

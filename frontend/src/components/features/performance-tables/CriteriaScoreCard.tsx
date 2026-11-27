@@ -58,12 +58,12 @@ export function CriteriaScoreCard({
     "w-8 h-8 rounded-full flex items-center justify-center border border-white/30 text-white/90 hover:bg-white/15 hover:text-white transition-colors cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent";
 
   const cardTone = isBlue
-    ? "bg-[#3B4C9B] border-[#4F5FB5]"
-    : "bg-[#5D5E63] border-[#6F7076]";
+    ? "bg-primary border-outline-strong"
+    : "bg-primary border-outline-strong";
 
   const badgeTone = isBlue
-    ? "bg-[#2D3A74] border-indigo-400/50 hover:bg-[#263266]"
-    : "bg-[#48494D] border-gray-400/50 hover:bg-[#3D3E42]";
+    ? "bg-primary border-indigo-400/50 hover:bg-primary"
+    : "bg-primary border-gray-400/50 hover:bg-primary";
 
   return (
     <div
@@ -105,7 +105,7 @@ export function CriteriaScoreCard({
               aria-label="Atendeu ao papel"
               className={`w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer ${
                 togglePassed
-                  ? "bg-[#22C55E] text-white shadow-sm"
+                  ? "bg-primary text-white shadow-sm"
                   : "border border-indigo-300/40 text-indigo-200 hover:text-white"
               }`}
             >

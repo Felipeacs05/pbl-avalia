@@ -59,7 +59,7 @@ export function SessionRoleForm({
 
   const isStacked = layout === "stacked";
   const fieldClass =
-    "w-full rounded-xl border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#4354A0]";
+    "w-full rounded-xl border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-accent";
 
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-2">
@@ -120,7 +120,7 @@ export function SessionRoleForm({
       <button
         type="submit"
         disabled={isSaving}
-        className="w-full min-h-11 rounded-xl bg-[#4354A0] hover:bg-[#384890] active:scale-[0.99] text-white text-sm font-bold transition-all flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+        className="w-full min-h-11 rounded-xl bg-primary hover:bg-primary active:scale-[0.99] text-white text-sm font-bold transition-all flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
       >
         {isSaving && <Loader2 size={16} className="animate-spin" aria-hidden="true" />}
         {/* Texto fixo: o botão é achado pelo nome "Atribuir" (o "Salvando…" aparece na linha do aluno) */}

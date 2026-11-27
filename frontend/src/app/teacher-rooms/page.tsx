@@ -90,7 +90,7 @@ export default function Home() {
   // ← FIM DAS FUNÇÕES NOVAS
 
   return (
-    <main className="w-full min-h-screen bg-[#F5F5F5] font-sans relative flex flex-col">
+    <main className="w-full min-h-screen bg-bg text-on-surface font-sans relative flex flex-col lg:pl-64">
       {activeToast && (
         <div className="absolute z-[70] w-full flex justify-center">
           <Toast
@@ -101,13 +101,13 @@ export default function Home() {
         </div>
       )}
 
-      <div className="flex-1 px-5 pt-12 pb-40 overflow-y-auto">
-        <h1 className="text-2xl font-bold text-center text-[#182860] mb-8 tracking-tight">
+      <div className="flex-1 px-5 sm:px-8 pt-10 pb-40 lg:pb-12 overflow-y-auto w-full max-w-6xl mx-auto">
+        <h1 className="text-2xl sm:text-3xl font-bold text-center lg:text-left text-on-surface mb-8 tracking-tight">
           Avalia - Suas Salas
         </h1>
 
         {isLoading ? (
-          <p className="mt-10 text-center text-sm text-gray-500 animate-pulse">
+          <p className="mt-10 text-center text-sm text-on-surface-variant animate-pulse">
             Carregando salas...
           </p>
         ) : (

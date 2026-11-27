@@ -119,7 +119,7 @@ function DisciplinesContent() {
   };
 
   return (
-    <main className="w-full min-h-screen bg-[#F5F5F5] font-sans relative flex flex-col">
+    <main className="w-full min-h-screen bg-bg font-sans relative flex flex-col">
       <div className="bg-white border-b border-gray-100 px-5 py-3 sticky top-0 z-40 flex items-center justify-between w-full">
         <div className="flex items-center gap-3">
           <button
@@ -127,9 +127,9 @@ function DisciplinesContent() {
             className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-gray-100 transition-colors active:scale-95 cursor-pointer"
             aria-label="Voltar"
           >
-            <ArrowLeft size={20} className="text-[#182860]" />
+            <ArrowLeft size={20} className="text-accent" />
           </button>
-          <span className="text-xs sm:text-sm font-semibold text-[#2E3A70] bg-[#C5CCE8] px-4 sm:px-6 py-1.5 rounded-full tracking-wide">
+          <span className="text-xs sm:text-sm font-semibold text-accent bg-primary-container px-4 sm:px-6 py-1.5 rounded-full tracking-wide">
             {isLoading
               ? "..."
               : room
@@ -143,7 +143,7 @@ function DisciplinesContent() {
               navigator.clipboard.writeText(window.location.href);
             }
           }}
-          className="w-9 h-9 rounded-full bg-[#C5CCE8] flex items-center justify-center hover:bg-[#b5bde0] transition-colors active:scale-95 cursor-pointer text-[#2E3A70]"
+          className="w-9 h-9 rounded-full bg-primary-container flex items-center justify-center hover:bg-primary transition-colors active:scale-95 cursor-pointer text-accent"
           aria-label="Compartilhar"
         >
           <Share2 size={18} />
@@ -162,7 +162,7 @@ function DisciplinesContent() {
           <div className="space-y-6 w-full animate-in fade-in duration-200">
             {isLoading ? (
               <div className="mt-20 text-center">
-                <div className="w-8 h-8 border-3 border-[#4354A0] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+                <div className="w-8 h-8 border-3 border-outline-strong border-t-transparent rounded-full animate-spin mx-auto mb-3" />
                 <p className="text-sm text-gray-400 animate-pulse">
                   Carregando disciplina...
                 </p>
@@ -217,7 +217,7 @@ function DisciplinesContent() {
             <button
               type="button"
               onClick={() => router.push(`/teacher-rooms/${roomId}/reports/final`)}
-              className="w-full py-3.5 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 bg-[#4354A0] hover:bg-[#364485] text-white active:scale-[0.98] cursor-pointer"
+              className="w-full py-3.5 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 bg-primary hover:bg-primary text-white active:scale-[0.98] cursor-pointer"
             >
               <Table2 size={18} aria-hidden="true" />
               <span>Ver Relatório Final da Turma</span>
@@ -289,8 +289,8 @@ export default function DisciplinesPage() {
   return (
     <Suspense
       fallback={
-        <main className="w-full min-h-screen bg-[#F5F5F5] flex items-center justify-center">
-          <div className="w-8 h-8 border-3 border-[#4354A0] border-t-transparent rounded-full animate-spin" />
+        <main className="w-full min-h-screen bg-bg flex items-center justify-center">
+          <div className="w-8 h-8 border-3 border-outline-strong border-t-transparent rounded-full animate-spin" />
         </main>
       }
     >

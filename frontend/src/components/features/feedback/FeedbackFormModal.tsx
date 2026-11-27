@@ -76,7 +76,7 @@ export function FeedbackFormModal({
       data-testid="feedback-modal-backdrop"
     >
       <div
-        className="bg-[#4354A0] w-full max-w-md rounded-[1.5rem] p-6 text-white shadow-2xl relative"
+        className="bg-primary w-full max-w-md rounded-[1.5rem] p-6 text-white shadow-2xl relative"
         role="dialog"
         aria-modal="true"
         aria-labelledby="feedback-modal-title"
@@ -103,7 +103,7 @@ export function FeedbackFormModal({
         <div
           role="tablist"
           aria-label="Tipo de destinatário do feedback"
-          className="grid grid-cols-2 gap-2 bg-[#2E3A70] p-1.5 rounded-xl mb-4"
+          className="grid grid-cols-2 gap-2 bg-primary p-1.5 rounded-xl mb-4"
         >
           <button
             type="button"
@@ -113,7 +113,7 @@ export function FeedbackFormModal({
             onClick={() => handleTabSwitch("INDIVIDUAL")}
             className={`flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer ${
               isIndividual
-                ? "bg-[#757DC3] text-white shadow-xs"
+                ? "bg-primary text-white shadow-xs"
                 : "text-white/70 hover:text-white"
             }`}
           >
@@ -129,7 +129,7 @@ export function FeedbackFormModal({
             onClick={() => handleTabSwitch("CLASS")}
             className={`flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer ${
               !isIndividual
-                ? "bg-[#757DC3] text-white shadow-xs"
+                ? "bg-primary text-white shadow-xs"
                 : "text-white/70 hover:text-white"
             }`}
           >
@@ -162,7 +162,7 @@ export function FeedbackFormModal({
                 value={selectedStudentId}
                 onChange={(e) => setSelectedStudentId(e.target.value)}
                 disabled={isSubmitting}
-                className="w-full bg-white text-gray-900 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#757DC3]"
+                className="w-full bg-white text-gray-900 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-accent"
                 required
               >
                 <option value="">Selecione um aluno...</option>
@@ -194,7 +194,7 @@ export function FeedbackFormModal({
                   ? "Escreva o feedback privado para o aluno selecionado..."
                   : "Escreva o feedback geral para toda a turma..."
               }
-              className="w-full bg-white text-gray-900 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#757DC3] resize-none"
+              className="w-full bg-white text-gray-900 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-accent resize-none"
               required
             />
           </div>
@@ -203,7 +203,7 @@ export function FeedbackFormModal({
             type="submit"
             data-testid="submit-feedback-btn"
             disabled={isFormInvalid}
-            className="w-full bg-[#757DC3] hover:bg-[#636BAE] text-white py-3 rounded-xl font-bold text-sm shadow-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full bg-primary hover:bg-primary text-white py-3 rounded-xl font-bold text-sm shadow-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
           >
             <Send size={16} />
             <span>{isSubmitting ? "Enviando..." : "Enviar Feedback"}</span>

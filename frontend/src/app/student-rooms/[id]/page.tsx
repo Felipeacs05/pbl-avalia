@@ -11,7 +11,7 @@ import { useLeaveRoom } from "../../../hooks/useLeaveRoom";
 import { useStudentRoomAccess } from "../../../hooks/useStudentRoomAccess";
 
 // Cores alternadas dos cards de problema
-const PROBLEM_GRADIENTS = ["from-[#3B4899] to-[#4354A0]", "from-[#25316D] to-[#34438E]"];
+const PROBLEM_GRADIENTS = ["from-primary to-primary-container", "from-primary to-primary-container"];
 
 export default function StudentRoomDetailsPage() {
   const params = useParams();
@@ -48,14 +48,14 @@ export default function StudentRoomDetailsPage() {
 
   if (!hasAccess) {
     return isCheckingAccess ? (
-      <main className="w-full min-h-screen bg-[#F5F5F5] flex items-center justify-center">
+      <main className="w-full min-h-screen bg-bg flex items-center justify-center">
         <p className="text-sm text-gray-500">Carregando sala...</p>
       </main>
     ) : null;
   }
 
   return (
-    <main className="w-full min-h-screen bg-[#F5F5F5] font-sans relative flex flex-col">
+    <main className="w-full min-h-screen bg-bg font-sans relative flex flex-col">
       {/* Header responsivo igual ao fluxo do professor */}
       <ProblemDetailsHeader
         disciplineTag={disciplineTag}
@@ -114,11 +114,11 @@ export default function StudentRoomDetailsPage() {
         </div>
 
         {/* Footer fixo no mobile */}
-        <div className="sticky bottom-0 bg-[#F5F5F5] border-t border-gray-200/60 px-5 py-4">
+        <div className="sticky bottom-0 bg-bg border-t border-gray-200/60 px-5 py-4">
           <button
             type="button"
             onClick={openLeaveModal}
-            className="w-full bg-[#FF2957] hover:bg-[#E01E48] active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full bg-danger-container hover:bg-danger-container active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             <LogOut size={17} />
             <span>Sair da Sala</span>
@@ -143,7 +143,7 @@ export default function StudentRoomDetailsPage() {
           <button
             type="button"
             onClick={openLeaveModal}
-            className="w-full bg-[#FF2957] hover:bg-[#E01E48] active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full bg-danger-container hover:bg-danger-container active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             <LogOut size={17} />
             <span>Sair da Sala</span>

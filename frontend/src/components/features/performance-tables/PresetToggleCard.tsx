@@ -14,7 +14,7 @@ interface PresetToggleCardProps {
 
 export function PresetToggleCard({ title, isChecked, onToggle }: PresetToggleCardProps) {
   return (
-    <div className="w-full rounded-2xl border border-[#4F5FB5] bg-[#3B4C9B] px-4 py-3 flex items-center justify-between gap-3 text-white shadow-sm">
+    <div className="w-full rounded-2xl border border-outline-strong bg-primary px-4 py-3 flex items-center justify-between gap-3 text-white shadow-sm">
       <p className="min-w-0 flex-1 truncate text-base font-bold tracking-tight">{title}</p>
 
       <button
@@ -26,7 +26,7 @@ export function PresetToggleCard({ title, isChecked, onToggle }: PresetToggleCar
         onClick={onToggle}
         className={`relative inline-flex h-8 w-14 shrink-0 items-center rounded-full p-1 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-white/40 ${
           onToggle ? "cursor-pointer" : "cursor-default"
-        } ${isChecked ? "bg-[#B3BAE5]" : "bg-[#7B7B7B]"}`}
+        } ${isChecked ? "bg-primary" : "bg-primary"}`}
       >
         <span
           className={`pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow-md transition duration-200 ${

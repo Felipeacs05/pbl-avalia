@@ -79,7 +79,7 @@ export function EvaluationSessionView({
     : "TEC499 - 2026.2";
 
   return (
-    <div className="w-full min-h-screen bg-[#F5F5F7] text-gray-800 flex flex-col justify-between font-sans">
+    <div className="w-full min-h-screen bg-bg text-gray-800 flex flex-col justify-between font-sans">
       {toast && <Toast message={toast.message} type={toast.type} onClose={clearToast} />}
       {/* Top Header */}
       <header className="w-full bg-white/80 backdrop-blur-md border-b border-gray-200/70 sticky top-0 z-40 px-4 sm:px-6 py-3 flex items-center justify-between">
@@ -92,7 +92,7 @@ export function EvaluationSessionView({
           <ArrowLeft size={22} />
         </button>
 
-        <div className="bg-[#C5CCE8] text-[#2E3A70] text-xs font-semibold px-5 py-1.5 rounded-full tracking-wide select-none">
+        <div className="bg-primary-container text-accent text-xs font-semibold px-5 py-1.5 rounded-full tracking-wide select-none">
           {roomCodeTag}
         </div>
 
@@ -104,7 +104,7 @@ export function EvaluationSessionView({
       <main className="flex-1 w-full max-w-md md:max-w-2xl lg:max-w-3xl mx-auto px-4 sm:px-6 py-6 flex flex-col gap-6">
         {/* Title Box: "Avaliar Alunos" */}
         <div className="w-full flex flex-col items-center">
-          <div className="w-full max-w-[280px] sm:max-w-xs bg-white border-2 border-[#0099FF] rounded-2xl py-2.5 px-6 shadow-sm text-center">
+          <div className="w-full max-w-[280px] sm:max-w-xs bg-white border-2 border-outline-strong rounded-2xl py-2.5 px-6 shadow-sm text-center">
             <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
               Avaliar Alunos
             </h1>
@@ -120,7 +120,7 @@ export function EvaluationSessionView({
         {/* Content: Loading, Error or Student List */}
         {isLoading ? (
           <div className="py-20 flex flex-col items-center justify-center gap-3">
-            <div className="w-8 h-8 border-3 border-[#4354A0] border-t-transparent rounded-full animate-spin" />
+            <div className="w-8 h-8 border-3 border-outline-strong border-t-transparent rounded-full animate-spin" />
             <p className="text-sm text-gray-500 animate-pulse font-medium">
               Carregando alunos para avaliação...
             </p>
@@ -160,7 +160,7 @@ export function EvaluationSessionView({
             type="button"
             onClick={handlePublish}
             disabled={!canPublish}
-            className="w-full bg-[#757DC3] hover:bg-[#6870B5] active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all text-center cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100"
+            className="w-full bg-primary hover:bg-primary active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all text-center cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100"
           >
             {hasPublished ? "Atualizar notas" : "Publicar notas"}
           </button>
@@ -170,7 +170,7 @@ export function EvaluationSessionView({
             type="button"
             onClick={handleUnpublish}
             disabled={!canUnpublish}
-            className="w-full bg-[#757DC3] hover:bg-[#6870B5] active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all text-center cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100"
+            className="w-full bg-primary hover:bg-primary active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all text-center cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100"
           >
             Despublicar notas
           </button>
@@ -179,7 +179,7 @@ export function EvaluationSessionView({
           <button
             type="button"
             onClick={onCloseSession}
-            className="w-full bg-[#757DC3] hover:bg-[#6870B5] active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all text-center cursor-pointer"
+            className="w-full bg-primary hover:bg-primary active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all text-center cursor-pointer"
           >
             Sair da sessão
           </button>

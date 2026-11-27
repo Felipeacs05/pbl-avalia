@@ -2,7 +2,7 @@
 "use client";
 
 import React from "react";
-import { ClipboardCheck, CheckCircle2 } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import type { EvaluationType, ReleasableEvaluationType } from "../../../types/evaluation";
 
 interface ReleaseEvaluationButtonProps {
@@ -40,13 +40,13 @@ export function ReleaseEvaluationButton({
       type="button"
       onClick={onClick}
       disabled={isLoading}
-      className={`w-full py-3.5 rounded-2xl font-semibold text-sm shadow-md transition-all flex items-center justify-center gap-2 active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer ${
+      className={`w-full min-h-11 py-3.5 px-5 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer ${
         isReleased
-          ? "bg-[#5A66B3] hover:bg-[#4C58A5] text-white ring-2 ring-[#8D96DC]/50"
-          : "bg-[#757DC3] hover:bg-[#636BAE] text-white"
+          ? "bg-success-container text-on-success-container border border-success/40 hover:brightness-110"
+          : "bg-primary hover:brightness-110 text-on-primary"
       }`}
     >
-      {isReleased ? <CheckCircle2 size={18} className="text-emerald-300" /> : <ClipboardCheck size={18} />}
+      {isReleased && <CheckCircle2 size={18} className="text-success shrink-0" aria-hidden="true" />}
       <span>{getButtonText()}</span>
     </button>
   );

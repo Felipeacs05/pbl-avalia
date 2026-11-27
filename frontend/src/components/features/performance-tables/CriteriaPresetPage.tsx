@@ -90,7 +90,7 @@ export function CriteriaPresetPage({
   );
 
   return (
-    <div className="w-full min-h-screen bg-[#F5F5F7] text-gray-800 flex flex-col font-sans">
+    <div className="w-full min-h-screen bg-bg text-gray-800 flex flex-col font-sans">
       {toast && <Toast message={toast.message} type={toast.type} onClose={clearToast} />}
 
       {/* Cabeçalho igual ao das telas de sessão */}
@@ -107,7 +107,7 @@ export function CriteriaPresetPage({
         ) : (
           <div className="w-10" aria-hidden="true" />
         )}
-        <div className="bg-[#C5CCE8] text-[#2E3A70] text-xs font-semibold px-5 py-1.5 rounded-full tracking-wide select-none">
+        <div className="bg-primary-container text-accent text-xs font-semibold px-5 py-1.5 rounded-full tracking-wide select-none">
           {roomCodeTag}
         </div>
         <div className="w-10" aria-hidden="true" />
@@ -120,7 +120,7 @@ export function CriteriaPresetPage({
 
         {isLoading ? (
           <div className="py-20 flex flex-col items-center justify-center gap-3">
-            <div className="w-8 h-8 border-3 border-[#4354A0] border-t-transparent rounded-full animate-spin" />
+            <div className="w-8 h-8 border-3 border-outline-strong border-t-transparent rounded-full animate-spin" />
             <p className="text-sm text-gray-500 animate-pulse font-medium">Carregando critérios...</p>
           </div>
         ) : (
@@ -157,7 +157,7 @@ export function CriteriaPresetPage({
               <button
                 type="button"
                 onClick={() => setModal({ mode: "add" })}
-                className="w-full bg-[#757DC3] hover:bg-[#6870B5] active:scale-[0.99] text-white py-2.5 px-6 rounded-xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full bg-primary hover:bg-primary active:scale-[0.99] text-white py-2.5 px-6 rounded-xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Plus size={18} />
                 <span>Adicionar Critério</span>
@@ -194,7 +194,7 @@ export function CriteriaPresetPage({
                 type="button"
                 onClick={handleSave}
                 disabled={!canSave}
-                className="w-full bg-[#757DC3] hover:bg-[#6870B5] active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100"
+                className="w-full bg-primary hover:bg-primary active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100"
               >
                 {isSaving ? <Loader2 size={20} className="animate-spin" /> : <Plus size={20} />}
                 <span>{isSaving ? "Salvando..." : "Salvar Pre-set"}</span>

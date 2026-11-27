@@ -39,7 +39,7 @@ export function ResetPasswordForm({ token, successMessage, error, isSubmitting =
         <div role="status" className="p-3 text-sm text-green-800 bg-green-50 rounded-lg border border-green-200">
           {successMessage}
         </div>
-        <Link href="/" className="inline-block text-sm font-semibold text-[#182860] hover:text-[#757DC3] hover:underline">
+        <Link href="/" className="inline-block text-sm font-semibold text-accent hover:text-accent hover:underline">
           Ir para o login
         </Link>
       </div>
@@ -64,7 +64,7 @@ export function ResetPasswordForm({ token, successMessage, error, isSubmitting =
           required
           placeholder="••••••••"
           disabled={isSubmitting}
-          className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#757DC3] text-black placeholder-gray-500 disabled:opacity-60"
+          className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent text-black placeholder-gray-500 disabled:opacity-60"
         />
       </div>
 
@@ -78,7 +78,7 @@ export function ResetPasswordForm({ token, successMessage, error, isSubmitting =
           required
           placeholder="••••••••"
           disabled={isSubmitting}
-          className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#757DC3] text-black placeholder-gray-500 disabled:opacity-60"
+          className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent text-black placeholder-gray-500 disabled:opacity-60"
         />
       </div>
 

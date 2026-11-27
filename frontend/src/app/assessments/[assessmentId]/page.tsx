@@ -31,7 +31,7 @@ export default function StudentAssessmentDetailsPage() {
   }, [assessmentId]);
 
   return (
-    <main className="w-full min-h-screen bg-[#F5F5F7] text-gray-800 flex flex-col items-center justify-center px-5 py-8 font-sans">
+    <main className="w-full min-h-screen bg-bg text-gray-800 flex flex-col items-center justify-center px-5 py-8 font-sans">
       <div className="w-full max-w-md bg-white rounded-[1.5rem] border border-gray-200 p-6 shadow-sm flex flex-col gap-4">
         <h1 className="text-xl font-bold text-gray-900">
           Resultado da Autoavaliação
@@ -45,8 +45,8 @@ export default function StudentAssessmentDetailsPage() {
               Aluno: <span className="font-bold text-gray-900">{assessment.studentName}</span>
             </p>
 
-            <div className="flex items-center justify-between bg-[#EEEDF8] rounded-2xl p-4 border border-[#757DC3]/30">
-              <span className="text-sm font-semibold text-[#2E3A70]">
+            <div className="flex items-center justify-between bg-primary-container rounded-2xl p-4 border border-outline-strong/30">
+              <span className="text-sm font-semibold text-accent">
                 Nota Final:
               </span>
               <SelfAssessmentGrade

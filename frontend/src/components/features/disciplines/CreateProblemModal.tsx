@@ -61,7 +61,7 @@ export function CreateProblemModal({ problem, onClose, onSubmit, onEditPreset }:
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="bg-[#4354A0] w-full max-w-sm rounded-3xl p-6 text-white shadow-2xl relative"
+        className="bg-primary w-full max-w-sm rounded-3xl p-6 text-white shadow-2xl relative"
       >
         <button
           type="button"
@@ -105,7 +105,7 @@ export function CreateProblemModal({ problem, onClose, onSubmit, onEditPreset }:
               maxLength={TITLE_MAX_LENGTH}
               placeholder="Problema 1"
               autoFocus
-              className="w-full bg-white text-gray-900 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#757DC3]"
+              className="w-full bg-white text-gray-900 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-accent"
             />
           </div>
 
@@ -120,7 +120,7 @@ export function CreateProblemModal({ problem, onClose, onSubmit, onEditPreset }:
               disabled={isSubmitting}
               placeholder="Descreva a situação-problema"
               rows={3}
-              className="w-full bg-white text-gray-900 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#757DC3] resize-none"
+              className="w-full bg-white text-gray-900 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-accent resize-none"
             />
           </div>
         </div>
@@ -128,7 +128,7 @@ export function CreateProblemModal({ problem, onClose, onSubmit, onEditPreset }:
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full bg-[#757DC3] hover:bg-[#636BAE] text-white py-3 rounded-xl font-bold text-sm shadow-md transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
+          className="w-full bg-primary hover:bg-primary text-white py-3 rounded-xl font-bold text-sm shadow-md transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
         >
           {isSubmitting ? (isEditing ? "Salvando..." : "Criando...") : isEditing ? "Salvar" : "Criar"}
         </button>

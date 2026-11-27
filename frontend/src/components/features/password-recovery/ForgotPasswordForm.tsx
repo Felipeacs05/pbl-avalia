@@ -49,14 +49,14 @@ export function ForgotPasswordForm({ successMessage, error = null, isSubmitting 
           required
           placeholder="seu@email.com"
           disabled={isSubmitting}
-          className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#757DC3] text-black placeholder-gray-500 disabled:opacity-60"
+          className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent text-black placeholder-gray-500 disabled:opacity-60"
         />
       </div>
 
       <LoginButton text={isSubmitting ? "Enviando..." : "Enviar link"} type="submit" disabled={isSubmitting} />
 
       <div className="text-center pt-2">
-        <Link href="/" className="text-sm font-semibold text-[#182860] hover:text-[#757DC3] hover:underline">
+        <Link href="/" className="text-sm font-semibold text-accent hover:text-accent hover:underline">
           Voltar para o login
         </Link>
       </div>

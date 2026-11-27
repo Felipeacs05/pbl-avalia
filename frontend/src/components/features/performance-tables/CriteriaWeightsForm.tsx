@@ -110,7 +110,7 @@ export function CriteriaWeightsForm({
                     handleWeightChange(criterion.criterionId, e.target.value)
                   }
                   aria-invalid={isInvalid}
-                  className={`w-20 px-3 py-2 text-center rounded-xl border font-bold text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#757DC3] ${
+                  className={`w-20 px-3 py-2 text-center rounded-xl border font-bold text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-accent ${
                     isInvalid ? "border-red-400" : "border-gray-300"
                   }`}
                   aria-label={criterion.criteriaName}
@@ -146,7 +146,7 @@ export function CriteriaWeightsForm({
       <button
         type="submit"
         disabled={isSubmitting || !canSubmit}
-        className="w-full bg-[#757DC3] hover:bg-[#6870B5] active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 mt-2"
+        className="w-full bg-primary hover:bg-primary active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 mt-2"
       >
         <span>{isSubmitting ? "Salvando..." : "Salvar Pesos"}</span>
       </button>

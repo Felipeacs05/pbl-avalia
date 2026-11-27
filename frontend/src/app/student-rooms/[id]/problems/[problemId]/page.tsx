@@ -13,9 +13,9 @@ import { useStudentRoomAccess } from "../../../../../hooks/useStudentRoomAccess"
 
 // Cores alternadas dos cards de sessão
 const SESSION_GRADIENTS = [
-  "from-[#3B4899] to-[#4354A0]",
-  "from-[#2D3A7C] to-[#4354A0]",
-  "from-[#1E285E] to-[#34438E]",
+  "from-primary to-primary-container",
+  "from-primary to-primary-container",
+  "from-primary to-primary-container",
 ];
 
 export default function StudentProblemSessionsPage() {
@@ -54,14 +54,14 @@ export default function StudentProblemSessionsPage() {
 
   if (!hasAccess) {
     return isCheckingAccess ? (
-      <main className="w-full min-h-screen bg-[#F5F5F5] flex items-center justify-center">
+      <main className="w-full min-h-screen bg-bg flex items-center justify-center">
         <p className="text-sm text-gray-500">Carregando...</p>
       </main>
     ) : null;
   }
 
   return (
-    <main className="w-full min-h-screen bg-[#F5F5F5] font-sans relative flex flex-col">
+    <main className="w-full min-h-screen bg-bg font-sans relative flex flex-col">
       {/* Header responsivo igual ao professor */}
       <ProblemDetailsHeader
         disciplineTag={disciplineTag}
@@ -139,7 +139,7 @@ export default function StudentProblemSessionsPage() {
               <button
                 type="button"
                 onClick={() => setActiveModal("self")}
-                className="w-full bg-[#757DC3] hover:bg-[#636BAE] active:scale-[0.98] text-white py-3 px-4 rounded-xl font-semibold text-xs sm:text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full bg-primary hover:bg-primary active:scale-[0.98] text-white py-3 px-4 rounded-xl font-semibold text-xs sm:text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <UserCheck size={17} />
                 <span>Autoavaliação</span>
@@ -148,7 +148,7 @@ export default function StudentProblemSessionsPage() {
               <button
                 type="button"
                 onClick={() => setActiveModal("peer")}
-                className="w-full bg-[#4354A0] hover:bg-[#364485] active:scale-[0.98] text-white py-3 px-4 rounded-xl font-semibold text-xs sm:text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full bg-primary hover:bg-primary active:scale-[0.98] text-white py-3 px-4 rounded-xl font-semibold text-xs sm:text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Users size={17} />
                 <span>Avaliação por pares</span>

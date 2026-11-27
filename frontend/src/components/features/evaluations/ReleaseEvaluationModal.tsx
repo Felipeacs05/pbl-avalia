@@ -56,7 +56,7 @@ export function ReleaseEvaluationModal({
       {/* Modal Card Container */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[460px] bg-[#334195] border border-white/20 rounded-3xl p-6 sm:p-7 shadow-2xl relative flex flex-col gap-6 text-white transform transition-all animate-in zoom-in-95 duration-200"
+        className="w-full max-w-[460px] bg-primary border border-white/20 rounded-3xl p-6 sm:p-7 shadow-2xl relative flex flex-col gap-6 text-white transform transition-all animate-in zoom-in-95 duration-200"
       >
         {/* Header */}
         <div className="flex items-start justify-between gap-4">
@@ -67,7 +67,7 @@ export function ReleaseEvaluationModal({
             >
               Liberar avaliações
             </h2>
-            <p className="text-sm text-[#C4CAEC] mt-1 leading-snug">
+            <p className="text-sm text-accent mt-1 leading-snug">
               Selecione a avaliação para ser liberada para os alunos.
             </p>
           </div>
@@ -119,7 +119,7 @@ export function ReleaseEvaluationModal({
             type="button"
             onClick={onConfirm}
             disabled={isSubmitting}
-            className="w-full bg-[#717DBF] hover:bg-[#626EAF] active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed text-white py-3.5 rounded-2xl font-semibold text-base shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer focus:outline-none focus:ring-2 focus:ring-white/40"
+            className="w-full bg-primary hover:bg-primary active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed text-white py-3.5 rounded-2xl font-semibold text-base shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer focus:outline-none focus:ring-2 focus:ring-white/40"
           >
             {isSubmitting ? (
               <>

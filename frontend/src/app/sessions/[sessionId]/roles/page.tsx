@@ -16,7 +16,7 @@ export default function SessionRolesPage() {
   const { roster, dateLabel, isLoading, error } = useSessionRoster(sessionId);
 
   return (
-    <div className="w-full min-h-screen bg-[#F5F5F7] text-gray-800 flex flex-col font-sans">
+    <div className="w-full min-h-screen bg-bg text-gray-800 flex flex-col font-sans">
       <header className="w-full bg-white/80 backdrop-blur-md border-b border-gray-200/70 sticky top-0 z-40 px-4 py-3 flex items-center gap-3">
         <button
           type="button"

@@ -43,7 +43,7 @@ export default function PeerEvaluationPage() {
   const isLoading = isLoadingStatus || isLoadingGroup;
 
   return (
-    <main className="w-full min-h-screen bg-[#F5F5F5] font-sans flex flex-col items-center justify-center px-5">
+    <main className="w-full min-h-screen bg-bg font-sans flex flex-col items-center justify-center px-5">
       {toastMessage && <Toast message={toastMessage} type="success" onClose={() => setToastMessage(null)} />}
 
       <div className="w-full max-w-sm flex flex-col items-center gap-3">
@@ -52,7 +52,7 @@ export default function PeerEvaluationPage() {
           type="button"
           onClick={() => setIsModalOpen(true)}
           disabled={isLoading || !isPeerEvaluationOpen}
-          className="w-full py-3.5 rounded-2xl font-semibold text-sm shadow-md transition-all flex items-center justify-center gap-2 bg-[#4354A0] hover:bg-[#384890] text-white active:scale-[0.98] cursor-pointer disabled:bg-gray-300 disabled:text-gray-500 disabled:shadow-none disabled:cursor-not-allowed disabled:active:scale-100"
+          className="w-full py-3.5 rounded-2xl font-semibold text-sm shadow-md transition-all flex items-center justify-center gap-2 bg-primary hover:bg-primary text-white active:scale-[0.98] cursor-pointer disabled:bg-gray-300 disabled:text-gray-500 disabled:shadow-none disabled:cursor-not-allowed disabled:active:scale-100"
         >
           {isPeerEvaluationOpen || isLoading ? <Users size={18} /> : <Lock size={18} />}
           <span>{isLoading ? "Carregando..." : "Avaliação por pares"}</span>

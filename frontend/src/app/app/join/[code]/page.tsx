@@ -66,12 +66,12 @@ export default function JoinByLinkPage() {
   }, [rawCode, push]);
 
   return (
-    <div className="w-full min-h-screen bg-[#F8F9FA] flex flex-col items-center justify-center p-6 font-sans">
+    <div className="w-full min-h-screen bg-bg flex flex-col items-center justify-center p-6 font-sans">
       <div className="w-full max-w-sm bg-white rounded-3xl p-8 shadow-xl border border-gray-100 flex flex-col items-center text-center">
         {status === "loading" && (
           <>
-            <div className="w-14 h-14 rounded-full bg-[#EAEFFD] text-[#182860] flex items-center justify-center mb-4 animate-pulse">
-              <div className="w-6 h-6 border-3 border-[#182860] border-t-transparent rounded-full animate-spin" />
+            <div className="w-14 h-14 rounded-full bg-primary text-accent flex items-center justify-center mb-4 animate-pulse">
+              <div className="w-6 h-6 border-3 border-outline-strong border-t-transparent rounded-full animate-spin" />
             </div>
             <h2 className="text-lg font-bold text-gray-900 mb-2">Entrando na sala...</h2>
             <p className="text-xs text-gray-500">
@@ -104,7 +104,7 @@ export default function JoinByLinkPage() {
             <button
               type="button"
               onClick={() => push("/student-rooms")}
-              className="w-full py-3 text-xs font-semibold text-white bg-[#182860] hover:bg-[#121e48] rounded-xl transition-colors cursor-pointer"
+              className="w-full py-3 text-xs font-semibold text-white bg-primary hover:bg-primary rounded-xl transition-colors cursor-pointer"
             >
               Ir para Minhas Salas
             </button>

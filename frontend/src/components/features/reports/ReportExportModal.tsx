@@ -70,7 +70,7 @@ export function ReportExportModal({
         aria-modal="true"
         aria-labelledby="report-export-modal-title"
         onClick={(e) => e.stopPropagation()}
-        className="bg-[#4354A0] text-white w-full max-w-lg rounded-[1.75rem] p-6 sm:p-8 shadow-2xl relative flex flex-col gap-5"
+        className="bg-primary text-white w-full max-w-lg rounded-[1.75rem] p-6 sm:p-8 shadow-2xl relative flex flex-col gap-5"
       >
         <button
           type="button"

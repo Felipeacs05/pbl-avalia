@@ -28,8 +28,8 @@ export function EvaluationStudentRow({
     student.status === "ABSENT" || student.status === "JUSTIFIED_ABSENCE";
 
   const rowTone = isExplicitAbsent
-    ? "bg-[#71717A] border-[#27272A] text-white"
-    : "bg-[#3B4C9B] border-[#4F5FB5] text-white";
+    ? "bg-primary border-outline-strong text-white"
+    : "bg-primary border-outline-strong text-white";
 
   const actionButtonTone = isExplicitAbsent
     ? "bg-black/30 text-white hover:bg-black/40 active:bg-black/50"
@@ -54,7 +54,7 @@ export function EvaluationStudentRow({
     <li
       // selecionado: contorno azul; não selecionado: balão mais apagado
       className={`w-full rounded-full border-2 p-1.5 pr-3 sm:p-2 sm:pr-4 flex items-center gap-2 sm:gap-3.5 shadow-sm transition-all duration-200 ${rowTone} ${
-        isSelected ? "ring-4 ring-[#0099FF] ring-offset-2 ring-offset-[#F5F5F7]" : "opacity-70"
+        isSelected ? "ring-4 ring-accent ring-offset-2 ring-offset-bg" : "opacity-70"
       }`}
     >
       <button
@@ -63,7 +63,7 @@ export function EvaluationStudentRow({
         aria-pressed={isSelected}
         aria-label={`Selecionar ${student.name} para publicar as notas`}
         className={`w-7 h-7 shrink-0 rounded-full border-2 flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-white ${
-          isSelected ? "bg-[#0099FF] border-[#0099FF] text-white" : "bg-transparent border-white/70 text-transparent"
+          isSelected ? "bg-primary border-outline-strong text-white" : "bg-transparent border-white/70 text-transparent"
         }`}
       >
         <Check size={16} strokeWidth={3} />

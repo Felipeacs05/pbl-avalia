@@ -111,7 +111,7 @@ export function PeerEvaluationModal({ isOpen, onClose, isEvaluationOpen, peers, 
       >
         {/* Cabeçalho: mesmo formato do modal de Tags e da autoavaliação */}
         <div className="flex items-start gap-3">
-          <div className="w-11 h-11 shrink-0 rounded-xl bg-[#EEEDF8] text-[#4354A0] flex items-center justify-center">
+          <div className="w-11 h-11 shrink-0 rounded-xl bg-primary-container text-accent flex items-center justify-center">
             <Users size={22} />
           </div>
           <div className="flex-1">
@@ -134,7 +134,7 @@ export function PeerEvaluationModal({ isOpen, onClose, isEvaluationOpen, peers, 
         {!isEvaluationOpen ? (
           <>
             <div role="status" className="flex flex-col items-center text-center py-4">
-              <div className="w-12 h-12 rounded-full bg-[#EEEDF8] text-[#4354A0] flex items-center justify-center mb-3">
+              <div className="w-12 h-12 rounded-full bg-primary-container text-accent flex items-center justify-center mb-3">
                 <Lock size={22} />
               </div>
               <h3 className="text-base font-bold mb-1">Período de avaliação entre pares encerrado/inativo</h3>
@@ -145,7 +145,7 @@ export function PeerEvaluationModal({ isOpen, onClose, isEvaluationOpen, peers, 
             <button
               type="button"
               onClick={onClose}
-              className="w-full py-3.5 rounded-2xl bg-[#4354A0] hover:bg-[#384890] text-white font-bold text-sm transition-colors"
+              className="w-full py-3.5 rounded-2xl bg-primary hover:bg-primary text-white font-bold text-sm transition-colors"
             >
               Entendi
             </button>
@@ -209,7 +209,7 @@ export function PeerEvaluationModal({ isOpen, onClose, isEvaluationOpen, peers, 
                 // Enquanto envia, também fica desativado
                 disabled={!canSubmit || isSubmitting}
                 className={`py-3.5 rounded-2xl font-bold text-sm transition-colors flex items-center justify-center gap-2 disabled:cursor-not-allowed ${
-                  canSubmit ? "bg-[#4354A0] hover:bg-[#384890] text-white disabled:opacity-70" : "bg-gray-300 text-gray-500"
+                  canSubmit ? "bg-primary hover:bg-primary text-white disabled:opacity-70" : "bg-gray-300 text-gray-500"
                 }`}
               >
                 {isSubmitting ? (

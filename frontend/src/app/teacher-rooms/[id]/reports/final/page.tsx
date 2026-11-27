@@ -18,7 +18,7 @@ export default function ClassFinalReportPage() {
   const disciplineTag = room ? `${room.code} - ${room.semester ?? ""}` : "...";
 
   return (
-    <main className="w-full min-h-screen bg-[#F5F5F5] font-sans flex flex-col">
+    <main className="w-full min-h-screen bg-bg font-sans flex flex-col">
       <ProblemDetailsHeader
         disciplineTag={disciplineTag}
         onBack={() => router.push(`/teacher-rooms/${roomId}/disciplines`)}

@@ -60,9 +60,9 @@ export function PhotoRosterList({ roomId }: PhotoRosterListProps) {
 
   return (
     <div className="w-full max-w-5xl mx-auto flex flex-col items-center">
-      {/* 1. Destaque Central: Título "Carômetro" */}
-      <div className="w-full max-w-sm sm:max-w-md bg-white rounded-[2rem] py-4 sm:py-4.5 px-8 shadow-sm border border-gray-100/80 mb-6 sm:mb-8 text-center">
-        <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
+      {/* 1. Destaque Central: Título "Carômetro" (informativo, sem formato de pílula/botão) */}
+      <div className="w-full mb-6 sm:mb-8 text-center">
+        <h2 className="text-2xl sm:text-3xl font-bold text-on-surface tracking-tight">
           Carômetro
         </h2>
       </div>

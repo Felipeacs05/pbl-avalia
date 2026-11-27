@@ -48,8 +48,8 @@ export function EvaluationReviewList({
         );
 
         const cardTone = isPending
-          ? "bg-[#5A607A] border-[#7B829E] opacity-65 text-white/90"
-          : "bg-gradient-to-r from-[#313B72] to-[#4354A0] border-[#6473BC] text-white";
+          ? "bg-primary border-outline-strong opacity-65 text-white/90"
+          : "bg-gradient-to-r from-primary to-primary-container border-outline-strong text-white";
 
         return (
           <li
@@ -114,7 +114,7 @@ export function EvaluationReviewList({
             ) : (
               <div
                 data-testid={`score-badge-${student.studentId}`}
-                className="min-w-[72px] sm:min-w-[82px] py-1.5 px-4 rounded-full bg-[#364385] border-2 border-[#7585CC] text-center font-bold text-white text-sm sm:text-base shadow-inner select-none"
+                className="min-w-[72px] sm:min-w-[82px] py-1.5 px-4 rounded-full bg-primary border-2 border-outline-strong text-center font-bold text-white text-sm sm:text-base shadow-inner select-none"
               >
                 {formatReviewScore(student.score)}
               </div>

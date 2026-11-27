@@ -99,7 +99,7 @@ export function AssignRoleModal({
         </button>
 
         <div className="flex items-center gap-3 mb-2">
-          <div className="w-10 h-10 rounded-2xl bg-[#EEEDF8] text-[#4354A0] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-2xl bg-primary-container text-accent flex items-center justify-center shrink-0">
             <SessionRoleIcon role={selectedRole} size={22} />
           </div>
           <div>
@@ -143,13 +143,13 @@ export function AssignRoleModal({
                 aria-pressed={isSelected}
                 className={`w-full text-left p-3.5 rounded-2xl border-2 transition-all flex items-start gap-3 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${
                   isSelected
-                    ? "border-[#4354A0] bg-[#EEEDF8]/50 shadow-xs ring-1 ring-[#4354A0]"
+                    ? "border-outline-strong bg-primary-container/50 shadow-xs ring-1 ring-accent"
                     : "border-gray-200 hover:border-gray-300 hover:bg-gray-50"
                 }`}
               >
                 <div
                   className={`w-5 h-5 rounded-full border-2 mt-0.5 flex items-center justify-center shrink-0 ${
-                    isSelected ? "border-[#4354A0] bg-[#4354A0] text-white" : "border-gray-300"
+                    isSelected ? "border-outline-strong bg-primary text-white" : "border-gray-300"
                   }`}
                 >
                   {isSelected && <Check size={12} strokeWidth={3} />}
@@ -185,7 +185,7 @@ export function AssignRoleModal({
             aria-pressed={selectedRole === null}
             className={`w-full text-left p-3 rounded-2xl border transition-all flex items-center gap-3 cursor-pointer ${
               selectedRole === null
-                ? "border-[#4354A0] bg-[#EEEDF8]/30 font-semibold"
+                ? "border-outline-strong bg-primary-container/30 font-semibold"
                 : "border-dashed border-gray-300 text-gray-500 hover:bg-gray-50"
             }`}
           >
@@ -212,7 +212,7 @@ export function AssignRoleModal({
               }}
               aria-invalid={Boolean(gradeError)}
               className={`w-24 px-3 py-2 text-center rounded-xl border text-sm font-bold text-gray-800 focus:outline-none focus:ring-2 ${
-                gradeError ? "border-red-400 focus:ring-red-300" : "border-gray-300 focus:ring-[#4354A0]"
+                gradeError ? "border-red-400 focus:ring-red-300" : "border-gray-300 focus:ring-accent"
               }`}
             />
           </div>
@@ -247,7 +247,7 @@ export function AssignRoleModal({
             type="button"
             onClick={handleSave}
             disabled={unchanged}
-            className="flex-1 py-3 px-4 rounded-xl bg-[#4354A0] hover:bg-[#354382] text-white font-semibold text-sm shadow-sm transition-colors cursor-pointer text-center disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex-1 py-3 px-4 rounded-xl bg-primary hover:bg-primary text-white font-semibold text-sm shadow-sm transition-colors cursor-pointer text-center disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Confirmar Papel
           </button>

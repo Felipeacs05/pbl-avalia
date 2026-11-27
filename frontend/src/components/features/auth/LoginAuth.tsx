@@ -23,13 +23,13 @@ export function LoginAuth() {
     <form onSubmit={handleSubmit} className="space-y-4 w-full max-w-sm">
       {/* Exibe a mensagem de erro vermelha se a autenticação falhar */}
       {error && (
-        <div role="alert" className="p-3 text-xs text-red-600 bg-red-100 rounded-lg border border-red-200">
+        <div role="alert" className="p-3 text-xs font-semibold text-on-danger-container bg-danger-container rounded-xl border border-danger/40">
           {error}
         </div>
       )}
 
       <div>
-        <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">E-mail</label>
+        <label htmlFor="email" className="block text-sm font-medium text-on-surface mb-1">E-mail</label>
         <input
           id="email"
           type="email"
@@ -38,12 +38,12 @@ export function LoginAuth() {
           required
           placeholder="seu@email.com"
           disabled={isLoading}
-          className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#757DC3] text-black placeholder-gray-500 disabled:opacity-60"
+          className="w-full min-h-11 p-3 border border-outline-strong bg-surface-high rounded-xl focus:outline-none focus:ring-2 focus:ring-accent text-on-surface placeholder:text-on-surface-variant disabled:opacity-60"
         />
       </div>
 
       <div>
-        <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">Senha</label>
+        <label htmlFor="password" className="block text-sm font-medium text-on-surface mb-1">Senha</label>
         <input
           id="password"
           type="password"
@@ -52,12 +52,12 @@ export function LoginAuth() {
           required
           placeholder="••••••••"
           disabled={isLoading}
-          className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#757DC3] text-black placeholder-gray-500 disabled:opacity-60"
+          className="w-full min-h-11 p-3 border border-outline-strong bg-surface-high rounded-xl focus:outline-none focus:ring-2 focus:ring-accent text-on-surface placeholder:text-on-surface-variant disabled:opacity-60"
         />
       </div>
 
       <div className="text-right -mt-2">
-        <Link href="/forgot-password" className="text-xs font-semibold text-[#182860] hover:text-[#757DC3] hover:underline">
+        <Link href="/forgot-password" className="text-xs font-semibold text-accent hover:underline">
           Esqueci minha senha
         </Link>
       </div>
@@ -65,9 +65,9 @@ export function LoginAuth() {
       <LoginButton text={isLoading ? "Entrando..." : "Entrar"} type="submit" disabled={isLoading} />
 
       <div className="text-center pt-2">
-        <p className="text-sm text-gray-600">
+        <p className="text-sm text-on-surface-variant">
           Não tem uma conta?{" "}
-          <Link href="/register" className="font-semibold text-[#182860] hover:text-[#757DC3] hover:underline">
+          <Link href="/register" className="font-semibold text-accent hover:underline">
             Cadastre-se
           </Link>
         </p>

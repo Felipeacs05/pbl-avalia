@@ -18,13 +18,13 @@ export function DisciplineHeader({
     <div className="mb-6 w-full flex flex-col items-center text-center">
       {/* Discipline title */}
       <div className="relative w-full flex items-center justify-center mb-2">
-        <h1 className="text-2xl font-bold text-[#182860] tracking-tight leading-tight text-center">
+        <h1 className="text-2xl font-bold text-on-surface tracking-tight leading-tight text-center">
           {name}
         </h1>
         {onMessageClass && (
           <button
             onClick={onMessageClass}
-            className="absolute right-0 hidden sm:flex items-center gap-1.5 bg-white border border-gray-200 rounded-xl px-3 py-1.5 text-xs font-semibold text-[#4354A0] hover:bg-[#F0F1FA] transition-colors active:scale-95 shadow-sm"
+            className="absolute right-0 hidden sm:flex items-center gap-1.5 min-h-11 bg-surface border border-outline-strong rounded-2xl px-3.5 py-2 text-xs font-semibold text-on-surface hover:bg-primary-container transition-colors active:scale-95 shadow-sm cursor-pointer"
             aria-label="Fale para turma"
           >
             <Upload size={14} />
@@ -34,7 +34,7 @@ export function DisciplineHeader({
       </div>
 
       {/* Discipline description */}
-      <p className="text-sm text-gray-500 leading-relaxed text-center max-w-2xl mx-auto mb-3">
+      <p className="text-sm text-on-surface-variant leading-relaxed text-center max-w-2xl mx-auto mb-3">
         {description}
       </p>
 
@@ -42,7 +42,7 @@ export function DisciplineHeader({
       {onMessageClass && (
         <button
           onClick={onMessageClass}
-          className="sm:hidden inline-flex items-center gap-1.5 bg-white border border-gray-200 rounded-xl px-3.5 py-1.5 text-xs font-semibold text-[#4354A0] hover:bg-[#F0F1FA] transition-colors active:scale-95 shadow-sm"
+          className="sm:hidden inline-flex items-center gap-1.5 min-h-11 bg-surface border border-outline-strong rounded-2xl px-3.5 py-2 text-xs font-semibold text-on-surface hover:bg-primary-container transition-colors active:scale-95 shadow-sm cursor-pointer"
           aria-label="Fale para turma"
         >
           <Upload size={14} />

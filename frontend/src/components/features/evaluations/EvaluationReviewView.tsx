@@ -43,7 +43,7 @@ export function EvaluationReviewView({
     : "TEC498 - 2026.2";
 
   return (
-    <div className="w-full min-h-screen bg-[#F5F5F5] text-gray-800 flex flex-col font-sans">
+    <div className="w-full min-h-screen bg-bg text-gray-800 flex flex-col font-sans">
       {toast && (
         <Toast
           message={toast.message}
@@ -76,7 +76,7 @@ export function EvaluationReviewView({
 
           {isLoading ? (
             <div className="py-16 flex flex-col items-center justify-center gap-3">
-              <div className="w-8 h-8 border-3 border-[#4354A0] border-t-transparent rounded-full animate-spin" />
+              <div className="w-8 h-8 border-3 border-outline-strong border-t-transparent rounded-full animate-spin" />
               <p className="text-sm text-gray-500 animate-pulse font-medium">
                 Carregando autoavaliações...
               </p>
@@ -96,13 +96,13 @@ export function EvaluationReviewView({
           )}
         </div>
 
-        <div className="sticky bottom-0 bg-[#F5F5F5] border-t border-gray-200/60 px-5 py-4">
+        <div className="sticky bottom-0 bg-bg border-t border-gray-200/60 px-5 py-4">
           <button
             type="button"
             onClick={launchAllGrades}
             disabled={isLoading || isSubmitting}
             data-testid="launch-grades-btn-mobile"
-            className="w-full bg-[#757DC3] hover:bg-[#636BAE] active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-sm shadow-sm transition-all text-center cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+            className="w-full bg-primary hover:bg-primary active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-sm shadow-sm transition-all text-center cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {isSubmitting ? "Processando..." : "Lançar Notas"}
           </button>
@@ -128,7 +128,7 @@ export function EvaluationReviewView({
             onClick={launchAllGrades}
             disabled={isLoading || isSubmitting}
             data-testid="launch-grades-btn"
-            className="w-full bg-[#757DC3] hover:bg-[#636BAE] active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+            className="w-full bg-primary hover:bg-primary active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
           >
             <CheckCircle2 size={18} />
             <span>{isSubmitting ? "Processando..." : "Lançar Notas"}</span>
@@ -139,7 +139,7 @@ export function EvaluationReviewView({
         <div className="w-1/2 overflow-y-auto max-h-[calc(100vh-8rem)]">
           {isLoading ? (
             <div className="py-20 flex flex-col items-center justify-center gap-3">
-              <div className="w-8 h-8 border-3 border-[#4354A0] border-t-transparent rounded-full animate-spin" />
+              <div className="w-8 h-8 border-3 border-outline-strong border-t-transparent rounded-full animate-spin" />
               <p className="text-sm text-gray-500 animate-pulse font-medium">
                 Carregando autoavaliações...
               </p>

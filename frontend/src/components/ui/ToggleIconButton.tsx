@@ -14,11 +14,11 @@ interface ToggleIconButtonProps
 const VARIANT_CLASSES = {
   glass: {
     off: "bg-white/15 text-white hover:bg-white/25",
-    on: "bg-white text-[#3B4C9B] shadow-sm",
+    on: "bg-white text-accent shadow-sm",
   },
   solid: {
     off: "bg-black text-white hover:bg-neutral-800",
-    on: "bg-[#4354A0] text-white ring-2 ring-white/70",
+    on: "bg-primary text-white ring-2 ring-white/70",
   },
 } as const;
 

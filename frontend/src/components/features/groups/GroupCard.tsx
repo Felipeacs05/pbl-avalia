@@ -22,7 +22,7 @@ export function GroupCard({
   return (
     <section 
       aria-label={group.name} 
-      className="bg-[#4354A0] text-white rounded-[1.5rem] p-5 md:p-6 shadow-md transition-all hover:shadow-lg flex flex-col justify-between"
+      className="bg-primary text-white rounded-[1.5rem] p-5 md:p-6 shadow-md transition-all hover:shadow-lg flex flex-col justify-between"
     >
       <div>
         {/* CABEÇALHO DO CARD */}
@@ -96,7 +96,7 @@ export function GroupCard({
         <button
           onClick={onAddMember}
           aria-label="Adicionar aluno"
-          className="w-full py-2.5 bg-[#757DC3] hover:bg-[#636BAE] text-white font-semibold rounded-xl text-sm transition-colors flex items-center justify-center gap-2 shadow-sm cursor-pointer mt-2"
+          className="w-full py-2.5 bg-primary hover:bg-primary text-white font-semibold rounded-xl text-sm transition-colors flex items-center justify-center gap-2 shadow-sm cursor-pointer mt-2"
         >
           <UserPlus size={16} />
           Adicionar aluno

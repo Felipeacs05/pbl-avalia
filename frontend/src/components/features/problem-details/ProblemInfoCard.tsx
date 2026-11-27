@@ -18,24 +18,24 @@ export function ProblemInfoCard({
   isStartingSession,
 }: ProblemInfoCardProps) {
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 w-full">
-      <h1 className="text-xl font-bold text-gray-900 leading-tight mb-2">
+    <div className="bg-surface rounded-3xl shadow-sm border border-outline p-6 w-full">
+      <h1 className="text-xl font-bold text-on-surface leading-tight mb-2">
         {title}
       </h1>
 
-      <div className="w-full h-px bg-gray-200 mb-3" />
+      <div className="w-full h-px bg-outline mb-3" />
 
-      <p className="text-sm text-gray-500 leading-relaxed mb-5">
+      <p className="text-sm text-on-surface-variant leading-relaxed mb-5">
         {description}
       </p>
 
       <button
         onClick={onStartSession}
         disabled={isStartingSession}
-        className="w-full bg-[#182860] hover:bg-[#0f1d4a] active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed text-white py-3.5 rounded-2xl font-semibold text-sm shadow-md transition-all flex items-center justify-center gap-3 group"
+        className="w-full min-h-11 bg-primary hover:brightness-110 active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed text-on-primary py-3.5 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-3 group cursor-pointer"
       >
-        <span className="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center group-hover:bg-white/25 transition-colors">
-          <Play size={16} className="text-white fill-white ml-0.5" />
+        <span className="w-8 h-8 rounded-full bg-on-primary/15 flex items-center justify-center group-hover:bg-on-primary/25 transition-colors">
+          <Play size={16} className="text-on-primary fill-on-primary ml-0.5" />
         </span>
         {isStartingSession ? "Iniciando..." : "Iniciar Sessão"}
       </button>

@@ -60,7 +60,7 @@ export function AttendanceStatusModal({
         </button>
 
         <div className="flex items-center gap-3 mb-2">
-          <div className="w-10 h-10 rounded-2xl bg-[#EEEDF8] text-[#4354A0] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-2xl bg-primary-container text-accent flex items-center justify-center shrink-0">
             <ClipboardCheck size={22} />
           </div>
           <div>
@@ -89,13 +89,13 @@ export function AttendanceStatusModal({
                 aria-pressed={isSelected}
                 className={`w-full text-left p-3.5 rounded-2xl border-2 transition-all flex items-center gap-3 cursor-pointer ${
                   isSelected
-                    ? "border-[#4354A0] bg-[#EEEDF8]/50 shadow-xs ring-1 ring-[#4354A0]"
+                    ? "border-outline-strong bg-primary-container/50 shadow-xs ring-1 ring-accent"
                     : "border-gray-200 hover:border-gray-300 hover:bg-gray-50"
                 }`}
               >
                 <div
                   className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${
-                    isSelected ? "bg-[#4354A0] text-white" : "bg-gray-100 text-gray-600"
+                    isSelected ? "bg-primary text-white" : "bg-gray-100 text-gray-600"
                   }`}
                 >
                   {icon}
@@ -111,7 +111,7 @@ export function AttendanceStatusModal({
                   </div>
                   <p className="text-xs text-gray-500 leading-relaxed">{STATUS_DESCRIPTIONS[status]}</p>
                 </div>
-                {isSelected && <Check size={18} className="text-[#4354A0] shrink-0" />}
+                {isSelected && <Check size={18} className="text-accent shrink-0" />}
               </button>
             );
           })}
@@ -129,7 +129,7 @@ export function AttendanceStatusModal({
             type="button"
             onClick={handleConfirm}
             disabled={!selected || selected === currentStatus}
-            className="flex-1 py-3 px-4 rounded-xl bg-[#4354A0] hover:bg-[#354382] text-white font-semibold text-sm shadow-sm transition-colors cursor-pointer text-center disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex-1 py-3 px-4 rounded-xl bg-primary hover:bg-primary text-white font-semibold text-sm shadow-sm transition-colors cursor-pointer text-center disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Confirmar
           </button>

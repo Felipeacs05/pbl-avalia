@@ -59,12 +59,12 @@ export function ReportExportPanel({
         <div className="flex items-start sm:items-center gap-3.5">
           <div
             aria-hidden="true"
-            className="w-11 h-11 rounded-2xl bg-[#EEF1FB] text-[#4354A0] flex items-center justify-center shrink-0"
+            className="w-11 h-11 rounded-2xl bg-primary text-accent flex items-center justify-center shrink-0"
           >
             <Download size={20} aria-hidden="true" />
           </div>
           <div className="flex flex-col">
-            <h2 className="text-base sm:text-lg font-bold text-[#182860] leading-snug">
+            <h2 className="text-base sm:text-lg font-bold text-accent leading-snug">
               {title ?? defaults.title}
             </h2>
             <p className="text-xs sm:text-sm text-gray-500 mt-0.5 leading-relaxed">

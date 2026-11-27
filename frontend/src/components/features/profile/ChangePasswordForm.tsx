@@ -12,7 +12,7 @@ interface ChangePasswordFormProps {
 }
 
 const inputClassName =
-  "w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#757DC3] text-black placeholder-gray-500 disabled:opacity-60";
+  "w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent text-black placeholder-gray-500 disabled:opacity-60";
 
 // A troca exige a senha atual (confirmação da senha anterior, pela US)
 export function ChangePasswordForm({ isSubmitting = false, successMessage, error, onSubmit }: ChangePasswordFormProps) {

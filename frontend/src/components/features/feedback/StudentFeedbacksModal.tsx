@@ -23,14 +23,14 @@ export function StudentFeedbacksModal({
       data-testid="student-feedbacks-backdrop"
     >
       <div
-        className="bg-[#1B2559] w-full max-w-md md:max-w-lg rounded-[2rem] p-5 text-white shadow-2xl relative max-h-[85vh] flex flex-col border border-white/10"
+        className="bg-primary w-full max-w-md md:max-w-lg rounded-[2rem] p-5 text-white shadow-2xl relative max-h-[85vh] flex flex-col border border-white/10"
         role="dialog"
         aria-modal="true"
         aria-labelledby="student-feedbacks-title"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Cabeçalho escuro conforme Figma */}
-        <div className="bg-[#0B1131] rounded-2xl p-4 mb-4 flex items-center justify-between">
+        <div className="bg-primary rounded-2xl p-4 mb-4 flex items-center justify-between">
           <div>
             <h2 id="student-feedbacks-title" className="text-lg font-bold">
               Meus Feedbacks
@@ -66,16 +66,16 @@ export function StudentFeedbacksModal({
                 data-testid={`feedback-item-${item.id}`}
                 className={`rounded-2xl p-4 border transition-all ${
                   isClass
-                    ? "bg-[#3B498B] border-white/15"
-                    : "bg-[#090F2C] border-white/25"
+                    ? "bg-primary border-white/15"
+                    : "bg-primary border-white/25"
                 }`}
               >
                 <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-white/15">
                   <span
                     className={`text-xs font-semibold px-4 py-1 rounded-full border ${
                       isClass
-                        ? "bg-[#6C78B8] border-white/20 text-white"
-                        : "bg-[#1A2352] border-[#4A5699] text-white"
+                        ? "bg-primary border-white/20 text-white"
+                        : "bg-primary border-outline-strong text-white"
                     }`}
                   >
                     {isClass ? "Geral" : "Privado"}

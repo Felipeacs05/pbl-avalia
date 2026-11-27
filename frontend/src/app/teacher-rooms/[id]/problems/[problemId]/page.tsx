@@ -162,7 +162,7 @@ export default function ProblemDetailsPage() {
   };
 
   return (
-    <main className="w-full min-h-screen bg-[#F5F5F5] font-sans relative flex flex-col">
+    <main className="w-full min-h-screen bg-bg font-sans relative flex flex-col">
       {/* Toast Notification */}
       {toastMessage && (
         <Toast
@@ -193,7 +193,7 @@ export default function ProblemDetailsPage() {
       {isLoading ? (
         <div className="flex-1 flex items-center justify-center">
           <div className="text-center">
-            <div className="w-8 h-8 border-3 border-[#4354A0] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+            <div className="w-8 h-8 border-3 border-outline-strong border-t-transparent rounded-full animate-spin mx-auto mb-3" />
             <p className="text-sm text-gray-400 animate-pulse">
               Carregando problema...
             </p>
@@ -221,9 +221,9 @@ export default function ProblemDetailsPage() {
 
               {/* Status Badge when an evaluation is released */}
               {evaluationStatus.isReleased && (
-                <div className="bg-[#EEEDF8] border border-[#757DC3]/30 rounded-2xl p-4 flex items-center justify-between shadow-sm">
+                <div className="bg-primary-container border border-outline-strong/30 rounded-2xl p-4 flex items-center justify-between shadow-sm">
                   <div className="flex items-center gap-3">
-                    <CheckCircle2 className="text-[#4354A0]" size={20} />
+                    <CheckCircle2 className="text-accent" size={20} />
                     <div>
                       <p className="text-xs text-gray-500 font-medium">
                         Status da Avaliação
@@ -231,14 +231,14 @@ export default function ProblemDetailsPage() {
                       <p className="text-[11px] font-bold uppercase tracking-wide text-emerald-700">
                         Avaliações Abertas
                       </p>
-                      <p className="text-sm font-semibold text-[#4354A0]">
+                      <p className="text-sm font-semibold text-accent">
                         {releasedLabel}
                       </p>
                     </div>
                   </div>
                   <button
                     onClick={openModal}
-                    className="text-xs font-semibold text-[#4354A0] hover:text-[#334195] underline cursor-pointer"
+                    className="text-xs font-semibold text-accent hover:text-accent underline cursor-pointer"
                   >
                     Alterar
                   </button>
@@ -255,7 +255,7 @@ export default function ProblemDetailsPage() {
             </div>
 
             {/* Fixed-bottom footer action */}
-            <div className="sticky bottom-0 bg-[#F5F5F5] border-t border-gray-200/60 px-5 py-4 space-y-3">
+            <div className="sticky bottom-0 bg-bg border-t border-gray-200/60 px-5 py-4 space-y-3">
               <ReleaseEvaluationButton
                 onClick={openModal}
                 isLoading={isLoadingEvaluation}
@@ -267,7 +267,7 @@ export default function ProblemDetailsPage() {
                 type="button"
                 onClick={() => setIsFeedbackModalOpen(true)}
                 data-testid="open-feedback-modal-btn-mobile"
-                className="w-full py-3.5 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 bg-[#4354A0] hover:bg-[#364485] text-white active:scale-[0.98] cursor-pointer"
+                className="w-full py-3.5 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 bg-primary hover:bg-primary text-white active:scale-[0.98] cursor-pointer"
               >
                 <MessageSquarePlus size={18} aria-hidden="true" />
                 <span>Enviar Feedback</span>
@@ -276,7 +276,7 @@ export default function ProblemDetailsPage() {
                 type="button"
                 onClick={handleOpenProblemExport}
                 data-testid="open-problem-export-modal-btn-mobile"
-                className="w-full py-3.5 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 bg-[#757DC3] hover:bg-[#6870B5] text-white active:scale-[0.98] cursor-pointer"
+                className="w-full py-3.5 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 bg-primary hover:bg-primary text-white active:scale-[0.98] cursor-pointer"
               >
                 <BarChart3 size={18} aria-hidden="true" />
                 <span>Extrair Relatório do Problema</span>
@@ -297,9 +297,9 @@ export default function ProblemDetailsPage() {
 
               {/* Status Badge when an evaluation is released */}
               {evaluationStatus.isReleased && (
-                <div className="bg-[#EEEDF8] border border-[#757DC3]/30 rounded-2xl p-4 flex items-center justify-between shadow-sm">
+                <div className="bg-primary-container border border-outline-strong/30 rounded-2xl p-4 flex items-center justify-between shadow-sm">
                   <div className="flex items-center gap-3">
-                    <CheckCircle2 className="text-[#4354A0]" size={20} />
+                    <CheckCircle2 className="text-accent" size={20} />
                     <div>
                       <p className="text-xs text-gray-500 font-medium">
                         Status da Avaliação
@@ -307,14 +307,14 @@ export default function ProblemDetailsPage() {
                       <p className="text-[11px] font-bold uppercase tracking-wide text-emerald-700">
                         Avaliações Abertas
                       </p>
-                      <p className="text-sm font-semibold text-[#4354A0]">
+                      <p className="text-sm font-semibold text-accent">
                         {releasedLabel}
                       </p>
                     </div>
                   </div>
                   <button
                     onClick={openModal}
-                    className="text-xs font-semibold text-[#4354A0] hover:text-[#334195] underline cursor-pointer"
+                    className="text-xs font-semibold text-accent hover:text-accent underline cursor-pointer"
                   >
                     Alterar
                   </button>
@@ -333,7 +333,7 @@ export default function ProblemDetailsPage() {
                 type="button"
                 onClick={() => setIsFeedbackModalOpen(true)}
                 data-testid="open-feedback-modal-btn"
-                className="w-full py-3.5 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 bg-[#4354A0] hover:bg-[#364485] text-white active:scale-[0.98] cursor-pointer"
+                className="w-full py-3.5 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 bg-primary hover:bg-primary text-white active:scale-[0.98] cursor-pointer"
               >
                 <MessageSquarePlus size={18} aria-hidden="true" />
                 <span>Enviar Feedback</span>
@@ -343,7 +343,7 @@ export default function ProblemDetailsPage() {
                 type="button"
                 onClick={handleOpenProblemExport}
                 data-testid="open-problem-export-modal-btn"
-                className="w-full py-3.5 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 bg-[#757DC3] hover:bg-[#6870B5] text-white active:scale-[0.98] cursor-pointer"
+                className="w-full py-3.5 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 bg-primary hover:bg-primary text-white active:scale-[0.98] cursor-pointer"
               >
                 <BarChart3 size={18} aria-hidden="true" />
                 <span>Extrair Relatório do Problema</span>

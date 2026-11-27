@@ -15,7 +15,7 @@ interface PresetCriterionCardProps {
 
 export function PresetCriterionCard({ criterion, onEdit, onRemove }: PresetCriterionCardProps) {
   return (
-    <div className="w-full rounded-2xl border border-[#4F5FB5] bg-[#3B4C9B] px-4 py-3 flex items-center justify-between gap-3 text-white shadow-sm">
+    <div className="w-full rounded-2xl border border-outline-strong bg-primary px-4 py-3 flex items-center justify-between gap-3 text-white shadow-sm">
       <div className="min-w-0 flex-1">
         <p className="truncate text-base font-bold tracking-tight">{criterion.name}</p>
         <p className="text-xs font-medium text-indigo-200 mt-0.5">Peso {criterion.weight}%</p>

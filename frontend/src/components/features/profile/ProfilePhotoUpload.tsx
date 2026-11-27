@@ -53,7 +53,7 @@ export function ProfilePhotoUpload({ name, photoUrl, isUploading = false, onChan
 
   return (
     <div className="flex flex-col items-center gap-2">
-      <div className="relative w-28 h-28 rounded-full overflow-hidden bg-[#2D3A74] flex items-center justify-center">
+      <div className="relative w-28 h-28 rounded-full overflow-hidden bg-primary flex items-center justify-center">
         {shownUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={shownUrl} alt="Foto de perfil" className="w-full h-full object-cover" />
@@ -73,8 +73,8 @@ export function ProfilePhotoUpload({ name, photoUrl, isUploading = false, onChan
 
       <label
         htmlFor="profile-photo"
-        className={`flex items-center gap-1 text-sm font-semibold text-[#182860] ${
-          isUploading ? "opacity-60 cursor-not-allowed" : "cursor-pointer hover:text-[#757DC3] hover:underline"
+        className={`flex items-center gap-1 text-sm font-semibold text-accent ${
+          isUploading ? "opacity-60 cursor-not-allowed" : "cursor-pointer hover:text-accent hover:underline"
         }`}
       >
         <Camera size={16} />

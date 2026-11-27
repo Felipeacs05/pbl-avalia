@@ -68,8 +68,8 @@ export function AttendanceStudentRow({
   const role = roleState?.role ?? null;
   const roleBorder = role ? SESSION_ROLE_STYLES[role].border : null;
   const rowTone = isPresentLike
-    ? `bg-[#3B4C9B] ${roleBorder ?? "border-[#4F5FB5]"} text-white`
-    : `bg-[#71717A] ${roleBorder ?? "border-[#27272A]"} text-white`;
+    ? `bg-primary ${roleBorder ?? "border-outline-strong"} text-white`
+    : `bg-primary ${roleBorder ?? "border-outline-strong"} text-white`;
   const isSaving = student.isSaving || Boolean(roleState?.isSaving);
   // só presentes/atrasados recebem papel
   const canOpenRoleModal = isPresentLike || role !== null;
@@ -170,7 +170,7 @@ export function AttendanceStudentRow({
             aria-haspopup="dialog"
             title={statusOption ? `Presença: ${statusOption.label}` : "Registrar presença"}
             className={`min-h-11 min-w-11 w-11 h-11 rounded-full flex items-center justify-center transition-all active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-white ${
-              statusOption ? "bg-white text-[#3B4C9B]" : actionButtonTone
+              statusOption ? "bg-white text-accent" : actionButtonTone
             }`}
           >
             {statusOption ? statusOption.icon : <ClipboardCheck size={20} aria-hidden="true" />}

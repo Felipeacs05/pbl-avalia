@@ -23,7 +23,7 @@ export function ProblemCard({
   return (
     <div
       onClick={onClick}
-      className="bg-[#4354A0] text-white p-5 rounded-[1.5rem] shadow-md cursor-pointer hover:bg-[#3b4b8f] transition-all active:scale-[0.98]"
+      className="bg-primary text-white p-5 rounded-[1.5rem] shadow-md cursor-pointer hover:bg-primary transition-all active:scale-[0.98]"
     >
       <h3 className="text-lg font-bold mb-1 tracking-wide">
         {problem.title}

@@ -48,7 +48,7 @@ export function EvaluationToggleCard({
         <h4 className="text-white font-semibold text-base tracking-wide">
           {title}
         </h4>
-        <p className="text-[#C4CAEC] text-xs sm:text-[13px] leading-relaxed mt-1">
+        <p className="text-accent text-xs sm:text-[13px] leading-relaxed mt-1">
           {description}
         </p>
       </div>
@@ -64,7 +64,7 @@ export function EvaluationToggleCard({
           onToggle();
         }}
         className={`relative inline-flex h-8 w-14 shrink-0 cursor-pointer items-center rounded-full p-1 transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-white/40 ${
-          isChecked ? "bg-[#B3BAE5]" : "bg-[#7B7B7B]"
+          isChecked ? "bg-primary" : "bg-primary"
         } ${disabled ? "cursor-not-allowed" : ""}`}
       >
         <span className="sr-only">{title}</span>

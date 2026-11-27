@@ -16,7 +16,7 @@ interface ProfileFormProps {
 }
 
 const inputClassName =
-  "w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#757DC3] text-black placeholder-gray-500 disabled:opacity-60";
+  "w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent text-black placeholder-gray-500 disabled:opacity-60";
 
 // Dados cadastrais: nome e foto podem mudar; o e-mail identifica a conta e fica só para leitura
 export function ProfileForm({ name, email, photoUrl, isSaving = false, successMessage, error, onSubmit }: ProfileFormProps) {

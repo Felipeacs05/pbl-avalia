@@ -14,9 +14,9 @@ interface SessionCardProps {
 }
 
 const GRADIENT_VARIANTS = [
-  "from-[#3B4899] to-[#4354A0]",
-  "from-[#4354A0] to-[#5566B8]",
-  "from-[#2D3A7C] to-[#4354A0]",
+  "from-primary to-primary-container",
+  "from-primary to-primary-container",
+  "from-primary to-primary-container",
 ] as const;
 
 export function SessionCard({

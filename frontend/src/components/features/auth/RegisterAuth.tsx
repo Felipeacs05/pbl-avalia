@@ -46,7 +46,7 @@ export function RegisterAuth() {
             required
             placeholder="Ex: João da Silva"
             disabled={loading}
-            className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#757DC3] disabled:opacity-60 placeholder-gray-400 text-gray-900"
+            className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent disabled:opacity-60 placeholder-gray-400 text-gray-900"
             />
         </div>
 
@@ -60,7 +60,7 @@ export function RegisterAuth() {
             required
             placeholder="seu@email.com"
             disabled={loading}
-            className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#757DC3] disabled:opacity-60 placeholder-gray-400 text-gray-900"
+            className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent disabled:opacity-60 placeholder-gray-400 text-gray-900"
             />
         </div>
 
@@ -75,7 +75,7 @@ export function RegisterAuth() {
                 required
                 placeholder="••••••••"
                 disabled={loading}
-                className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#757DC3] disabled:opacity-60 placeholder-gray-400 text-gray-900"
+                className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent disabled:opacity-60 placeholder-gray-400 text-gray-900"
             />
             </div>
             <div>
@@ -88,7 +88,7 @@ export function RegisterAuth() {
                 required
                 placeholder="••••••••"
                 disabled={loading}
-                className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#757DC3] disabled:opacity-60 placeholder-gray-400 text-gray-900"
+                className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent disabled:opacity-60 placeholder-gray-400 text-gray-900"
             />
             </div>
         </div>
@@ -105,7 +105,7 @@ export function RegisterAuth() {
             accept="image/png, image/jpeg, image/jpg"
             onChange={handleImageChange}
             disabled={loading}
-            className="w-full text-sm text-gray-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-[#CDD3EE] file:text-[#182860] hover:file:bg-[#b5beeb] transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+            className="w-full text-sm text-gray-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-primary-container file:text-accent hover:file:bg-primary transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
             />
             {image && (
             <p className="text-[11px] text-green-600 mt-2 font-semibold ml-1">
@@ -117,7 +117,7 @@ export function RegisterAuth() {
         <button
             type="submit"
             disabled={loading}
-            className="w-full min-h-11 min-w-11 bg-[#757DC3] hover:bg-[#636BAE] text-white py-3 rounded-xl font-semibold text-sm shadow-sm transition-colors flex items-center justify-center disabled:opacity-70 disabled:cursor-not-allowed mt-4"
+            className="w-full min-h-11 min-w-11 bg-primary hover:bg-primary text-white py-3 rounded-xl font-semibold text-sm shadow-sm transition-colors flex items-center justify-center disabled:opacity-70 disabled:cursor-not-allowed mt-4"
         >
             {loading ? "Criando conta..." : "Cadastrar"}
         </button>
@@ -125,7 +125,7 @@ export function RegisterAuth() {
         <div className="text-center pt-2">
             <p className="text-sm text-gray-600">
             Já tem uma conta?{" "}
-            <Link href="/" className="font-semibold text-[#182860] hover:text-[#757DC3] hover:underline transition-colors">
+            <Link href="/" className="font-semibold text-accent hover:text-accent hover:underline transition-colors">
                 Faça login
             </Link>
             </p>

@@ -49,7 +49,7 @@ export function EditProblemModal({ problem, onSubmit, onClose }: EditProblemModa
             <button type="button" onClick={onClose} className="px-4 py-2 border rounded-lg text-sm">
               Cancelar
             </button>
-            <button type="submit" className="px-4 py-2 bg-[#4354A0] text-white rounded-lg text-sm font-semibold">
+            <button type="submit" className="px-4 py-2 bg-primary text-white rounded-lg text-sm font-semibold">
               Salvar
             </button>
           </div>

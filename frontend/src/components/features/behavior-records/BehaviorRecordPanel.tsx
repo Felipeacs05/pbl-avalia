@@ -72,7 +72,7 @@ export function BehaviorRecordPanel({
               type="button"
               disabled={isSaving}
               onClick={() => void onRegister({ tagId: tag.id })}
-              className="min-h-11 min-w-11 px-4 rounded-full border border-[#4354A0] text-[#2E3A70] text-sm font-semibold hover:bg-[#EEEDF8] active:scale-95 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="min-h-11 min-w-11 px-4 rounded-full border border-outline-strong text-accent text-sm font-semibold hover:bg-primary-container active:scale-95 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {tag.name}
             </button>
@@ -100,7 +100,7 @@ export function BehaviorRecordPanel({
             aria-invalid={isTooLong}
             placeholder="Escreva uma observação sobre o comportamento..."
             className={`w-full rounded-xl border p-3 text-sm text-gray-900 resize-none focus:outline-none focus:ring-2 disabled:opacity-60 ${
-              isTooLong ? "border-red-400 focus:ring-red-300" : "border-gray-300 focus:ring-[#4354A0]"
+              isTooLong ? "border-red-400 focus:ring-red-300" : "border-gray-300 focus:ring-accent"
             }`}
           />
         </div>
@@ -115,7 +115,7 @@ export function BehaviorRecordPanel({
           type="button"
           onClick={handleSaveText}
           disabled={!canSaveText}
-          className="w-full min-h-11 min-w-11 rounded-xl bg-[#4354A0] hover:bg-[#354382] text-white text-sm font-semibold transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full min-h-11 min-w-11 rounded-xl bg-primary hover:bg-primary text-white text-sm font-semibold transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         >
           Salvar observação
         </button>

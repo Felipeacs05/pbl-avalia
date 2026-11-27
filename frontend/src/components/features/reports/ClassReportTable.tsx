@@ -58,7 +58,7 @@ export function ClassReportTable({ report, isLoading, error }: ClassReportTableP
       ) : (
         <div className="w-full overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
           <table aria-label="Alunos ativos" className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-[#EEF0FA]">
+            <thead className="bg-primary">
               <tr>
                 <th scope="col" className={TH}>Aluno</th>
                 {report.problems.map((problem) => (
@@ -85,7 +85,7 @@ export function ClassReportTable({ report, isLoading, error }: ClassReportTableP
                     );
                   })}
                   <td
-                    className={`${TD} font-bold text-[#4354A0]`}
+                    className={`${TD} font-bold text-accent`}
                     title={student.weightedAverage === null ? EMPTY_VALUE_TITLE : undefined}
                   >
                     {student.weightedAverage === null ? EMPTY_VALUE : formatGrade(student.weightedAverage)}

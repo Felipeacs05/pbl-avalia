@@ -27,7 +27,7 @@ export function ClassRosterGrid({ students }: ClassRosterGridProps) {
             role="listitem"
             className="flex flex-col items-center p-3 rounded-2xl bg-white border border-gray-100 shadow-xs"
           >
-            <div className="w-16 h-16 rounded-full overflow-hidden bg-[#757DC3] text-white flex items-center justify-center font-bold text-sm mb-2">
+            <div className="w-16 h-16 rounded-full overflow-hidden bg-primary text-white flex items-center justify-center font-bold text-sm mb-2">
               {hasPhoto ? (
                 <img
                   src={student.profileImageUrl!}

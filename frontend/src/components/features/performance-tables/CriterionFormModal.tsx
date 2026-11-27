@@ -97,7 +97,7 @@ export function CriterionFormModal({ isOpen, criterion, existingNames, onClose, 
         </button>
 
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-[#EEEDF8] text-[#4354A0] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-2xl bg-primary-container text-accent flex items-center justify-center shrink-0">
             <ListChecks size={22} />
           </div>
           <div>
@@ -127,7 +127,7 @@ export function CriterionFormModal({ isOpen, criterion, existingNames, onClose, 
             aria-invalid={Boolean(error)}
             aria-describedby={error ? "criterion-name-error" : undefined}
             className={`w-full px-3.5 py-2.5 rounded-xl border text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 read-only:bg-gray-100 read-only:text-gray-500 ${
-              error ? "border-red-400 focus:ring-red-300" : "border-gray-300 focus:ring-[#4354A0]"
+              error ? "border-red-400 focus:ring-red-300" : "border-gray-300 focus:ring-accent"
             }`}
           />
           {error && (
@@ -158,7 +158,7 @@ export function CriterionFormModal({ isOpen, criterion, existingNames, onClose, 
               aria-invalid={Boolean(weightError)}
               aria-describedby={weightError ? "criterion-weight-error" : undefined}
               className={`w-24 px-3 py-2 text-center rounded-xl border font-bold text-sm text-gray-800 focus:outline-none focus:ring-2 ${
-                weightError ? "border-red-400 focus:ring-red-300" : "border-gray-300 focus:ring-[#4354A0]"
+                weightError ? "border-red-400 focus:ring-red-300" : "border-gray-300 focus:ring-accent"
               }`}
             />
           </div>
@@ -180,7 +180,7 @@ export function CriterionFormModal({ isOpen, criterion, existingNames, onClose, 
           </button>
           <button
             type="submit"
-            className="py-3 rounded-2xl bg-[#4354A0] hover:bg-[#384890] text-white font-bold text-sm transition-colors"
+            className="py-3 rounded-2xl bg-primary hover:bg-primary text-white font-bold text-sm transition-colors"
           >
             {isEditing ? "Salvar" : "Adicionar"}
           </button>

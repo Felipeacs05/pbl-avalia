@@ -46,8 +46,8 @@ export function ReportExportActions({
           aria-live="polite"
           className={
             isModal
-              ? "w-full rounded-xl bg-[#2E3A70]/90 border border-white/20 px-4 py-3 text-xs sm:text-sm font-semibold text-white flex items-center justify-center gap-2.5"
-              : "w-full rounded-xl bg-[#EEF1FB] border border-[#C5CCE8] px-4 py-3 text-xs sm:text-sm font-semibold text-[#2E3A70] flex items-center justify-center gap-2.5"
+              ? "w-full rounded-xl bg-primary/90 border border-white/20 px-4 py-3 text-xs sm:text-sm font-semibold text-white flex items-center justify-center gap-2.5"
+              : "w-full rounded-xl bg-primary border border-outline px-4 py-3 text-xs sm:text-sm font-semibold text-accent flex items-center justify-center gap-2.5"
           }
         >
           <Loader2
@@ -66,8 +66,8 @@ export function ReportExportActions({
           onClick={() => handleSelectFormat("PDF")}
           className={
             isModal
-              ? "w-full min-h-[46px] bg-white text-[#2E3A70] hover:bg-[#EEF1FB] py-3 px-4 rounded-xl font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              : "w-full min-h-[46px] bg-[#4354A0] hover:bg-[#364485] text-white py-3 px-4 rounded-xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4354A0]"
+              ? "w-full min-h-[46px] bg-white text-accent hover:bg-primary py-3 px-4 rounded-xl font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              : "w-full min-h-[46px] bg-primary hover:bg-primary text-white py-3 px-4 rounded-xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           }
         >
           <FileText size={18} aria-hidden="true" className="shrink-0" />
@@ -80,8 +80,8 @@ export function ReportExportActions({
           onClick={() => handleSelectFormat("XLSX")}
           className={
             isModal
-              ? "w-full min-h-[46px] bg-[#757DC3] hover:bg-[#6870B5] text-white py-3 px-4 rounded-xl font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              : "w-full min-h-[46px] bg-[#757DC3] hover:bg-[#646CB2] text-white py-3 px-4 rounded-xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4354A0]"
+              ? "w-full min-h-[46px] bg-primary hover:bg-primary text-white py-3 px-4 rounded-xl font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              : "w-full min-h-[46px] bg-primary hover:bg-primary text-white py-3 px-4 rounded-xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           }
         >
           <FileSpreadsheet size={18} aria-hidden="true" className="shrink-0" />

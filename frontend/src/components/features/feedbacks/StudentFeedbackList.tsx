@@ -79,11 +79,11 @@ export function StudentFeedbackList({
           <li
             key={`${safeProblemTitle}-${item.createdAt}-${index}`}
             role="listitem"
-            className="rounded-2xl bg-[#090F2C] border border-white/25 p-4 text-white shadow-sm"
+            className="rounded-2xl bg-primary border border-white/25 p-4 text-white shadow-sm"
           >
             <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-white/15">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#1A2352] border border-[#4A5699] text-white">
+                <span className="text-xs font-semibold px-3 py-1 rounded-full bg-primary border border-outline-strong text-white">
                   Privado
                 </span>
                 <span className="text-xs font-bold text-white/90">

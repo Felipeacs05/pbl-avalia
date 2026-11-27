@@ -30,7 +30,7 @@ export default function GroupManagementPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F9FD] text-gray-800 flex flex-col justify-between">
+    <div className="min-h-screen bg-primary text-gray-800 flex flex-col justify-between">
       {/* CABEÇALHO GLOBAL */}
       <header className="w-full bg-white/70 backdrop-blur-md border-b border-gray-200/80 sticky top-0 z-40 px-4 md:px-8 py-3.5 flex items-center justify-between">
         <button 
@@ -41,7 +41,7 @@ export default function GroupManagementPage() {
           <ArrowLeft size={20} className="text-gray-700" />
         </button>
 
-        <div className="bg-[#C5CCE8] text-[#2E3A70] text-xs font-semibold px-5 py-1.5 rounded-full tracking-wide">
+        <div className="bg-primary-container text-accent text-xs font-semibold px-5 py-1.5 rounded-full tracking-wide">
           {isLoading ? "..." : room ? `${room.code} - ${room.semester ?? ""}` : "Sala"}
         </div>
 

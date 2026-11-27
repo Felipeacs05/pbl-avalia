@@ -36,7 +36,7 @@ export function AttendanceSessionView({
     : "TEC499 - 2026.2";
 
   return (
-    <div className="w-full min-h-screen bg-[#F5F5F7] text-gray-800 flex flex-col justify-between font-sans">
+    <div className="w-full min-h-screen bg-bg text-gray-800 flex flex-col justify-between font-sans">
       {/* Top Header */}
       <header className="w-full bg-white/80 backdrop-blur-md border-b border-gray-200/70 sticky top-0 z-40 px-4 sm:px-6 py-3 flex items-center justify-between">
         <button
@@ -48,7 +48,7 @@ export function AttendanceSessionView({
           <ArrowLeft size={22} />
         </button>
 
-        <div className="bg-[#C5CCE8] text-[#2E3A70] text-xs font-semibold px-5 py-1.5 rounded-full tracking-wide select-none">
+        <div className="bg-primary-container text-accent text-xs font-semibold px-5 py-1.5 rounded-full tracking-wide select-none">
           {roomCodeTag}
         </div>
 
@@ -64,7 +64,7 @@ export function AttendanceSessionView({
         {/* Content State: Loading, Error or Roster */}
         {isLoading ? (
           <div className="py-20 flex flex-col items-center justify-center gap-3">
-            <div className="w-8 h-8 border-3 border-[#4354A0] border-t-transparent rounded-full animate-spin" />
+            <div className="w-8 h-8 border-3 border-outline-strong border-t-transparent rounded-full animate-spin" />
             <p className="text-sm text-gray-500 animate-pulse font-medium">
               Carregando chamada da sessão...
             </p>
@@ -88,7 +88,7 @@ export function AttendanceSessionView({
           <button
             type="button"
             onClick={onEndSession}
-            className="w-full bg-[#757DC3] hover:bg-[#6870B5] active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all text-center cursor-pointer"
+            className="w-full bg-primary hover:bg-primary active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all text-center cursor-pointer"
           >
             Encerrar Sessão
           </button>
