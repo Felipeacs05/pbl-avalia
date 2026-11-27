@@ -3,6 +3,20 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { roomService } from "../../../../services/roomService";
+import type { Room } from "../../../../types/room";
+
+// Evita POST /rooms/join duplicado em montagens concorrentes (React StrictMode / duplo acesso ao link)
+const inFlightJoins = new Map<string, Promise<Room>>();
+
+function joinRoomOnce(code: string): Promise<Room> {
+  const existing = inFlightJoins.get(code);
+  if (existing) return existing;
+  const request = roomService.joinRoom(code).finally(() => {
+    inFlightJoins.delete(code);
+  });
+  inFlightJoins.set(code, request);
+  return request;
+}
 
 export default function JoinByLinkPage() {
   const params = useParams();
@@ -30,7 +44,7 @@ export default function JoinByLinkPage() {
 
     async function attemptJoin() {
       try {
-        const joinedRoom = await roomService.joinRoom(rawCode);
+        const joinedRoom = await joinRoomOnce(rawCode);
         if (isMounted) {
           setStatus("success");
           setTimeout(() => {

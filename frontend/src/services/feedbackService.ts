@@ -13,7 +13,7 @@ import {
   loadStoredFeedbacks,
 } from "../mocks/feedback.mock";
 import { authFetch } from "./authFetch";
-import { USE_REAL_API } from "./apiMode";
+import { IS_TEST, USE_REAL_API } from "./apiMode";
 
 const DEFAULT_TEXT_REQUIRED_MSG = "O texto do feedback não pode ser vazio";
 const SEND_FORBIDDEN_MSG = "Apenas o tutor responsável pela sala pode enviar feedbacks.";
@@ -124,7 +124,24 @@ export const feedbackService = {
     }
 
     const page = (await response.json()) as StudentFeedbackPageResponse;
-    return Array.isArray(page.content) ? page.content : [];
+    const content = Array.isArray(page.content) ? page.content : [];
+
+    if (!IS_TEST && USE_REAL_API && content.length > 0) {
+      try {
+        const typesResponse = await authFetch(`/api/v1/students/${studentId}/feedbacks/types`);
+        if (typesResponse.ok) {
+          const types = (await typesResponse.json()) as string[];
+          return content.map((item, idx) => ({
+            ...item,
+            targetType: (types[idx] ?? item.targetType) === "CLASS" ? "CLASS" : "INDIVIDUAL",
+          }));
+        }
+      } catch {
+        // Mantém itens originais caso o endpoint auxiliar falhe
+      }
+    }
+
+    return content;
   },
 };
 
@@ -138,7 +155,7 @@ export async function getStudentFeedbacks(
       return realFeedbacks.map((item, idx): FeedbackItem => ({
         id: `fb_real_${idx}_${item.createdAt}`,
         problemId,
-        targetType: "INDIVIDUAL",
+        targetType: item.targetType === "CLASS" ? "CLASS" : "INDIVIDUAL",
         studentId,
         tutorName: item.tutorName,
         message: item.text,

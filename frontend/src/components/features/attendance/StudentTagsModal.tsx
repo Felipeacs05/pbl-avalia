@@ -1,11 +1,14 @@
 // src/components/features/attendance/StudentTagsModal.tsx
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { X, MapPin, Plus, Tag as TagIcon } from "lucide-react";
+import { authFetch } from "../../../services/authFetch";
+import { IS_TEST, USE_REAL_API } from "../../../services/apiMode";
 
 interface StudentTagsModalProps {
   isOpen: boolean;
+  roomId?: string;
   studentName: string;
   initialTags?: string[];
   onClose: () => void;
@@ -13,16 +16,19 @@ interface StudentTagsModalProps {
 }
 
 const DEFAULT_SUGGESTIONS = [
+  "Uso de celular/notebook fora de contexto",
+  "Atraso",
+  "Não participação",
   "Participativo",
   "Boa argumentação",
-  "Pontual",
-  "Dúvida em conceito",
   "Liderança colaborativa",
+  "Pontual",
   "Comunicação clara",
 ] as const;
 
 export function StudentTagsModal({
   isOpen,
+  roomId,
   studentName,
   initialTags = [],
   onClose,
@@ -30,14 +36,56 @@ export function StudentTagsModal({
 }: StudentTagsModalProps) {
   const [tags, setTags] = useState<string[]>(initialTags);
   const [inputValue, setInputValue] = useState("");
+  const [customSuggestions, setCustomSuggestions] = useState<string[]>([]);
+
+  useEffect(() => {
+    setTags(initialTags);
+  }, [initialTags, isOpen]);
+
+  useEffect(() => {
+    if (!isOpen || !roomId || !USE_REAL_API || IS_TEST) return;
+    let active = true;
+    authFetch(`/api/v1/rooms/${roomId}/behavior-tags`, { method: "GET" })
+      .then((res) => (res.ok ? (res.json() as Promise<Array<{ name?: string }>>) : []))
+      .then((items) => {
+        if (!active || !Array.isArray(items)) return;
+        const names = items
+          .map((item) => item?.name?.trim())
+          .filter((name): name is string => Boolean(name));
+        setCustomSuggestions(names);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [isOpen, roomId]);
 
   if (!isOpen) return null;
 
-  const handleAddTag = (tagToAdd: string) => {
+  const allSuggestions = Array.from(
+    new Map(
+      [...DEFAULT_SUGGESTIONS, ...customSuggestions].map((s) => [s.toLowerCase(), s])
+    ).values()
+  );
+
+  const handleAddTag = (tagToAdd: string, persistCustom = false) => {
     const trimmed = tagToAdd.trim();
     if (!trimmed) return;
     if (!tags.some((t) => t.toLowerCase() === trimmed.toLowerCase())) {
       setTags([...tags, trimmed]);
+    }
+    if (
+      persistCustom &&
+      !allSuggestions.some((s) => s.toLowerCase() === trimmed.toLowerCase())
+    ) {
+      setCustomSuggestions((prev) => [...prev, trimmed]);
+      if (roomId && USE_REAL_API && !IS_TEST) {
+        authFetch(`/api/v1/rooms/${roomId}/behavior-tags`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: trimmed }),
+        }).catch(() => {});
+      }
     }
     setInputValue("");
   };
@@ -49,7 +97,7 @@ export function StudentTagsModal({
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
       e.preventDefault();
-      handleAddTag(inputValue);
+      handleAddTag(inputValue, true);
     }
   };
 
@@ -65,7 +113,7 @@ export function StudentTagsModal({
       aria-labelledby="student-tags-title"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200"
     >
-      <div className="bg-surface border border-outline w-full max-w-md rounded-3xl p-6 shadow-2xl relative text-on-surface">
+      <div className="bg-surface border border-outline w-full max-w-md rounded-3xl p-6 shadow-2xl relative text-on-surface max-h-[90vh] overflow-y-auto">
         <button
           onClick={onClose}
           type="button"
@@ -90,7 +138,7 @@ export function StudentTagsModal({
         </div>
 
         <p className="text-xs text-on-surface-variant mb-4 mt-2">
-          Insira marcadores pedagógicos para registrar o comportamento e desempenho nesta sessão:
+          Insira marcadores pedagógicos ou observações rápidas de comportamento e participação:
         </p>
 
         {/* Input para nova tag */}
@@ -102,13 +150,13 @@ export function StudentTagsModal({
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               onKeyDown={handleKeyDown}
-              placeholder="Digitar nova tag..."
+              placeholder="Nova marcação ou observação..."
               className="w-full min-h-11 pl-9 pr-3 py-2.5 rounded-xl border border-outline-strong bg-surface-high text-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-accent"
             />
           </div>
           <button
             type="button"
-            onClick={() => handleAddTag(inputValue)}
+            onClick={() => handleAddTag(inputValue, true)}
             className="min-h-11 py-2.5 px-3.5 bg-primary hover:brightness-110 text-on-primary rounded-2xl text-xs font-semibold flex items-center gap-1 transition-all cursor-pointer"
           >
             <Plus size={16} />
@@ -150,17 +198,17 @@ export function StudentTagsModal({
         {/* Sugestões Rápidas */}
         <div className="mb-6 pt-3 border-t border-outline">
           <span className="text-xs font-semibold text-on-surface-variant uppercase tracking-wider mb-2 block">
-            Sugestões rápidas:
+            Marcações rápidas da sala:
           </span>
           <div className="flex flex-wrap gap-2">
-            {DEFAULT_SUGGESTIONS.map((suggestion) => {
+            {allSuggestions.map((suggestion) => {
               const alreadyHas = tags.some((t) => t.toLowerCase() === suggestion.toLowerCase());
               return (
                 <button
                   key={suggestion}
                   type="button"
                   disabled={alreadyHas}
-                  onClick={() => handleAddTag(suggestion)}
+                  onClick={() => handleAddTag(suggestion, false)}
                   className={`min-h-9 text-xs px-3 py-1.5 rounded-xl border transition-all cursor-pointer ${
                     alreadyHas
                       ? "border-outline text-on-surface-variant bg-surface-high opacity-50 cursor-not-allowed"

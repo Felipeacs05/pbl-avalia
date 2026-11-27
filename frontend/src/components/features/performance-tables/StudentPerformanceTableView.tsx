@@ -122,14 +122,14 @@ export function StudentPerformanceTableView({
           <ArrowLeft size={22} />
         </button>
 
-        <div className="bg-primary-container text-accent text-xs font-semibold px-5 py-1.5 rounded-full tracking-wide select-none">
+        <div className="bg-primary-container text-on-primary-container border border-outline/60 text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-xl tracking-wide select-none">
           {roomCodeTag}
         </div>
 
         <button
           onClick={handleShare}
           type="button"
-          className="min-h-11 min-w-11 w-11 h-11 rounded-full bg-primary-container text-accent flex items-center justify-center hover:bg-primary active:scale-95 transition-all cursor-pointer"
+          className="min-h-11 min-w-11 w-11 h-11 rounded-full bg-surface-high border border-outline text-accent flex items-center justify-center hover:bg-primary-container active:scale-95 transition-all cursor-pointer"
           aria-label="Compartilhar avaliação"
           title="Copiar link da avaliação"
         >
@@ -189,7 +189,7 @@ export function StudentPerformanceTableView({
                 {tags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-3.5 py-1.5 rounded-full text-xs font-medium bg-primary/60 border border-gray-400/60 text-on-surface"
+                    className="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-primary-container border border-outline-strong text-on-primary-container"
                   >
                     {tag}
                   </span>

@@ -48,7 +48,7 @@ export function StudentRoomCard({ room, index, onEnter }: StudentRoomCardProps) 
           </div>
 
           <div className="text-sm text-on-surface-variant leading-relaxed space-y-0.5">
-            <p>Semestre: {room.semester}</p>
+            {room.semester && <p>Semestre: {room.semester}</p>}
             <p className="truncate font-medium text-on-surface">Tutor : {room.tutor}</p>
           </div>
         </div>

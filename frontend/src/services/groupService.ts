@@ -103,6 +103,7 @@ export const groupService = {
   fetchMyGroup: async (roomId: string): Promise<Group | null> => {
     if (!USE_REAL_API) return groupMocks.groups[0] || null;
     const response = await authFetch(`/api/v1/rooms/${roomId}/groups/me`);
+    if (response.status === 404 || response.status === 204) return null;
     if (!response.ok) throw new Error("Failed to fetch my group");
     return response.json();
   },

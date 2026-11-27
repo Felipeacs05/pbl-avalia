@@ -36,7 +36,11 @@ export default function StudentRoomDetailsPage() {
     }
   };
 
-  const disciplineTag = room ? `${room.code} - ${room.semester ?? ""}` : "...";
+  const disciplineTag = room
+    ? room.semester?.trim()
+      ? `${room.code} - ${room.semester.trim()}`
+      : room.code
+    : "...";
   const problems = disciplines.flatMap((discipline) =>
     discipline.problems.map((problem) => ({ ...problem, disciplineName: discipline.name }))
   );

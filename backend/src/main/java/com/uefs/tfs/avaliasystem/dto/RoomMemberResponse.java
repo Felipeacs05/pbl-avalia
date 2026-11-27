@@ -7,6 +7,10 @@ import java.util.UUID;
 public record RoomMemberResponse(
         UUID id,
         String name,
-        Role role
+        Role role,
+        String avatarUrl
 ) {
+    public RoomMemberResponse(UUID id, String name, Role role) {
+        this(id, name, role, null);
+    }
 }

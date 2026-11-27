@@ -1,6 +1,6 @@
 "use client";
 
-import React, { Suspense, useCallback, useState } from "react";
+import React, { Suspense, useCallback, useRef, useState } from "react";
 import { useRooms } from "../../hooks/useRooms";
 import { BottomTabBar } from "../../components/features/navigation/BottomTabBar";
 import { StudentRoomCard } from "../../components/features/rooms-student/StudentRoomCard";
@@ -31,9 +31,12 @@ function StudentContent() {
   const [attemptedCode, setAttemptedCode] = useState("");
   const [blockMessage, setBlockMessage] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const isJoiningRef = useRef(false);
   const clearToast = useCallback(() => setToastMessage(null), []);
 
   const handleConfirmCode = async (code: string) => {
+    if (isJoiningRef.current) return;
+    isJoiningRef.current = true;
     setBlockMessage(null);
     setToastMessage(null);
     try {
@@ -88,6 +91,8 @@ function StudentContent() {
       } else {
         console.error("Erro ao entrar na sala:", error);
       }
+    } finally {
+      isJoiningRef.current = false;
     }
   };
 

@@ -12,6 +12,7 @@ import type { StudentRoleState } from "./AttendanceStudentRow";
 export const TABLE_VIEW_MAX_STUDENTS = 12;
 
 interface AttendancePanelProps {
+  roomId?: string;
   sessionId: string;
   /** Alunos iniciais da sessão: só são lidos na montagem (use `key` para recarregar). */
   students: SessionStudent[];
@@ -23,6 +24,7 @@ interface AttendancePanelProps {
 }
 
 export function AttendancePanel({
+  roomId,
   sessionId,
   students,
   roles,
@@ -44,6 +46,7 @@ export function AttendancePanel({
   if (useTableView) {
     return (
       <AttendanceTableView
+        roomId={roomId}
         students={rows}
         dateLabel={dateLabel}
         error={error}
@@ -68,6 +71,7 @@ export function AttendancePanel({
         </p>
       )}
       <AttendanceList
+        roomId={roomId}
         students={rows}
         error={error}
         roles={roles}

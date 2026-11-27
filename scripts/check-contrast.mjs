@@ -48,28 +48,28 @@ const dark = {
 };
 
 const light = {
-  bg: "#F4EEE3",
-  surface: "#FBF7EF",
-  surfaceHigh: "#F0E8DA",
-  primary: "#8E4B36",
-  onPrimary: "#FBF7EF",
-  primaryContainer: "#EBDCC6",
-  onPrimaryContainer: "#5E2F20",
-  onSurface: "#3A322A",
-  onSurfaceVariant: "#6B5F52",
-  outline: "#E2D8C6",
-  outlineStrong: "#8F7E68",
-  accent: "#9A5A14",
-  onAccent: "#FBF7EF",
-  error: "#A3392C",
-  errorContainer: "#F4DBD7",
-  onErrorContainer: "#691E16",
-  success: "#2E6A45",
-  successContainer: "#DCECE0",
-  onSuccessContainer: "#1C452B",
-  warning: "#8C5A12",
-  warningContainer: "#F3E5CA",
-  onWarningContainer: "#593808",
+  bg: "#F3F4F6",
+  surface: "#FFFFFF",
+  surfaceHigh: "#EEF0F6",
+  primary: "#3B4C9B",
+  onPrimary: "#FFFFFF",
+  primaryContainer: "#E8EBF7",
+  onPrimaryContainer: "#182860",
+  onSurface: "#111827",
+  onSurfaceVariant: "#4B5563",
+  outline: "#E5E7EB",
+  outlineStrong: "#6B7280",
+  accent: "#182860",
+  onAccent: "#FFFFFF",
+  error: "#C81E1E",
+  errorContainer: "#FDE8E8",
+  onErrorContainer: "#9B1C1C",
+  success: "#15803D",
+  successContainer: "#DCFCE7",
+  onSuccessContainer: "#14532D",
+  warning: "#B45309",
+  warningContainer: "#FEF3C7",
+  onWarningContainer: "#78350F",
 };
 
 const roomHuesDark = [
@@ -84,14 +84,14 @@ const roomHuesDark = [
 ];
 
 const roomHuesLight = [
-  ["terracota", "#8E4B36"],
-  ["ocre", "#7C5B21"],
-  ["oliva", "#55622D"],
-  ["salvia", "#39664E"],
-  ["petroleo", "#2A6068"],
-  ["ardosia", "#44588A"],
-  ["ameixa", "#6F456A"],
-  ["rosa-barro", "#8B4352"],
+  ["indigo-avalia", "#3F4A9A"],
+  ["azul-real", "#2563EB"],
+  ["petroleo", "#0F766E"],
+  ["esmeralda", "#15803D"],
+  ["anil", "#4F46E5"],
+  ["violeta", "#6D28D9"],
+  ["ambar", "#B45309"],
+  ["carmim", "#BE123C"],
 ];
 
 function checkPairs(label, pairs) {

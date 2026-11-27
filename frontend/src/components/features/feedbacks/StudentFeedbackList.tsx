@@ -84,7 +84,7 @@ export function StudentFeedbackList({
             <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-outline">
               <div className="flex items-center gap-2">
                 <span className="text-xs font-semibold px-3 py-1 rounded-lg bg-primary-container border border-outline-strong text-on-primary-container">
-                  Privado
+                  {item.targetType === "CLASS" ? "Geral" : "Privado"}
                 </span>
                 <span className="text-xs font-bold text-on-surface">
                   {safeTutorName}

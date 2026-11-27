@@ -70,7 +70,11 @@ public class FeedbackService {
         }
 
         List<Feedback> feedbacks = batch.feedbacks().stream()
-                .map(r -> build(problem, students.get(r.studentId()), r))
+                .map(r -> {
+                    Feedback feedback = build(problem, students.get(r.studentId()), r);
+                    feedback.setTargetType("CLASS");
+                    return feedback;
+                })
                 .toList();
 
         // Uma única operação em lote em vez de save() dentro de um loop

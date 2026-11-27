@@ -6,11 +6,13 @@ import { useRouter } from "next/navigation";
 
 interface BottomTabBarProps {
   onCreateRoom?: () => void;
-  activeTab?: "teacher" | "student";
+  activeTab?: "teacher" | "student" | "profile";
 }
 
 export function BottomTabBar({ onCreateRoom, activeTab = "teacher" }: BottomTabBarProps) {
+  const isTeacher = activeTab === "teacher";
   const isStudent = activeTab === "student";
+  const isProfile = activeTab === "profile";
   const router = useRouter();
 
   return (
@@ -34,15 +36,7 @@ export function BottomTabBar({ onCreateRoom, activeTab = "teacher" }: BottomTabB
       )}
 
       <div className="grid grid-cols-3 text-center lg:flex lg:flex-col lg:gap-1.5 lg:text-left lg:flex-1 lg:order-1">
-        {isStudent ? (
-          <Link
-            href="/teacher-rooms"
-            className="min-h-11 flex flex-col lg:flex-row items-center lg:justify-start justify-center lg:gap-3 lg:px-3 lg:py-2.5 lg:rounded-full text-on-surface-variant hover:text-on-surface lg:hover:bg-surface-high transition-colors"
-          >
-            <Presentation size={20} className="mb-1 lg:mb-0 shrink-0" />
-            <span className="text-xs lg:text-sm font-semibold">Professor</span>
-          </Link>
-        ) : (
+        {isTeacher ? (
           <button
             type="button"
             className="min-h-11 flex flex-col lg:flex-row items-center lg:justify-start justify-center lg:gap-3 lg:px-3 lg:py-2.5 lg:rounded-full lg:bg-primary-container text-on-primary-container cursor-pointer"
@@ -52,6 +46,14 @@ export function BottomTabBar({ onCreateRoom, activeTab = "teacher" }: BottomTabB
             </div>
             <span className="text-xs lg:text-sm font-bold">Professor</span>
           </button>
+        ) : (
+          <Link
+            href="/teacher-rooms"
+            className="min-h-11 flex flex-col lg:flex-row items-center lg:justify-start justify-center lg:gap-3 lg:px-3 lg:py-2.5 lg:rounded-full text-on-surface-variant hover:text-on-surface lg:hover:bg-surface-high transition-colors"
+          >
+            <Presentation size={20} className="mb-1 lg:mb-0 shrink-0" />
+            <span className="text-xs lg:text-sm font-semibold">Professor</span>
+          </Link>
         )}
 
         {isStudent ? (
@@ -74,14 +76,26 @@ export function BottomTabBar({ onCreateRoom, activeTab = "teacher" }: BottomTabB
           </Link>
         )}
 
-        <button
-          type="button"
-          onClick={() => router.push("/profile")}
-          className="min-h-11 flex flex-col lg:flex-row items-center lg:justify-start justify-center lg:gap-3 lg:px-3 lg:py-2.5 lg:rounded-full text-on-surface-variant hover:text-on-surface lg:hover:bg-surface-high transition-colors cursor-pointer lg:mt-auto"
-        >
-          <User size={20} className="mb-1 lg:mb-0 shrink-0" />
-          <span className="text-xs lg:text-sm font-semibold">Perfil</span>
-        </button>
+        {isProfile ? (
+          <button
+            type="button"
+            className="min-h-11 flex flex-col lg:flex-row items-center lg:justify-start justify-center lg:gap-3 lg:px-3 lg:py-2.5 lg:rounded-full lg:bg-primary-container text-on-primary-container cursor-pointer lg:mt-auto"
+          >
+            <div className="w-16 h-8 lg:w-auto lg:h-auto bg-primary-container lg:bg-transparent rounded-full flex items-center justify-center mb-0.5 lg:mb-0">
+              <User size={18} />
+            </div>
+            <span className="text-xs lg:text-sm font-bold">Perfil</span>
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={() => router.push("/profile")}
+            className="min-h-11 flex flex-col lg:flex-row items-center lg:justify-start justify-center lg:gap-3 lg:px-3 lg:py-2.5 lg:rounded-full text-on-surface-variant hover:text-on-surface lg:hover:bg-surface-high transition-colors cursor-pointer lg:mt-auto"
+          >
+            <User size={20} className="mb-1 lg:mb-0 shrink-0" />
+            <span className="text-xs lg:text-sm font-semibold">Perfil</span>
+          </button>
+        )}
       </div>
     </nav>
   );

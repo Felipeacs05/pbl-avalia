@@ -9,6 +9,7 @@ import type { OccupiedRoleInfo } from "./AssignRoleModal";
 import type { SessionRole } from "../../../types/sessionRole";
 
 interface AttendanceListProps {
+  roomId?: string;
   students: AttendanceRow[];
   error: string | null;
   /** Papel de cada aluno (id -> estado), vindo de useSessionRoles. */
@@ -19,6 +20,7 @@ interface AttendanceListProps {
 }
 
 export function AttendanceList({
+  roomId,
   students,
   error,
   roles = {},
@@ -56,6 +58,7 @@ export function AttendanceList({
           {students.map((student) => (
             <AttendanceStudentRow
               key={student.id}
+              roomId={roomId}
               student={student}
               roleState={roles[student.id]}
               occupiedRoles={occupiedRoles}

@@ -5,7 +5,14 @@ import React from "react";
 import { Avatar } from "../../ui/Avatar";
 import { Check, Settings } from "lucide-react";
 import type { SessionStudent } from "../../../types/attendance";
+import type { SessionRole } from "../../../types/sessionRole";
+import { SESSION_ROLE_LABELS } from "../session-roles/sessionRoleOptions";
 import { PRESENT_LIKE_STATUSES } from "./attendanceStatusOptions";
+
+function formatRoleLabel(role?: string | null): string | null {
+  if (!role) return null;
+  return SESSION_ROLE_LABELS[role as SessionRole] ?? role;
+}
 
 interface EvaluationStudentRowProps {
   student: SessionStudent;
@@ -40,14 +47,15 @@ export function EvaluationStudentRow({
   // Se ausente com justificativa -> "Ausente com justificativa"
   // Se ausente confirmado -> "Ausente"
   // Se chamada ainda não foi registrada -> "Chamada pendente"
+  const formattedRole = formatRoleLabel(student.role);
   const subtitle = isPresentLike
-    ? student.role || "Membro"
+    ? formattedRole || "Membro"
     : student.status === "JUSTIFIED_ABSENCE"
     ? "Ausente com justificativa"
     : student.status === "ABSENT"
     ? "Ausente"
-    : student.role
-    ? `${student.role} (Chamada pendente)`
+    : formattedRole
+    ? `${formattedRole} (Chamada pendente)`
     : "Chamada pendente";
 
   return (

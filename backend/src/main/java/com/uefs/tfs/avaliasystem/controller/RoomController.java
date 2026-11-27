@@ -89,6 +89,12 @@ public class RoomController {
         return roomService.joinRoom(userId(principal), code, resolveClientIp(httpRequest));
     }
 
+    @PostMapping("/{roomId}/leave")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void leaveRoom(@PathVariable UUID roomId, Principal principal) {
+        roomService.leaveRoom(roomId, userId(principal));
+    }
+
     private UUID userId(Principal principal) {
         return UUID.fromString(principal.getName());
     }

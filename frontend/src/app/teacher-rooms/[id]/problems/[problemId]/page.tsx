@@ -28,6 +28,7 @@ import {
   CheckCircle2,
   MessageSquarePlus,
   BarChart3,
+  SlidersHorizontal,
 } from "lucide-react";
 
 export default function ProblemDetailsPage() {
@@ -91,9 +92,13 @@ export default function ProblemDetailsPage() {
   const isLoading = isLoadingRooms || isLoadingProblem;
 
   const disciplineTag = room
-    ? `${room.code} - ${room.semester ?? ""}`
+    ? room.semester?.trim()
+      ? `${room.code} - ${room.semester.trim()}`
+      : room.code
     : problem
-      ? `${problem.disciplineCode} - ${problem.semester}`
+      ? problem.semester?.trim()
+        ? `${problem.disciplineCode} - ${problem.semester.trim()}`
+        : problem.disciplineCode
       : "...";
 
   const handleStartSession = async () => {
@@ -283,6 +288,15 @@ export default function ProblemDetailsPage() {
                   <span>Extrair Relatório do Problema</span>
                 </button>
               </div>
+              <button
+                type="button"
+                onClick={() => router.push(`/teacher-rooms/${roomId}/problems/${problemId}/preset`)}
+                data-testid="open-preset-btn-mobile"
+                className="w-full min-h-11 py-2.5 px-3 rounded-2xl font-semibold text-xs sm:text-sm shadow-sm transition-all flex items-center justify-center gap-2 bg-surface-high border border-outline-strong text-on-surface hover:bg-primary-container hover:text-on-primary-container active:scale-[0.98] cursor-pointer"
+              >
+                <SlidersHorizontal size={16} aria-hidden="true" />
+                <span>Critérios e Pesos</span>
+              </button>
             </div>
           </div>
 
@@ -349,6 +363,16 @@ export default function ProblemDetailsPage() {
               >
                 <BarChart3 size={18} aria-hidden="true" />
                 <span>Extrair Relatório do Problema</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => router.push(`/teacher-rooms/${roomId}/problems/${problemId}/preset`)}
+                data-testid="open-preset-btn"
+                className="w-full min-h-11 py-3.5 px-5 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 bg-surface border border-outline-strong text-on-surface hover:bg-primary-container hover:text-on-primary-container active:scale-[0.98] cursor-pointer"
+              >
+                <SlidersHorizontal size={18} aria-hidden="true" />
+                <span>Critérios e Pesos</span>
               </button>
             </div>
 

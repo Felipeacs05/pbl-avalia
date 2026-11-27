@@ -39,4 +39,10 @@ public class PerformanceTable {
 
     @OneToMany(mappedBy = "performanceTable", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Criterion> criteriaList = new ArrayList<>();
+
+    @Column(name = "self_assessment_enabled", columnDefinition = "boolean default true")
+    private Boolean selfAssessmentEnabled = true;
+
+    @Column(name = "peer_assessment_enabled", columnDefinition = "boolean default true")
+    private Boolean peerAssessmentEnabled = true;
 }

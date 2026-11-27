@@ -41,7 +41,13 @@ export const photoRosterService = {
       throw new Error("Erro ao carregar alunos da sala.");
     }
     const data = await response.json();
-    return Array.isArray(data) ? data : [];
+    if (!Array.isArray(data)) return [];
+    const seen = new Set<string>();
+    return data.filter((student: Student) => {
+      if (!student?.id || seen.has(student.id)) return false;
+      seen.add(student.id);
+      return true;
+    });
   },
 
   /**

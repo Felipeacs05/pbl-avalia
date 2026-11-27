@@ -6,6 +6,7 @@ import { useEditProfile } from "@/hooks/useEditProfile";
 import { useChangePassword } from "@/hooks/useChangePassword";
 import { ProfileForm } from "./ProfileForm";
 import { ChangePasswordForm } from "./ChangePasswordForm";
+import { ThemeSelector } from "./ThemeSelector";
 
 // Liga os hooks de perfil e de senha aos dois formulários da página /profile
 export function ProfilePanel() {
@@ -14,9 +15,12 @@ export function ProfilePanel() {
 
   return (
     <div className="w-full space-y-6">
+      <ThemeSelector />
+
       <section className="bg-surface border border-outline p-5 sm:p-6 rounded-3xl shadow-sm">
         <h2 className="text-lg font-bold text-on-surface mb-4">Dados do perfil</h2>
         <ProfileForm
+          key={profile.email || "anonymous"}
           name={profile.name}
           email={profile.email}
           photoUrl={profile.profilePictureUrl}

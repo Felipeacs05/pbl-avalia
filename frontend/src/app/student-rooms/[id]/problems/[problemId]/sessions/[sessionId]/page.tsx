@@ -59,7 +59,7 @@ export default function StudentSessionDashboardPage() {
     gradeAdjustmentMock.getAssessmentById(DEFAULT_STUDENT_ASSESSMENT_ID)
   );
 
-  const activeStudentId = loggedStudentId || "stu_alice";
+  const activeStudentId = USE_REAL_API ? (loggedStudentId ?? undefined) : (loggedStudentId || "stu_alice");
   const { feedbacks, refreshFeedbacks } = useFeedback(problemId, activeStudentId);
 
   const loadSummary = React.useCallback(() => {
@@ -120,8 +120,15 @@ export default function StudentSessionDashboardPage() {
   const { problem } = useProblemDetails(problemId);
   const session = problem?.sessions.find((s) => s.id === sessionId);
   const problemTitle = sessionSummary?.problemTitle ?? problem?.title ?? MOCK_SESSION_SUMMARY.problemTitle;
-  const sessionDateLabel = session?.displayDate ?? MOCK_SESSION_SUMMARY.sessionDate;
-  const disciplineTag = problem ? `${problem.disciplineCode} - ${problem.semester}` : MOCK_SESSION_SUMMARY.roomCode;
+  const rawSessionDateLabel = session?.displayDate ?? MOCK_SESSION_SUMMARY.sessionDate;
+  const sessionHeading = /^sessão\b/i.test(rawSessionDateLabel.trim())
+    ? rawSessionDateLabel.trim()
+    : `Sessão de ${rawSessionDateLabel}`;
+  const disciplineTag = problem
+    ? problem.semester?.trim()
+      ? `${problem.disciplineCode} - ${problem.semester.trim()}`
+      : problem.disciplineCode
+    : sessionSummary?.roomCode ?? MOCK_SESSION_SUMMARY.roomCode;
 
   const handleOpenMyFeedbacks = () => {
     void refreshFeedbacks();
@@ -159,7 +166,7 @@ export default function StudentSessionDashboardPage() {
           </h1>
           <div className="flex items-center gap-2 mt-1">
             <p className="text-lg font-bold text-on-surface">
-              Sessão de {sessionDateLabel}
+              {sessionHeading}
             </p>
             {sessionSummary?.isClosed && (
               <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-surface-high text-on-surface">
@@ -233,7 +240,7 @@ export default function StudentSessionDashboardPage() {
             <div className="w-full h-px bg-surface-high mb-3" />
             <div className="flex items-center justify-between">
               <p className="text-sm font-semibold text-accent">
-                Sessão de {sessionDateLabel}
+                {sessionHeading}
               </p>
               {sessionSummary?.isClosed && (
                 <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-surface-high text-on-surface">

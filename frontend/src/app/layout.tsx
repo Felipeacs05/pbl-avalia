@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { ThemeProvider } from "@/components/ui/ThemeProvider";
 import "./globals.css";
 
 // src/app/layout.tsx
@@ -27,10 +28,13 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      data-theme="dark"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-bg text-on-surface">{children}</body>
+      <body className="min-h-full flex flex-col bg-bg text-on-surface">
+        <ThemeProvider />
+        {children}
+      </body>
     </html>
   );
 }

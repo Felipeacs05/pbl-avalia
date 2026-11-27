@@ -10,7 +10,13 @@ import java.util.UUID;
 @Setter
 @Getter
 @Entity
-@Table(name = "room_members")
+@Table(
+        name = "room_members",
+        uniqueConstraints = @UniqueConstraint(
+                name = "uk_room_members_room_user",
+                columnNames = {"room_id", "user_id"}
+        )
+)
 public class RoomMember {
 
     @Id

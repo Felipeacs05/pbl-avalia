@@ -4,7 +4,7 @@
 import React from "react";
 import { useParams, useRouter } from "next/navigation";
 import { EvaluationSessionView } from "@/components/features/attendance/EvaluationSessionView";
-import { CriteriaWeightsPage } from "@/components/features/performance-tables/CriteriaWeightsPage";
+import { CriteriaPresetPage } from "@/components/features/performance-tables/CriteriaPresetPage";
 import type { SessionStudent } from "@/types/attendance";
 
 export default function SessionEvaluationPage() {
@@ -22,7 +22,6 @@ export default function SessionEvaluationPage() {
   };
 
   const handleCloseSession = () => {
-    // Retorna para a tela de detalhes do problema
     router.push(`/teacher-rooms/${roomId}/problems/${problemId}`);
   };
 
@@ -34,9 +33,11 @@ export default function SessionEvaluationPage() {
 
   if (isEditingPreset) {
     return (
-      <CriteriaWeightsPage
-        performanceTableId="771a3400-e29b-41d4-b825-112233445566"
+      <CriteriaPresetPage
+        roomId={roomId}
+        presetId={problemId}
         onBack={() => setIsEditingPreset(false)}
+        onSaved={() => setIsEditingPreset(false)}
       />
     );
   }

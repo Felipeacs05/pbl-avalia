@@ -25,6 +25,7 @@ export interface StudentRoleState {
 }
 
 interface AttendanceStudentRowProps {
+  roomId?: string;
   student: AttendanceRow;
   roleState?: StudentRoleState;
   occupiedRoles?: Partial<Record<SessionRole, OccupiedRoleInfo>>;
@@ -50,6 +51,7 @@ function formatRecordedTime(recordedAt: string): string {
 }
 
 export function AttendanceStudentRow({
+  roomId,
   student,
   roleState,
   occupiedRoles = {},
@@ -205,6 +207,7 @@ export function AttendanceStudentRow({
       {/* Modal de Inserção de Tags */}
       <StudentTagsModal
         isOpen={isTagsModalOpen}
+        roomId={roomId}
         studentName={student.name}
         initialTags={effectiveTags}
         onClose={() => setIsTagsModalOpen(false)}

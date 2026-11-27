@@ -90,7 +90,7 @@ export function AttendanceSessionView({
         ) : roster ? (
           <div className="w-full flex-1">
             {/* conteúdo com papéis e alternância automática mesa (<=12) / lista (>12) */}
-            <SessionContent key={roster.id} roster={roster} dateLabel={dateLabel} />
+            <SessionContent key={roster.id} roomId={roomId} roster={roster} dateLabel={dateLabel} />
           </div>
         ) : null}
 
@@ -110,7 +110,7 @@ export function AttendanceSessionView({
 }
 
 /** Chamada + papéis (US10). Fica separado com key = sessão porque os hooks só leem os alunos na montagem. */
-function SessionContent({ roster, dateLabel }: { roster: SessionRoster; dateLabel: string }) {
+function SessionContent({ roomId, roster, dateLabel }: { roomId?: string; roster: SessionRoster; dateLabel: string }) {
   const initialRoleStudents = useMemo(() => roster.students.map(toSessionRoleStudent), [roster]);
   const { students: roleRows, error: roleError, assignRole, removeRole, clearError } = useSessionRoles(
     roster.id,
@@ -145,6 +145,7 @@ function SessionContent({ roster, dateLabel }: { roster: SessionRoster; dateLabe
         </div>
       )}
       <AttendancePanel
+        roomId={roomId}
         sessionId={roster.id}
         students={roster.students}
         roles={roles}

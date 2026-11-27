@@ -6,7 +6,7 @@ import { useEvaluationManager } from "../../../hooks/useEvaluationManager";
 import { useMyGroup } from "../../../hooks/useMyGroup";
 import { useCriteriaPreset } from "../../../hooks/useCriteriaPreset";
 import { isEvaluationTypeReleased } from "../../../types/evaluation";
-import { peerEvaluationMock } from "../../../mocks/peerEvaluation.mock";
+import { evaluationService } from "../../../services/evaluationService";
 import { authMockSuccess } from "../../../mocks/auth.mock";
 import { getLoggedUserProfile } from "../../../services/authFetch";
 import { PeerEvaluationModal } from "./PeerEvaluationModal";
@@ -48,8 +48,7 @@ export function StudentPeerEvaluationModal({
       isEvaluationOpen={isEvaluationTypeReleased(evaluationStatus, "peer_evaluation") && isEnabledInPreset}
       peers={peers}
       onSubmit={async (data) => {
-        // trocar pelo endpoint real quando o back-end existir
-        await peerEvaluationMock.submit(problemId, data);
+        await evaluationService.submitPeerEvaluation(problemId, data);
         onSubmitted?.("Avaliações enviadas com sucesso!");
       }}
     />

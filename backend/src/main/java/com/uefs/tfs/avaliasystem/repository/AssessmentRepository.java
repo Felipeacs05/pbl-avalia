@@ -10,4 +10,5 @@ public interface AssessmentRepository extends JpaRepository<Assessment, UUID> {
     Optional<Assessment> findByProblemIdAndEvaluatorIdAndTargetId(UUID problemId, UUID evaluatorId, UUID targetId);
     List<Assessment> findByProblemIdAndEvaluatorId(UUID problemId, UUID evaluatorId);
     List<Assessment> findByProblemIdAndTargetId(UUID problemId, UUID targetId);
+    List<Assessment> findByProblemId(UUID problemId);
 }

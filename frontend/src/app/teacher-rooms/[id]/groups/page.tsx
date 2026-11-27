@@ -30,19 +30,19 @@ export default function GroupManagementPage() {
   };
 
   return (
-    <div className="min-h-screen bg-primary text-on-surface flex flex-col justify-between">
+    <div className="min-h-screen bg-bg text-on-surface flex flex-col justify-between">
       {/* CABEÇALHO GLOBAL */}
-      <header className="w-full bg-surface/70 backdrop-blur-md border-b border-outline/80 sticky top-0 z-40 px-4 md:px-8 py-3.5 flex items-center justify-between">
+      <header className="w-full bg-surface border-b border-outline sticky top-0 z-40 px-4 sm:px-6 py-3 flex items-center justify-between">
         <button 
           onClick={handleBackToDashboard}
-          className="w-10 h-10 rounded-full bg-surface-high flex items-center justify-center hover:bg-surface-high transition-colors"
+          className="min-w-11 min-h-11 w-11 h-11 rounded-full flex items-center justify-center hover:bg-surface-high transition-colors active:scale-95 cursor-pointer text-on-surface"
           aria-label="Voltar para salas"
         >
-          <ArrowLeft size={20} className="text-on-surface" />
+          <ArrowLeft size={20} className="text-accent" />
         </button>
 
-        <div className="bg-primary-container text-accent text-xs font-semibold px-5 py-1.5 rounded-full tracking-wide">
-          {isLoading ? "..." : room ? `${room.code} - ${room.semester ?? ""}` : "Sala"}
+        <div className="bg-primary-container text-on-primary-container border border-outline/60 text-xs sm:text-sm font-semibold px-3.5 sm:px-4 py-1.5 rounded-xl tracking-wide">
+          {isLoading ? "..." : room ? `${room.code}${room.semester ? ` - ${room.semester}` : ""}` : "Sala"}
         </div>
 
         <button 
@@ -51,15 +51,15 @@ export default function GroupManagementPage() {
               navigator.clipboard.writeText(window.location.href);
             }
           }}
-          className="w-10 h-10 rounded-full bg-surface-high flex items-center justify-center hover:bg-surface-high transition-colors"
+          className="min-w-11 min-h-11 w-11 h-11 rounded-full bg-surface-high border border-outline flex items-center justify-center hover:bg-primary-container transition-colors active:scale-95 cursor-pointer text-accent"
           aria-label="Compartilhar sala"
         >
-          <Share2 size={18} className="text-on-surface" />
+          <Share2 size={18} />
         </button>
       </header>
 
       {/* ÁREA DE CONTEÚDO PRINCIPAL */}
-      <main className="flex-1 w-full max-w-7xl mx-auto px-4 md:px-8 py-8 pb-32">
+      <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-8 pb-32">
         <TutorGroupsPanel roomId={roomId} />
       </main>
 

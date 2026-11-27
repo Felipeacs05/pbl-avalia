@@ -6,6 +6,8 @@ import com.uefs.tfs.avaliasystem.dto.RoomRequest;
 import com.uefs.tfs.avaliasystem.dto.RoomResponse;
 import com.uefs.tfs.avaliasystem.dto.RoomMemberResponse;
 import com.uefs.tfs.avaliasystem.exception.InvalidAccessCodeException;
+import com.uefs.tfs.avaliasystem.exception.ResourceConflictException;
+import com.uefs.tfs.avaliasystem.exception.ResourceNotFoundException;
 import com.uefs.tfs.avaliasystem.exception.TooManyAttemptsException;
 import com.uefs.tfs.avaliasystem.exception.UserNotFoundException;
 import com.uefs.tfs.avaliasystem.model.Role;
@@ -100,7 +102,8 @@ public class RoomService {
 
         if (entityManager != null) {
             try {
-                // 1. Filhos de sessões tutoriais (cargos, presenças, registros de comportamento e feedbacks)
+                // 1. Filhos de sessões tutoriais (cargos, presenças, avaliações, registros de comportamento e feedbacks)
+                entityManager.createNativeQuery("DELETE FROM session_student_evaluations WHERE session_id IN (SELECT ts.id FROM tutoring_sessions ts JOIN problems p ON ts.problem_id = p.id WHERE p.room_id = :roomId)").setParameter("roomId", roomId).executeUpdate();
                 entityManager.createNativeQuery("DELETE FROM session_role_assignment WHERE session_id IN (SELECT ts.id FROM tutoring_sessions ts JOIN problems p ON ts.problem_id = p.id WHERE p.room_id = :roomId)").setParameter("roomId", roomId).executeUpdate();
                 entityManager.createNativeQuery("DELETE FROM attendances WHERE session_id IN (SELECT ts.id FROM tutoring_sessions ts JOIN problems p ON ts.problem_id = p.id WHERE p.room_id = :roomId)").setParameter("roomId", roomId).executeUpdate();
                 entityManager.createNativeQuery("DELETE FROM behavior_record WHERE session_id IN (SELECT ts.id FROM tutoring_sessions ts JOIN problems p ON ts.problem_id = p.id WHERE p.room_id = :roomId)").setParameter("roomId", roomId).executeUpdate();
@@ -189,7 +192,8 @@ public class RoomService {
         members.add(new RoomMemberResponse(
                 tutor.getId(),
                 tutor.getName(),
-                Role.TUTOR
+                Role.TUTOR,
+                tutor.getProfilePictureUrl()
         ));
 
         roomMemberRepository.findAllByRoomIdAndActiveTrueOrderByUserNameAsc(roomId).stream()
@@ -197,7 +201,8 @@ public class RoomService {
                 .map(member -> new RoomMemberResponse(
                         member.getUser().getId(),
                         member.getUser().getName(),
-                        member.getRole()
+                        member.getRole(),
+                        member.getUser().getProfilePictureUrl()
                 ))
                 .forEach(members::add);
 
@@ -218,6 +223,30 @@ public class RoomService {
         }
         if (!member.isActive()) {
             throw new IllegalArgumentException("Aluno não encontrado na sala");
+        }
+        member.setActive(false);
+        member.setUnlinkedAt(java.time.Instant.now());
+        roomMemberRepository.save(member);
+        if (groupMemberRepository != null) {
+            groupMemberRepository.findByGroupRoomIdAndUserId(roomId, studentId)
+                    .ifPresent(groupMemberRepository::delete);
+        }
+    }
+
+    @Transactional
+    public void leaveRoom(UUID roomId, UUID studentId) {
+        Room room = roomRepository.findById(roomId)
+                .orElseThrow(() -> new ResourceNotFoundException("Sala não encontrada"));
+        if (room.getTutor() != null && room.getTutor().getId().equals(studentId)) {
+            throw new IllegalArgumentException("Tutor não pode sair da própria sala");
+        }
+        RoomMember member = roomMemberRepository.findByRoomIdAndUserIdForUpdate(roomId, studentId)
+                .orElseThrow(() -> new ResourceNotFoundException("O aluno não pertence à sala informada"));
+        if (member.getRole() == Role.TUTOR) {
+            throw new IllegalArgumentException("Tutor não pode sair da própria sala");
+        }
+        if (!member.isActive()) {
+            throw new ResourceConflictException("O aluno já saiu desta sala");
         }
         member.setActive(false);
         member.setUnlinkedAt(java.time.Instant.now());

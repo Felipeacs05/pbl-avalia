@@ -29,9 +29,13 @@ export default function StudentProblemSessionsPage() {
   const { room, isCheckingAccess, hasAccess } = useStudentRoomAccess(roomId);
   const { problem, isLoading } = useProblemDetails(problemId);
   const disciplineTag = room
-    ? `${room.code} - ${room.semester ?? ""}`
+    ? room.semester?.trim()
+      ? `${room.code} - ${room.semester.trim()}`
+      : room.code
     : problem
-      ? `${problem.disciplineCode} - ${problem.semester}`
+      ? problem.semester?.trim()
+        ? `${problem.disciplineCode} - ${problem.semester.trim()}`
+        : problem.disciplineCode
       : "...";
   const problemTitle = problem?.title ?? (isLoading ? "Carregando problema..." : "Problema não encontrado");
   const problemSubtitle = problem?.description ?? "";
@@ -82,9 +86,27 @@ export default function StudentProblemSessionsPage() {
               {problemTitle}
             </h1>
             <div className="w-full h-px bg-surface-high mb-3" />
-            <p className="text-sm text-on-surface-variant leading-relaxed">
+            <p className="text-sm text-on-surface-variant leading-relaxed mb-4">
               {problemSubtitle}
             </p>
+            <div className="grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onClick={() => setActiveModal("self")}
+                className="w-full min-h-11 bg-primary hover:bg-primary-hover active:scale-[0.98] text-on-primary py-2.5 px-3 rounded-xl font-semibold text-xs shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <UserCheck size={16} />
+                <span>Autoavaliação</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveModal("peer")}
+                className="w-full min-h-11 bg-primary hover:bg-primary-hover active:scale-[0.98] text-on-primary py-2.5 px-3 rounded-xl font-semibold text-xs shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <Users size={16} />
+                <span>Avaliação por pares</span>
+              </button>
+            </div>
           </div>
 
           {/* Sessões realizadas */}

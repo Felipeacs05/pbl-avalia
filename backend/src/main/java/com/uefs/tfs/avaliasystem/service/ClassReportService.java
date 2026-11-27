@@ -10,11 +10,14 @@ import com.uefs.tfs.avaliasystem.dto.ProblemReportResponse.StudentGradeRow;
 import com.uefs.tfs.avaliasystem.dto.SessionReportResponse;
 import com.uefs.tfs.avaliasystem.dto.SessionReportResponse.SessionStudentRow;
 import com.uefs.tfs.avaliasystem.exception.ResourceNotFoundException;
+import com.uefs.tfs.avaliasystem.model.Assessment;
 import com.uefs.tfs.avaliasystem.model.Attendance;
 import com.uefs.tfs.avaliasystem.model.Feedback;
 import com.uefs.tfs.avaliasystem.model.Problem;
 import com.uefs.tfs.avaliasystem.model.Room;
 import com.uefs.tfs.avaliasystem.model.RoomMember;
+import com.uefs.tfs.avaliasystem.model.SessionRoleAssignment;
+import com.uefs.tfs.avaliasystem.model.SessionStudentEvaluation;
 import com.uefs.tfs.avaliasystem.model.TutoringSession;
 import com.uefs.tfs.avaliasystem.repository.*;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,9 +30,11 @@ import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 
 @Service
@@ -50,6 +55,12 @@ public class ClassReportService {
 
     @Autowired(required = false)
     private SessionRoleAssignmentRepository sessionRoleAssignmentRepository;
+
+    @Autowired(required = false)
+    private AssessmentRepository assessmentRepository;
+
+    @Autowired(required = false)
+    private SessionStudentEvaluationRepository sessionStudentEvaluationRepository;
 
     @Autowired
     public ClassReportService(
@@ -77,6 +88,8 @@ public class ClassReportService {
         Map<UUID, Map<UUID, Double>> gradesByProblemAndStudent = new LinkedHashMap<>();
         List<UUID> openProblemIds = new ArrayList<>();
 
+        Map<UUID, Map<UUID, Double>> roleExtrasBySession = loadRoleExtrasBySession(roomId);
+
         for (Problem problem : problems) {
             Double weight = problem.getWeight() != null ? problem.getWeight() : 1.0;
             problemSummaries.add(new ProblemSummary(problem.getId(), problem.getTitle(), weight));
@@ -93,31 +106,7 @@ public class ClassReportService {
                 validWeights.put(problem.getId(), weight);
             }
 
-            List<Feedback> feedbacks = feedbackRepository.findByProblemId(problem.getId());
-            Map<UUID, Double> studentGrades = new LinkedHashMap<>();
-            if (feedbacks != null) {
-                for (Feedback feedback : feedbacks) {
-                    if (feedback.getStudent() == null || feedback.getStudent().getId() == null) {
-                        continue;
-                    }
-                    UUID studentId = feedback.getStudent().getId();
-                    Double grade = feedback.getGrade();
-                    if (grade == null) {
-                        continue;
-                    }
-                    if (Double.isNaN(grade) || Double.isInfinite(grade) || grade < 0.0 || grade > 10.0) {
-                        warnings.add(new ReportWarning(
-                                ReportWarning.INVALID_GRADE,
-                                problem.getId(),
-                                studentId,
-                                "Nota inválida para o aluno no " + problem.getTitle() + ": a nota foi desconsiderada no cálculo."
-                        ));
-                        continue;
-                    }
-                    studentGrades.put(studentId, grade);
-                }
-            }
-
+            Map<UUID, Double> studentGrades = resolveProblemStudentGrades(problem, roleExtrasBySession, warnings);
             gradesByProblemAndStudent.put(problem.getId(), studentGrades);
             if (studentGrades.isEmpty()) {
                 openProblemIds.add(problem.getId());
@@ -219,30 +208,8 @@ public class ClassReportService {
             ));
         }
 
-        List<Feedback> feedbacks = feedbackRepository.findByProblemId(target.getId());
-        Map<UUID, Double> gradesByStudent = new LinkedHashMap<>();
-        if (feedbacks != null) {
-            for (Feedback feedback : feedbacks) {
-                if (feedback.getStudent() == null || feedback.getStudent().getId() == null) {
-                    continue;
-                }
-                UUID studentId = feedback.getStudent().getId();
-                Double grade = feedback.getGrade();
-                if (grade == null) {
-                    continue;
-                }
-                if (Double.isNaN(grade) || Double.isInfinite(grade) || grade < 0.0 || grade > 10.0) {
-                    warnings.add(new ReportWarning(
-                            ReportWarning.INVALID_GRADE,
-                            target.getId(),
-                            studentId,
-                            "Nota inválida para o aluno no " + target.getTitle()
-                    ));
-                    continue;
-                }
-                gradesByStudent.put(studentId, grade);
-            }
-        }
+        Map<UUID, Map<UUID, Double>> roleExtrasBySession = loadRoleExtrasBySession(roomId);
+        Map<UUID, Double> gradesByStudent = resolveProblemStudentGrades(target, roleExtrasBySession, warnings);
 
         boolean open = gradesByStudent.isEmpty();
         List<RoomMember> members = roomMemberRepository.findAllRelevantStudentsByRoomId(roomId);
@@ -264,7 +231,9 @@ public class ClassReportService {
             }
         }
 
-        Double classAverage = count > 0 ? (sum / count) : null;
+        Double classAverage = count > 0
+                ? BigDecimal.valueOf(sum / count).setScale(AVERAGE_SCALE, RoundingMode.HALF_UP).doubleValue()
+                : null;
         return new ProblemReportResponse(
                 room.getId(),
                 room.getName(),
@@ -295,15 +264,16 @@ public class ClassReportService {
         ProblemSummary summary = new ProblemSummary(problem.getId(), problem.getTitle(), weight);
         List<ReportWarning> warnings = new ArrayList<>();
 
-        List<Feedback> feedbacks = feedbackRepository.findByProblemId(problem.getId());
-        Map<UUID, Double> gradesByStudent = new LinkedHashMap<>();
-        if (feedbacks != null) {
-            for (Feedback feedback : feedbacks) {
-                if (feedback.getStudent() != null && feedback.getStudent().getId() != null && feedback.getGrade() != null) {
-                    gradesByStudent.put(feedback.getStudent().getId(), feedback.getGrade());
+        Map<UUID, Double> evalGrades = new LinkedHashMap<>();
+        if (sessionStudentEvaluationRepository != null) {
+            for (SessionStudentEvaluation eval : sessionStudentEvaluationRepository.findBySessionId(sessionId)) {
+                if (eval.getStudent() != null && eval.getCalculatedGrade() != null) {
+                    evalGrades.put(eval.getStudent().getId(), eval.getCalculatedGrade());
                 }
             }
         }
+
+        Map<UUID, Double> fallbackGrades = resolveProblemStudentGrades(problem, loadRoleExtrasBySession(roomId), warnings);
 
         List<RoomMember> members = roomMemberRepository.findAllRelevantStudentsByRoomId(roomId);
         List<SessionStudentRow> studentRows = new ArrayList<>();
@@ -317,12 +287,24 @@ public class ClassReportService {
                     ? attendanceRepository.findBySessionIdAndStudentId(sessionId, studentId)
                     : Optional.empty();
 
+            Double sessionGrade = evalGrades.get(studentId);
+            if (sessionGrade != null) {
+                double extra = sessionRoleAssignmentRepository != null
+                        ? sessionRoleAssignmentRepository.findBySessionIdAndStudentId(sessionId, studentId)
+                                .map(SessionRoleAssignment::getExtraGrade)
+                                .orElse(0.0)
+                        : 0.0;
+                sessionGrade = clampAndRound(sessionGrade + extra);
+            } else {
+                sessionGrade = fallbackGrades.get(studentId);
+            }
+
             studentRows.add(new SessionStudentRow(
                     studentId,
                     member.getUser().getName(),
                     attendanceOpt.map(Attendance::getStatus).orElse(null),
                     attendanceOpt.map(Attendance::getRecordedAt).orElse(null),
-                    gradesByStudent.get(studentId)
+                    sessionGrade
             ));
         }
 
@@ -334,6 +316,172 @@ public class ClassReportService {
                 studentRows,
                 warnings
         );
+    }
+
+    private Map<UUID, Map<UUID, Double>> loadRoleExtrasBySession(UUID roomId) {
+        Map<UUID, Map<UUID, Double>> map = new LinkedHashMap<>();
+        if (sessionRoleAssignmentRepository == null) {
+            return map;
+        }
+        List<SessionRoleAssignment> assignments = sessionRoleAssignmentRepository.findAllInRoom(roomId);
+        if (assignments == null) {
+            return map;
+        }
+        for (SessionRoleAssignment a : assignments) {
+            if (a.getSession() == null || a.getStudent() == null || a.getExtraGrade() == null) {
+                continue;
+            }
+            map.computeIfAbsent(a.getSession().getId(), k -> new LinkedHashMap<>())
+                    .put(a.getStudent().getId(), a.getExtraGrade());
+        }
+        return map;
+    }
+
+    /**
+     * Resolve a nota final de cada aluno em um problema combinando:
+     * 1. Avaliações de sessão (Tabela de Desempenho + nota extra de papel)
+     * 2. Autoavaliação (respeitando ajuste moderado pelo tutor)
+     * 3. Avaliação entre pares (média das notas recebidas dos colegas)
+     * 4. Fallback para feedbacks registrados (priorizando feedback individual sobre lote da turma)
+     */
+    private Map<UUID, Double> resolveProblemStudentGrades(
+            Problem problem,
+            Map<UUID, Map<UUID, Double>> roleExtrasBySession,
+            List<ReportWarning> warnings
+    ) {
+        Map<UUID, Double> feedbackIndividualGrades = new LinkedHashMap<>();
+        Map<UUID, Double> feedbackClassGrades = new LinkedHashMap<>();
+        List<Feedback> feedbacks = feedbackRepository.findByProblemId(problem.getId());
+        if (feedbacks != null) {
+            for (Feedback feedback : feedbacks) {
+                if (feedback.getStudent() == null || feedback.getStudent().getId() == null) {
+                    continue;
+                }
+                UUID studentId = feedback.getStudent().getId();
+                Double grade = feedback.getGrade();
+                if (grade == null) {
+                    continue;
+                }
+                if (Double.isNaN(grade) || Double.isInfinite(grade) || grade < 0.0 || grade > 10.0) {
+                    warnings.add(new ReportWarning(
+                            ReportWarning.INVALID_GRADE,
+                            problem.getId(),
+                            studentId,
+                            "Nota inválida para o aluno no " + problem.getTitle() + ": a nota foi desconsiderada no cálculo."
+                    ));
+                    continue;
+                }
+                if ("CLASS".equals(feedback.getTargetType())) {
+                    feedbackClassGrades.put(studentId, grade);
+                } else {
+                    feedbackIndividualGrades.put(studentId, grade);
+                }
+            }
+        }
+
+        // Notas de tabela de desempenho por sessão + nota extra de papel
+        Map<UUID, List<Double>> sessionPerfGrades = new LinkedHashMap<>();
+        if (sessionStudentEvaluationRepository != null) {
+            List<SessionStudentEvaluation> evals = sessionStudentEvaluationRepository.findBySessionProblemId(problem.getId());
+            if (evals != null) {
+                for (SessionStudentEvaluation eval : evals) {
+                    if (eval.getStudent() == null || eval.getCalculatedGrade() == null) {
+                        continue;
+                    }
+                    UUID studentId = eval.getStudent().getId();
+                    UUID sessId = eval.getSession() != null ? eval.getSession().getId() : null;
+                    double extra = sessId != null
+                            ? roleExtrasBySession.getOrDefault(sessId, Map.of()).getOrDefault(studentId, 0.0)
+                            : 0.0;
+                    double effective = clampAndRound(eval.getCalculatedGrade() + extra);
+                    sessionPerfGrades.computeIfAbsent(studentId, k -> new ArrayList<>()).add(effective);
+                }
+            }
+        }
+
+        // Autoavaliações e avaliações entre pares
+        Map<UUID, Double> selfGrades = new LinkedHashMap<>();
+        Map<UUID, List<Double>> peerGrades = new LinkedHashMap<>();
+        if (assessmentRepository != null) {
+            List<Assessment> problemAssessments = assessmentRepository.findByProblemId(problem.getId());
+            if (problemAssessments != null) {
+                for (Assessment a : problemAssessments) {
+                    if (a.getEvaluator() == null || a.getTarget() == null) {
+                        continue;
+                    }
+                    UUID evalId = a.getEvaluator().getId();
+                    UUID targetId = a.getTarget().getId();
+                    if (evalId.equals(targetId)) {
+                        Double score = Boolean.TRUE.equals(a.getModifiedByTutor()) && a.getAdjustedGrade() != null
+                                ? a.getAdjustedGrade()
+                                : a.getScore();
+                        if (score != null) {
+                            selfGrades.put(targetId, score);
+                        }
+                    } else if (a.getScore() != null) {
+                        peerGrades.computeIfAbsent(targetId, k -> new ArrayList<>()).add(a.getScore());
+                    }
+                }
+            }
+        }
+
+        Set<UUID> allStudentIds = new LinkedHashSet<>();
+        allStudentIds.addAll(sessionPerfGrades.keySet());
+        allStudentIds.addAll(selfGrades.keySet());
+        allStudentIds.addAll(peerGrades.keySet());
+        allStudentIds.addAll(feedbackIndividualGrades.keySet());
+        allStudentIds.addAll(feedbackClassGrades.keySet());
+
+        Map<UUID, Double> finalGrades = new LinkedHashMap<>();
+        for (UUID studentId : allStudentIds) {
+            Double perfAvg = averageOf(sessionPerfGrades.get(studentId));
+            Double selfScore = selfGrades.get(studentId);
+            Double peerAvg = averageOf(peerGrades.get(studentId));
+
+            Double computed;
+            if (perfAvg != null) {
+                if (selfScore != null && peerAvg != null) {
+                    computed = clampAndRound(perfAvg * 0.60 + selfScore * 0.20 + peerAvg * 0.20);
+                } else if (selfScore != null) {
+                    computed = clampAndRound(perfAvg * 0.70 + selfScore * 0.30);
+                } else if (peerAvg != null) {
+                    computed = clampAndRound(perfAvg * 0.80 + peerAvg * 0.20);
+                } else {
+                    computed = clampAndRound(perfAvg);
+                }
+            } else if (selfScore != null) {
+                computed = peerAvg != null
+                        ? clampAndRound(selfScore * 0.70 + peerAvg * 0.30)
+                        : clampAndRound(selfScore);
+            } else if (peerAvg != null) {
+                computed = clampAndRound(peerAvg);
+            } else if (feedbackIndividualGrades.containsKey(studentId)) {
+                computed = feedbackIndividualGrades.get(studentId);
+            } else {
+                computed = feedbackClassGrades.get(studentId);
+            }
+
+            if (computed != null) {
+                finalGrades.put(studentId, computed);
+            }
+        }
+        return finalGrades;
+    }
+
+    private Double averageOf(List<Double> values) {
+        if (values == null || values.isEmpty()) {
+            return null;
+        }
+        double sum = 0.0;
+        for (Double v : values) {
+            sum += v;
+        }
+        return sum / values.size();
+    }
+
+    private double clampAndRound(double value) {
+        double clamped = Math.max(0.0, Math.min(10.0, value));
+        return BigDecimal.valueOf(clamped).setScale(AVERAGE_SCALE, RoundingMode.HALF_UP).doubleValue();
     }
 
     private Room requireRoomOwnedByTutor(UUID roomId, UUID tutorId) {

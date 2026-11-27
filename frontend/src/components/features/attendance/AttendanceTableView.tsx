@@ -15,6 +15,7 @@ import { SessionRoleIcon } from "../session-roles/SessionRoleIcon";
 import { SESSION_ROLE_LABELS } from "../session-roles/sessionRoleOptions";
 
 export interface AttendanceTableViewProps {
+  roomId?: string;
   students: AttendanceRow[];
   dateLabel?: string;
   error: string | null;
@@ -37,6 +38,7 @@ const ROLE_SHORT_LABELS: Record<SessionRole, string> = {
  * Reaproveita 100% dos dados, modais e handlers da visualização em lista.
  */
 export function AttendanceTableView({
+  roomId,
   students,
   dateLabel,
   error,
@@ -381,6 +383,7 @@ export function AttendanceTableView({
       {selectedStudent && (
         <StudentTagsModal
           isOpen={isTagsModalOpen}
+          roomId={roomId}
           studentName={selectedStudent.name}
           initialTags={selectedTags}
           onClose={() => setIsTagsModalOpen(false)}
