@@ -112,3 +112,21 @@ FICHA DE IMPACTO #6
 
 > Branch dedicada `design/desktop-redesign` (base `fa42239`). Alterações **estritamente visuais**, apenas no breakpoint desktop (`lg` ≥ 1024 px), apenas nas 9 telas `N1`–`N9`, com **diff de pixels mobile/tablet = 0**. Toda edição abaixo foi precedida pela sua Ficha de Impacto.
 
+## FASE 1 — Shell Desktop (Opt-in por Rota)
+
+```
+FICHA DE IMPACTO #7
+1. Ponto do projeto que será manipulado: frontend/src/app/globals.css, frontend/src/components/features/navigation/BottomTabBar.tsx, frontend/src/components/features/problem-details/ProblemDetailsHeader.tsx
+2. O que exatamente muda:
+   - globals.css: adição de 2 tokens semânticos faltantes sem redefinir nenhum token existente (--avalia-on-primary-subtle #F0DCCB escuro / #E8ECF8 claro para subtítulos de banner; --avalia-danger-outline #9E5B52 escuro / #C81E1E claro com contraste ≥ 3:1 para botão outline de perigo), expostos em @theme inline.
+   - BottomTabBar.tsx: refinamento da sidebar desktop em lg: (264 px fixa à esquerda, bg-surface sólido sem backdrop-blur em lg, marca "Avalia" 40 px + 24/700, itens Professor/Aluno 48 px com aria-current="page" e foco visível, divisor 1 px, rodapé Perfil 56 px com avatar circular 36 px bg-primary); adição das props opcionais desktopOnly e mobileActionPaddingClass (default preserva 100% do mobile e dos testes). Lista "SUAS SALAS" omitida conforme Seção 7.1 (registrada em 03-backlog-fora-de-escopo.md).
+   - ProblemDetailsHeader.tsx: extração de HeaderBackButton reutilizável (mesmo botão 44×44 + ArrowLeft) e prop opt-in desktopShell (default false, mantendo telas fora de escopo 100% intocadas): em lg:, cabeçalho full-width 64 px, chip retangular rounded-lg (13/700), espaçador flex-1 e botão compartilhar circular 44×44 em bg-primary-container.
+3. Baseado em quê (evidência): before/teacher-rooms__desktop__default.png, before/teacher-problem__desktop__default.png, before/student-room-detail__desktop__default.png, before/profile__desktop__default.png + artboards N3–N9 + Seções 4.1–4.3, 7.1, 8 e 9.
+4. Origem: problemas relatados #1, #2, #3, #4, #5 + especificação do shell desktop (Seção 4)
+5. Zona: VERDE (globals.css) e VERDE COM RESSALVA (BottomTabBar.tsx, ProblemDetailsHeader.tsx)
+6. É APENAS VISUAL? sim
+7. O que NÃO muda: props existentes, handlers, textos, roles, aria-label existentes, data-testid, hooks, rotas, API, telas fora de escopo; layout e pixels abaixo de lg (390×844 e 768×1024).
+8. Verificação: npx eslint src tests + npx tsc --noEmit + npm run build + Vitest (BottomTabBar + suíte) + git diff --name-only.
+9. Risco e reversão: commit isolado [visual-only] na branch design/desktop-redesign, reversível via git revert.
+```
+

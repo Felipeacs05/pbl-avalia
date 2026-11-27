@@ -10,6 +10,7 @@
   --avalia-primary: #864633;
   --avalia-primary-hover: #9A543E;
   --avalia-on-primary: #F6EDDD;
+  --avalia-on-primary-subtle: #F0DCCB;
   --avalia-primary-container: #3A2F27;
   --avalia-on-primary-container: #F0C9A8;
   --avalia-on-surface: #E8DFD0;
@@ -19,6 +20,7 @@
   --avalia-accent: #E0A66B;
   --avalia-on-accent: #2A1D10;
   --avalia-error: #E58B7E;
+  --avalia-danger-outline: #9E5B52;
   --avalia-error-container: #442622;
   --avalia-on-error-container: #F6C8C1;
   --avalia-success: #86B892;
@@ -52,6 +54,7 @@
   --avalia-primary: #3B4C9B;
   --avalia-primary-hover: #2C3A7D;
   --avalia-on-primary: #FFFFFF;
+  --avalia-on-primary-subtle: #E8ECF8;
   --avalia-primary-container: #E8EBF7;
   --avalia-on-primary-container: #182860;
   --avalia-on-surface: #111827;
@@ -61,6 +64,7 @@
   --avalia-accent: #182860;
   --avalia-on-accent: #FFFFFF;
   --avalia-error: #C81E1E;
+  --avalia-danger-outline: #C81E1E;
   --avalia-error-container: #FDE8E8;
   --avalia-on-error-container: #9B1C1C;
   --avalia-success: #15803D;
@@ -92,6 +96,7 @@
   --color-primary: var(--avalia-primary);
   --color-primary-hover: var(--avalia-primary-hover);
   --color-on-primary: var(--avalia-on-primary);
+  --color-on-primary-subtle: var(--avalia-on-primary-subtle);
   --color-primary-container: var(--avalia-primary-container);
   --color-on-primary-container: var(--avalia-on-primary-container);
   --color-on-surface: var(--avalia-on-surface);
@@ -101,6 +106,7 @@
   --color-accent: var(--avalia-accent);
   --color-on-accent: var(--avalia-on-accent);
   --color-danger: var(--avalia-error);
+  --color-danger-outline: var(--avalia-danger-outline);
   --color-danger-container: var(--avalia-error-container);
   --color-on-danger-container: var(--avalia-on-error-container);
   --color-success: var(--avalia-success);
