@@ -31,18 +31,18 @@ export default function StudentAssessmentDetailsPage() {
   }, [assessmentId]);
 
   return (
-    <main className="w-full min-h-screen bg-bg text-gray-800 flex flex-col items-center justify-center px-5 py-8 font-sans">
-      <div className="w-full max-w-md bg-white rounded-[1.5rem] border border-gray-200 p-6 shadow-sm flex flex-col gap-4">
-        <h1 className="text-xl font-bold text-gray-900">
+    <main className="w-full min-h-screen bg-bg text-on-surface flex flex-col items-center justify-center px-5 py-8 font-sans">
+      <div className="w-full max-w-md bg-surface rounded-[1.5rem] border border-outline p-6 shadow-sm flex flex-col gap-4">
+        <h1 className="text-xl font-bold text-on-surface">
           Resultado da Autoavaliação
         </h1>
 
         {isLoading || !assessment ? (
-          <p className="text-sm text-gray-500">Carregando resultado...</p>
+          <p className="text-sm text-on-surface-variant">Carregando resultado...</p>
         ) : (
           <>
-            <p className="text-sm font-medium text-gray-600">
-              Aluno: <span className="font-bold text-gray-900">{assessment.studentName}</span>
+            <p className="text-sm font-medium text-on-surface-variant">
+              Aluno: <span className="font-bold text-on-surface">{assessment.studentName}</span>
             </p>
 
             <div className="flex items-center justify-between bg-primary-container rounded-2xl p-4 border border-outline-strong/30">
@@ -64,7 +64,7 @@ export default function StudentAssessmentDetailsPage() {
             </div>
 
             {assessment.justification && (
-              <div className="rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900">
+              <div className="rounded-xl bg-warning-container border border-warning/40 p-3 text-xs text-on-warning-container">
                 <p className="font-semibold mb-1">Justificativa do Tutor:</p>
                 <p>{assessment.justification}</p>
               </div>

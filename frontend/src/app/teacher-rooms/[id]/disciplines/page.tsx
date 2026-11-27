@@ -120,16 +120,16 @@ function DisciplinesContent() {
 
   return (
     <main className="w-full min-h-screen bg-bg font-sans relative flex flex-col">
-      <div className="bg-white border-b border-gray-100 px-5 py-3 sticky top-0 z-40 flex items-center justify-between w-full">
+      <div className="bg-surface border-b border-outline px-4 sm:px-6 py-3 sticky top-0 z-40 flex items-center justify-between w-full">
         <div className="flex items-center gap-3">
           <button
             onClick={() => router.push("/teacher-rooms")}
-            className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-gray-100 transition-colors active:scale-95 cursor-pointer"
+            className="min-w-11 min-h-11 w-11 h-11 rounded-full flex items-center justify-center hover:bg-surface-high transition-colors active:scale-95 cursor-pointer text-on-surface"
             aria-label="Voltar"
           >
             <ArrowLeft size={20} className="text-accent" />
           </button>
-          <span className="text-xs sm:text-sm font-semibold text-accent bg-primary-container px-4 sm:px-6 py-1.5 rounded-full tracking-wide">
+          <span className="text-xs sm:text-sm font-semibold text-on-primary-container bg-primary-container border border-outline/60 px-3.5 sm:px-4 py-1.5 rounded-xl tracking-wide">
             {isLoading
               ? "..."
               : room
@@ -143,7 +143,7 @@ function DisciplinesContent() {
               navigator.clipboard.writeText(window.location.href);
             }
           }}
-          className="w-9 h-9 rounded-full bg-primary-container flex items-center justify-center hover:bg-primary transition-colors active:scale-95 cursor-pointer text-accent"
+          className="min-w-11 min-h-11 w-11 h-11 rounded-full bg-surface-high border border-outline flex items-center justify-center hover:bg-primary-container transition-colors active:scale-95 cursor-pointer text-accent"
           aria-label="Compartilhar"
         >
           <Share2 size={18} />
@@ -151,7 +151,7 @@ function DisciplinesContent() {
       </div>
 
       {/* Scrollable content */}
-      <div className="flex-1 px-5 pt-6 pb-44 overflow-y-auto w-full">
+      <div className="flex-1 px-4 sm:px-6 pt-6 pb-52 overflow-y-auto w-full max-w-5xl mx-auto">
         {activeTab === "people" ? (
           /* ===== CARÔMETRO VIEW ===== */
           <div className="w-full animate-in fade-in duration-200">
@@ -163,14 +163,14 @@ function DisciplinesContent() {
             {isLoading ? (
               <div className="mt-20 text-center">
                 <div className="w-8 h-8 border-3 border-outline-strong border-t-transparent rounded-full animate-spin mx-auto mb-3" />
-                <p className="text-sm text-gray-400 animate-pulse">
+                <p className="text-sm text-on-surface-variant animate-pulse">
                   Carregando disciplina...
                 </p>
               </div>
             ) : !discipline ? (
               <div className="mt-10 text-center">
-                <BookOpen size={48} className="mx-auto text-gray-300 mb-3" />
-                <p className="text-sm text-gray-500">
+                <BookOpen size={48} className="mx-auto text-on-surface-variant mb-3" />
+                <p className="text-sm text-on-surface-variant">
                   Nenhuma disciplina cadastrada nesta sala.
                 </p>
               </div>
@@ -185,10 +185,10 @@ function DisciplinesContent() {
                 {/* Problem list */}
                 <div className="space-y-4 w-full">
                   {discipline.problems.length === 0 ? (
-                    <div className="bg-white rounded-2xl border border-dashed border-gray-300 p-8 text-center">
-                      <BookOpen size={36} className="mx-auto text-gray-400 mb-2" />
-                      <p className="text-sm font-semibold text-gray-700">Nenhum problema criado ainda.</p>
-                      <p className="text-xs text-gray-400 mt-1">Toque no botão &quot;+ Novo Problema&quot; abaixo para cadastrar seu primeiro problema PBL.</p>
+                    <div className="bg-surface rounded-2xl border border-dashed border-outline-strong p-8 text-center">
+                      <BookOpen size={36} className="mx-auto text-on-surface-variant mb-2" />
+                      <p className="text-sm font-semibold text-on-surface">Nenhum problema criado ainda.</p>
+                      <p className="text-xs text-on-surface-variant mt-1">Toque no botão &quot;+ Novo Problema&quot; abaixo para cadastrar seu primeiro problema PBL.</p>
                     </div>
                   ) : (
                     <ol className="space-y-4 w-full list-none p-0 m-0">
@@ -217,7 +217,7 @@ function DisciplinesContent() {
             <button
               type="button"
               onClick={() => router.push(`/teacher-rooms/${roomId}/reports/final`)}
-              className="w-full py-3.5 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 bg-primary hover:bg-primary text-white active:scale-[0.98] cursor-pointer"
+              className="w-full min-h-11 py-3.5 px-5 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 bg-surface border border-outline-strong text-on-surface hover:bg-primary-container hover:text-on-primary-container active:scale-[0.98] cursor-pointer"
             >
               <Table2 size={18} aria-hidden="true" />
               <span>Ver Relatório Final da Turma</span>

@@ -136,7 +136,7 @@ function SessionContent({ roster, dateLabel }: { roster: SessionRoster; dateLabe
       {roleError && (
         <div
           role="alert"
-          className="w-full rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700 flex items-start justify-between gap-3"
+          className="w-full rounded-2xl border border-danger/40 bg-danger-container px-4 py-3 text-sm font-semibold text-on-danger-container flex items-start justify-between gap-3"
         >
           <span>{roleError}</span>
           <button type="button" onClick={clearError} className="text-xs font-bold underline shrink-0 cursor-pointer">

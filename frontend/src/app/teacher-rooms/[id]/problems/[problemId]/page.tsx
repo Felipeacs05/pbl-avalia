@@ -194,7 +194,7 @@ export default function ProblemDetailsPage() {
         <div className="flex-1 flex items-center justify-center">
           <div className="text-center">
             <div className="w-8 h-8 border-3 border-outline-strong border-t-transparent rounded-full animate-spin mx-auto mb-3" />
-            <p className="text-sm text-gray-400 animate-pulse">
+            <p className="text-sm text-on-surface-variant animate-pulse">
               Carregando problema...
             </p>
           </div>
@@ -202,8 +202,8 @@ export default function ProblemDetailsPage() {
       ) : !problem ? (
         <div className="flex-1 flex items-center justify-center">
           <div className="text-center">
-            <FileQuestion size={48} className="mx-auto text-gray-300 mb-3" />
-            <p className="text-sm text-gray-500">Problema não encontrado.</p>
+            <FileQuestion size={48} className="mx-auto text-on-surface-variant mb-3" />
+            <p className="text-sm text-on-surface-variant">Problema não encontrado.</p>
           </div>
         </div>
       ) : (
@@ -225,10 +225,10 @@ export default function ProblemDetailsPage() {
                   <div className="flex items-center gap-3">
                     <CheckCircle2 className="text-accent" size={20} />
                     <div>
-                      <p className="text-xs text-gray-500 font-medium">
+                      <p className="text-xs text-on-surface-variant font-medium">
                         Status da Avaliação
                       </p>
-                      <p className="text-[11px] font-bold uppercase tracking-wide text-emerald-700">
+                      <p className="text-[11px] font-bold uppercase tracking-wide text-on-success-container">
                         Avaliações Abertas
                       </p>
                       <p className="text-sm font-semibold text-accent">
@@ -255,7 +255,7 @@ export default function ProblemDetailsPage() {
             </div>
 
             {/* Fixed-bottom footer action */}
-            <div className="sticky bottom-0 bg-bg border-t border-gray-200/60 px-5 py-4 space-y-3">
+            <div className="sticky bottom-0 bg-surface/95 backdrop-blur-md border-t border-outline px-4 py-4 space-y-2.5">
               <ReleaseEvaluationButton
                 onClick={openModal}
                 isLoading={isLoadingEvaluation}
@@ -263,24 +263,26 @@ export default function ProblemDetailsPage() {
                 activeType={evaluationStatus.activeType}
                 activeTypes={releasedTypes}
               />
-              <button
-                type="button"
-                onClick={() => setIsFeedbackModalOpen(true)}
-                data-testid="open-feedback-modal-btn-mobile"
-                className="w-full py-3.5 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 bg-primary hover:bg-primary text-white active:scale-[0.98] cursor-pointer"
-              >
-                <MessageSquarePlus size={18} aria-hidden="true" />
-                <span>Enviar Feedback</span>
-              </button>
-              <button
-                type="button"
-                onClick={handleOpenProblemExport}
-                data-testid="open-problem-export-modal-btn-mobile"
-                className="w-full py-3.5 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 bg-primary hover:bg-primary text-white active:scale-[0.98] cursor-pointer"
-              >
-                <BarChart3 size={18} aria-hidden="true" />
-                <span>Extrair Relatório do Problema</span>
-              </button>
+              <div className="grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setIsFeedbackModalOpen(true)}
+                  data-testid="open-feedback-modal-btn-mobile"
+                  className="w-full min-h-11 py-3 px-3 rounded-2xl font-semibold text-xs sm:text-sm shadow-sm transition-all flex items-center justify-center gap-2 bg-surface-high border border-outline-strong text-on-surface hover:bg-primary-container hover:text-on-primary-container active:scale-[0.98] cursor-pointer"
+                >
+                  <MessageSquarePlus size={16} aria-hidden="true" />
+                  <span>Enviar Feedback</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleOpenProblemExport}
+                  data-testid="open-problem-export-modal-btn-mobile"
+                  className="w-full min-h-11 py-3 px-3 rounded-2xl font-semibold text-xs sm:text-sm shadow-sm transition-all flex items-center justify-center gap-2 bg-surface-high border border-outline-strong text-on-surface hover:bg-primary-container hover:text-on-primary-container active:scale-[0.98] cursor-pointer"
+                >
+                  <BarChart3 size={16} aria-hidden="true" />
+                  <span>Extrair Relatório do Problema</span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -301,10 +303,10 @@ export default function ProblemDetailsPage() {
                   <div className="flex items-center gap-3">
                     <CheckCircle2 className="text-accent" size={20} />
                     <div>
-                      <p className="text-xs text-gray-500 font-medium">
+                      <p className="text-xs text-on-surface-variant font-medium">
                         Status da Avaliação
                       </p>
-                      <p className="text-[11px] font-bold uppercase tracking-wide text-emerald-700">
+                      <p className="text-[11px] font-bold uppercase tracking-wide text-on-success-container">
                         Avaliações Abertas
                       </p>
                       <p className="text-sm font-semibold text-accent">
@@ -333,7 +335,7 @@ export default function ProblemDetailsPage() {
                 type="button"
                 onClick={() => setIsFeedbackModalOpen(true)}
                 data-testid="open-feedback-modal-btn"
-                className="w-full py-3.5 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 bg-primary hover:bg-primary text-white active:scale-[0.98] cursor-pointer"
+                className="w-full min-h-11 py-3.5 px-5 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 bg-surface border border-outline-strong text-on-surface hover:bg-primary-container hover:text-on-primary-container active:scale-[0.98] cursor-pointer"
               >
                 <MessageSquarePlus size={18} aria-hidden="true" />
                 <span>Enviar Feedback</span>
@@ -343,7 +345,7 @@ export default function ProblemDetailsPage() {
                 type="button"
                 onClick={handleOpenProblemExport}
                 data-testid="open-problem-export-modal-btn"
-                className="w-full py-3.5 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 bg-primary hover:bg-primary text-white active:scale-[0.98] cursor-pointer"
+                className="w-full min-h-11 py-3.5 px-5 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 bg-surface border border-outline-strong text-on-surface hover:bg-primary-container hover:text-on-primary-container active:scale-[0.98] cursor-pointer"
               >
                 <BarChart3 size={18} aria-hidden="true" />
                 <span>Extrair Relatório do Problema</span>

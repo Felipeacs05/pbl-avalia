@@ -30,11 +30,7 @@ export function ReportExportActions({
       {error && (
         <div
           role="alert"
-          className={
-            isModal
-              ? "w-full rounded-xl bg-red-500/20 border border-red-300/60 px-4 py-3 text-xs sm:text-sm font-semibold text-red-100 text-center"
-              : "w-full rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-xs sm:text-sm font-semibold text-red-700 text-center"
-          }
+          className="w-full rounded-xl bg-danger-container border border-danger/40 px-4 py-3 text-xs sm:text-sm font-semibold text-on-danger-container text-center"
         >
           {error}
         </div>
@@ -44,11 +40,7 @@ export function ReportExportActions({
         <div
           role="status"
           aria-live="polite"
-          className={
-            isModal
-              ? "w-full rounded-xl bg-primary/90 border border-white/20 px-4 py-3 text-xs sm:text-sm font-semibold text-white flex items-center justify-center gap-2.5"
-              : "w-full rounded-xl bg-primary border border-outline px-4 py-3 text-xs sm:text-sm font-semibold text-accent flex items-center justify-center gap-2.5"
-          }
+          className="w-full rounded-xl bg-primary-container border border-outline px-4 py-3 text-xs sm:text-sm font-semibold text-on-primary-container flex items-center justify-center gap-2.5"
         >
           <Loader2
             size={18}
@@ -66,8 +58,8 @@ export function ReportExportActions({
           onClick={() => handleSelectFormat("PDF")}
           className={
             isModal
-              ? "w-full min-h-[46px] bg-white text-accent hover:bg-primary py-3 px-4 rounded-xl font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              : "w-full min-h-[46px] bg-primary hover:bg-primary text-white py-3 px-4 rounded-xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              ? "w-full min-h-[46px] bg-primary hover:bg-primary-hover-hover text-on-primary py-3 px-4 rounded-xl font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              : "w-full min-h-[46px] bg-primary-container hover:bg-primary text-on-primary-container hover:text-on-primary border border-outline-strong py-3 px-4 rounded-xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           }
         >
           <FileText size={18} aria-hidden="true" className="shrink-0" />
@@ -78,11 +70,7 @@ export function ReportExportActions({
           type="button"
           disabled={isGenerating}
           onClick={() => handleSelectFormat("XLSX")}
-          className={
-            isModal
-              ? "w-full min-h-[46px] bg-primary hover:bg-primary text-white py-3 px-4 rounded-xl font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              : "w-full min-h-[46px] bg-primary hover:bg-primary text-white py-3 px-4 rounded-xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          }
+          className="w-full min-h-[46px] bg-surface-high hover:bg-primary-container text-on-surface hover:text-on-primary-container border border-outline-strong py-3 px-4 rounded-xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           <FileSpreadsheet size={18} aria-hidden="true" className="shrink-0" />
           <span>Exportar Planilha (Excel)</span>

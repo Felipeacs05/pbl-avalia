@@ -12,7 +12,7 @@ interface ChangePasswordFormProps {
 }
 
 const inputClassName =
-  "w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent text-black placeholder-gray-500 disabled:opacity-60";
+  "w-full min-h-11 p-3 bg-surface-high border border-outline-strong rounded-xl focus:outline-none focus:ring-2 focus:ring-accent text-on-surface placeholder:text-on-surface-variant disabled:opacity-60";
 
 // A troca exige a senha atual (confirmação da senha anterior, pela US)
 export function ChangePasswordForm({ isSubmitting = false, successMessage, error, onSubmit }: ChangePasswordFormProps) {
@@ -28,18 +28,18 @@ export function ChangePasswordForm({ isSubmitting = false, successMessage, error
   return (
     <form onSubmit={handleSubmit} aria-label="Alterar senha" className="space-y-4 w-full">
       {error && (
-        <div role="alert" className="p-3 text-xs text-red-600 bg-red-100 rounded-lg border border-red-200">
+        <div role="alert" className="p-3 text-xs text-danger bg-danger-container rounded-lg border border-danger/40">
           {error}
         </div>
       )}
       {successMessage && (
-        <div role="status" className="p-3 text-sm text-green-800 bg-green-50 rounded-lg border border-green-200">
+        <div role="status" className="p-3 text-sm text-on-success-container bg-success-container rounded-lg border border-success/40">
           {successMessage}
         </div>
       )}
 
       <div>
-        <label htmlFor="current-password" className="block text-sm font-medium text-gray-700 mb-1">Senha atual</label>
+        <label htmlFor="current-password" className="block text-sm font-medium text-on-surface mb-1">Senha atual</label>
         <input
           id="current-password"
           type="password"
@@ -52,7 +52,7 @@ export function ChangePasswordForm({ isSubmitting = false, successMessage, error
       </div>
 
       <div>
-        <label htmlFor="new-password" className="block text-sm font-medium text-gray-700 mb-1">Nova senha</label>
+        <label htmlFor="new-password" className="block text-sm font-medium text-on-surface mb-1">Nova senha</label>
         <input
           id="new-password"
           type="password"

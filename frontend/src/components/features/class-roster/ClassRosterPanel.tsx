@@ -15,7 +15,7 @@ export function ClassRosterPanel({ roomId }: ClassRosterPanelProps) {
   return (
     <div className="w-full">
       {error && (
-        <div role="alert" className="p-4 mb-4 text-sm text-red-700 bg-red-50 rounded-2xl border border-red-200">
+        <div role="alert" className="p-4 mb-4 text-sm text-on-danger-container bg-danger-container rounded-2xl border border-danger/40">
           {error}
         </div>
       )}

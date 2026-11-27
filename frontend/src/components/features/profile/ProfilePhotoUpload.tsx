@@ -88,10 +88,10 @@ export function ProfilePhotoUpload({ name, photoUrl, isUploading = false, onChan
         disabled={isUploading}
         className="sr-only"
       />
-      <p className="text-xs text-gray-500">JPG ou PNG, até 5MB</p>
+      <p className="text-xs text-on-surface-variant">JPG ou PNG, até 5MB</p>
 
       {error && (
-        <div role="alert" className="p-3 text-xs text-red-600 bg-red-100 rounded-lg border border-red-200">
+        <div role="alert" className="p-3 text-xs text-danger bg-danger-container rounded-lg border border-danger/40">
           {error}
         </div>
       )}

@@ -98,10 +98,15 @@ export function AttendanceTableView({
     );
   }
 
+  const isDense = students.length >= 10;
+  const innerRadius = isDense ? 21 : 24;
+  const ringRadius = isDense ? 47.5 : 46;
+  const chairRadiusPct = isDense ? 37.5 : 35.5;
+
   return (
     <div
       data-testid="session-table-view"
-      className="w-full flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_360px] gap-6 lg:gap-8 items-center lg:items-start transition-opacity duration-200 motion-reduce:transition-none"
+      className="w-full flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_360px] gap-5 lg:gap-8 items-center lg:items-start transition-opacity duration-200 motion-reduce:transition-none"
     >
       {error && (
         <div
@@ -118,7 +123,7 @@ export function AttendanceTableView({
           Toque em um lugar para acompanhar o aluno
         </p>
 
-        <div className="relative w-full max-w-[358px] sm:max-w-[520px] lg:max-w-[660px] aspect-square mx-auto">
+        <div className="relative w-full max-w-[358px] sm:max-w-[540px] lg:max-w-[660px] aspect-square mx-auto">
           {/* Anel externo sutil + mesa central com dois anéis concêntricos */}
           <svg
             viewBox="0 0 100 100"
@@ -128,7 +133,7 @@ export function AttendanceTableView({
             <circle
               cx="50"
               cy="50"
-              r="46"
+              r={ringRadius}
               fill="none"
               stroke="var(--avalia-outline)"
               strokeWidth="0.6"
@@ -136,7 +141,7 @@ export function AttendanceTableView({
             <circle
               cx="50"
               cy="50"
-              r="24"
+              r={innerRadius}
               fill="var(--avalia-surface-high)"
               stroke="var(--avalia-outline-strong)"
               strokeWidth="0.6"
@@ -144,25 +149,25 @@ export function AttendanceTableView({
             <circle
               cx="50"
               cy="50"
-              r="15"
+              r={Math.round(innerRadius * 0.63)}
               fill="none"
               stroke="var(--avalia-outline)"
               strokeWidth="0.45"
             />
             {students.map((student, index) => {
               const angleDeg = -90 + (index * 360) / students.length;
-              const startRad = ((angleDeg - 16) * Math.PI) / 180;
-              const endRad = ((angleDeg + 16) * Math.PI) / 180;
-              const r = 46;
-              const x1 = 50 + r * Math.cos(startRad);
-              const y1 = 50 + r * Math.sin(startRad);
-              const x2 = 50 + r * Math.cos(endRad);
-              const y2 = 50 + r * Math.sin(endRad);
+              const halfSpan = isDense ? 11.5 : 16;
+              const startRad = ((angleDeg - halfSpan) * Math.PI) / 180;
+              const endRad = ((angleDeg + halfSpan) * Math.PI) / 180;
+              const x1 = 50 + ringRadius * Math.cos(startRad);
+              const y1 = 50 + ringRadius * Math.sin(startRad);
+              const x2 = 50 + ringRadius * Math.cos(endRad);
+              const y2 = 50 + ringRadius * Math.sin(endRad);
               const isSelected = selectedStudent?.id === student.id;
               return (
                 <path
                   key={student.id}
-                  d={`M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`}
+                  d={`M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${ringRadius} ${ringRadius} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`}
                   fill="none"
                   stroke={isSelected ? "var(--avalia-accent)" : "var(--avalia-outline-strong)"}
                   strokeWidth={isSelected ? "1.4" : "0.9"}
@@ -174,13 +179,13 @@ export function AttendanceTableView({
 
           {/* Centro da mesa */}
           <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center px-6">
-            <span className="text-lg sm:text-2xl lg:text-3xl font-bold text-on-surface tracking-tight">
+            <span className="text-base sm:text-2xl lg:text-3xl font-bold text-on-surface tracking-tight">
               Sessão
             </span>
             <span className="text-xs sm:text-sm lg:text-base text-on-surface-variant font-medium mt-0.5">
               Dia {dateLabel || "24/03"}
             </span>
-            <span className="text-xs text-on-surface-variant/85 mt-1">
+            <span className="text-xs text-on-surface-variant/85 mt-0.5">
               {students.length} {students.length === 1 ? "aluno" : "alunos"}
             </span>
           </div>
@@ -189,9 +194,8 @@ export function AttendanceTableView({
           {students.map((student, index) => {
             const angleDeg = -90 + (index * 360) / students.length;
             const angleRad = (angleDeg * Math.PI) / 180;
-            const radiusPct = 35.5;
-            const leftPct = 50 + radiusPct * Math.cos(angleRad);
-            const topPct = 50 + radiusPct * Math.sin(angleRad);
+            const leftPct = 50 + chairRadiusPct * Math.cos(angleRad);
+            const topPct = 50 + chairRadiusPct * Math.sin(angleRad);
 
             const isSelected = selectedStudent?.id === student.id;
             const isPresentLike =
@@ -211,7 +215,11 @@ export function AttendanceTableView({
                 aria-pressed={isSelected}
                 aria-label={`Lugar ${index + 1}, ${student.name}, ${statusText}`}
                 style={{ left: `${leftPct}%`, top: `${topPct}%` }}
-                className={`absolute -translate-x-1/2 -translate-y-1/2 w-[58px] sm:w-[82px] lg:w-[96px] min-h-[58px] sm:min-h-[82px] lg:min-h-[96px] rounded-2xl sm:rounded-3xl p-1.5 sm:p-2 flex flex-col items-center justify-center gap-1 border-2 transition-all duration-150 motion-reduce:transition-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                className={`absolute -translate-x-1/2 -translate-y-1/2 ${
+                  isDense
+                    ? "w-[48px] min-h-[48px] sm:w-[76px] sm:min-h-[76px] lg:w-[92px] lg:min-h-[92px] rounded-2xl sm:rounded-3xl p-1 sm:p-2"
+                    : "w-[58px] min-h-[58px] sm:w-[82px] sm:min-h-[82px] lg:w-[96px] lg:min-h-[96px] rounded-2xl sm:rounded-3xl p-1.5 sm:p-2"
+                } flex flex-col items-center justify-center gap-1 border-2 transition-all duration-150 motion-reduce:transition-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                   isSelected
                     ? "bg-primary-container border-accent shadow-lg scale-105 z-20"
                     : "bg-surface border-outline-strong/70 hover:border-accent/70 z-10"
@@ -221,15 +229,15 @@ export function AttendanceTableView({
                   <Avatar
                     src={student.avatarUrl}
                     name={student.name}
-                    sizeClassName="w-9 h-9 sm:w-11 sm:h-11"
+                    sizeClassName={isDense ? "w-8 h-8 sm:w-10 sm:h-10 lg:w-11 lg:h-11" : "w-9 h-9 sm:w-11 sm:h-11"}
                     dimmed={!isPresentLike && student.status !== null}
                   />
                   {role && (
                     <span
                       title={SESSION_ROLE_LABELS[role]}
-                      className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-accent text-on-accent flex items-center justify-center shadow-sm"
+                      className="absolute -top-1.5 -right-1.5 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-accent text-on-accent flex items-center justify-center shadow-sm"
                     >
-                      <SessionRoleIcon role={role} size={12} />
+                      <SessionRoleIcon role={role} size={11} />
                     </span>
                   )}
                   {tagCount > 0 && (
@@ -251,11 +259,11 @@ export function AttendanceTableView({
         </div>
       </div>
 
-      {/* Painel do aluno selecionado (mobile: abaixo da mesa; desktop: coluna direita) */}
+      {/* Painel do aluno selecionado (mobile-first compacto abaixo da mesa; desktop coluna direita) */}
       {selectedStudent && (
         <aside
           aria-label="Aluno selecionado na sessão"
-          className="w-full max-w-md lg:max-w-none bg-surface border border-outline rounded-3xl p-5 flex flex-col gap-4 shadow-sm"
+          className="w-full max-w-md lg:max-w-none bg-surface border border-outline rounded-3xl p-4 sm:p-5 flex flex-col gap-3.5 shadow-sm"
         >
           <div className="flex items-center gap-3.5">
             <Avatar
@@ -265,10 +273,10 @@ export function AttendanceTableView({
               dimmed={!selectedIsPresentLike && selectedStudent.status !== null}
             />
             <div className="min-w-0 flex-1">
-              <p className="text-lg font-bold text-on-surface leading-snug truncate">
+              <p className="text-base sm:text-lg font-bold text-on-surface leading-snug truncate">
                 {selectedStudent.name}
               </p>
-              <div className="flex flex-wrap items-center gap-2 mt-0.5 text-xs text-on-surface-variant">
+              <div className="flex flex-wrap items-center gap-1.5 mt-0.5 text-xs text-on-surface-variant">
                 <span>Lugar {activeIndex + 1}</span>
                 <span>·</span>
                 <span className="font-semibold text-on-primary-container bg-primary-container px-2 py-0.5 rounded-xl">
@@ -296,18 +304,18 @@ export function AttendanceTableView({
             </div>
           )}
 
-          {/* Mesmas 3 ações e handlers da lista */}
+          {/* Mesmas 3 ações e handlers da lista — layout mobile-first sem rolagem excessiva */}
           <div
             role="group"
             aria-label="Ações do aluno selecionado"
-            className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2.5 pt-2 border-t border-outline"
+            className="grid grid-cols-2 lg:grid-cols-1 gap-2 pt-2 border-t border-outline"
           >
             <button
               type="button"
               onClick={() => setIsStatusModalOpen(true)}
               aria-label={`Presença de ${selectedStudent.name}: ${selectedStatusOption?.label ?? "não registrada"}`}
               aria-haspopup="dialog"
-              className="min-h-11 px-4 py-2.5 rounded-2xl bg-primary-container hover:brightness-110 text-on-primary-container font-semibold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
+              className="col-span-2 lg:col-span-1 min-h-11 px-4 py-2.5 rounded-2xl bg-primary-container hover:brightness-110 text-on-primary-container font-semibold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
             >
               {selectedStatusOption ? (
                 selectedStatusOption.icon
@@ -323,10 +331,10 @@ export function AttendanceTableView({
               disabled={!selectedCanOpenRoleModal}
               aria-label={`Papel de ${selectedStudent.name}`}
               aria-pressed={isRoleModalOpen}
-              className="min-h-11 px-4 py-2.5 rounded-2xl bg-surface-high border border-outline-strong hover:border-accent text-on-surface font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+              className="min-h-11 px-3 py-2.5 rounded-2xl bg-surface-high border border-outline-strong hover:border-accent text-on-surface font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
             >
-              <SessionRoleIcon role={selectedRole} size={18} />
-              <span>{selectedRole ? ROLE_SHORT_LABELS[selectedRole] : "Definir papel"}</span>
+              <SessionRoleIcon role={selectedRole} size={17} />
+              <span className="truncate">{selectedRole ? ROLE_SHORT_LABELS[selectedRole] : "Definir papel"}</span>
             </button>
 
             <button
@@ -334,9 +342,9 @@ export function AttendanceTableView({
               onClick={() => setIsTagsModalOpen(true)}
               aria-label={`Tags de ${selectedStudent.name}`}
               aria-pressed={isTagsModalOpen}
-              className="min-h-11 px-4 py-2.5 rounded-2xl bg-surface-high border border-outline-strong hover:border-accent text-on-surface font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              className="min-h-11 px-3 py-2.5 rounded-2xl bg-surface-high border border-outline-strong hover:border-accent text-on-surface font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
             >
-              <Tags size={18} aria-hidden="true" />
+              <Tags size={17} aria-hidden="true" />
               <span>Tags ({selectedTags.length})</span>
             </button>
           </div>

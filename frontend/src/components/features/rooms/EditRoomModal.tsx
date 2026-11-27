@@ -91,7 +91,7 @@ export function EditRoomModal({
               onChange={(e) => setName(e.target.value)}
               disabled={isSubmitting}
               placeholder="Nome da sala"
-              className={`w-full bg-white text-gray-900 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 transition-all ${
+              className={`w-full min-h-11 bg-surface-high border border-outline-strong text-on-surface placeholder:text-on-surface-variant rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 transition-all ${
                 name.length > 100 ? "ring-2 ring-red-400" : "focus:ring-accent"
               }`}
             />
@@ -101,7 +101,7 @@ export function EditRoomModal({
         <button
           onClick={handleSubmit}
           disabled={isSubmitting}
-          className="w-full bg-primary hover:bg-primary text-white py-3 rounded-xl font-bold text-sm shadow-md transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
+          className="w-full min-h-11 bg-primary hover:bg-primary-hover text-on-primary py-3 rounded-xl font-bold text-sm shadow-sm transition-colors cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
         >
           {isSubmitting ? "Salvando..." : "Salvar"}
         </button>

@@ -37,7 +37,7 @@ export function EditGroupModal({ group, onSubmit, onClose }: EditGroupModalProps
       }}
     >
       <div
-        className="bg-primary w-full max-w-sm rounded-3xl p-6 text-white shadow-2xl relative"
+        className="bg-surface border border-outline w-full max-w-sm rounded-3xl p-6 text-on-surface shadow-2xl relative"
         role="dialog"
         aria-modal="true"
         onClick={(e) => e.stopPropagation()}
@@ -45,21 +45,21 @@ export function EditGroupModal({ group, onSubmit, onClose }: EditGroupModalProps
         <button
           onClick={onClose}
           disabled={isSubmitting}
-          className="absolute top-5 right-5 text-white/70 hover:text-white transition-colors"
+          className="absolute top-4 right-4 min-w-11 min-h-11 w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-high transition-colors cursor-pointer"
           aria-label="Fechar"
         >
           <X size={20} />
         </button>
 
-        <h2 className="text-xl font-bold mb-1">Editar Grupo</h2>
-        <p className="text-xs text-white/70 mb-4">
+        <h2 className="text-xl font-bold mb-1 pr-10 text-on-surface">Editar Grupo</h2>
+        <p className="text-xs text-on-surface-variant mb-4">
           Altere o nome do grupo selecionado.
         </p>
 
         {error && (
           <div
             role="alert"
-            className="mb-4 bg-red-500/20 border border-red-500 text-red-100 p-3 rounded-xl text-sm font-semibold"
+            className="mb-4 bg-danger-container border border-danger/40 text-on-danger-container p-3 rounded-xl text-sm font-semibold"
           >
             {error}
           </div>
@@ -68,12 +68,12 @@ export function EditGroupModal({ group, onSubmit, onClose }: EditGroupModalProps
         <form onSubmit={handleSubmit} className="space-y-4 mb-2">
           <div>
             <div className="flex justify-between mb-1">
-              <label htmlFor="groupNameEdit" className="block text-sm font-semibold">
+              <label htmlFor="groupNameEdit" className="block text-sm font-semibold text-on-surface">
                 Nome do grupo
               </label>
               <span
                 className={`text-xs font-medium ${
-                  name.length > 50 ? "text-red-400" : "text-white/50"
+                  name.length > 50 ? "text-red-400" : "text-on-surface-variant"
                 }`}
               >
                 {name.length}/50
@@ -87,7 +87,7 @@ export function EditGroupModal({ group, onSubmit, onClose }: EditGroupModalProps
               disabled={isSubmitting}
               placeholder="Ex: Grupo 1"
               maxLength={50}
-              className={`w-full bg-white text-gray-900 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 transition-all ${
+              className={`w-full min-h-11 bg-surface-high border border-outline-strong text-on-surface placeholder:text-on-surface-variant rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 transition-all ${
                 name.length > 50 ? "ring-2 ring-red-400" : "focus:ring-accent"
               }`}
               required
@@ -97,7 +97,7 @@ export function EditGroupModal({ group, onSubmit, onClose }: EditGroupModalProps
           <button
             type="submit"
             disabled={!name.trim() || isSubmitting}
-            className="w-full bg-primary hover:bg-primary text-white py-3 rounded-xl font-bold text-sm shadow-md transition-colors disabled:opacity-70 disabled:cursor-not-allowed mt-2"
+            className="w-full min-h-11 bg-primary hover:bg-primary-hover-hover text-on-primary py-3 rounded-xl font-bold text-sm shadow-sm transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed mt-2"
             aria-label="Salvar"
           >
             {isSubmitting ? "Salvando..." : "Salvar"}

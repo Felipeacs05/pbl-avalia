@@ -53,28 +53,28 @@ export function ReportExportPanel({
   return (
     <section
       aria-label={title ?? defaults.title}
-      className={`w-full bg-white border border-gray-200 rounded-[1.5rem] p-5 sm:p-6 shadow-xs flex flex-col gap-4 ${className}`}
+      className={`w-full bg-surface border border-outline rounded-3xl p-5 sm:p-6 shadow-xs flex flex-col gap-4 ${className}`}
     >
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-start sm:items-center gap-3.5">
           <div
             aria-hidden="true"
-            className="w-11 h-11 rounded-2xl bg-primary text-accent flex items-center justify-center shrink-0"
+            className="w-11 h-11 rounded-2xl bg-primary-container text-on-primary-container flex items-center justify-center shrink-0"
           >
             <Download size={20} aria-hidden="true" />
           </div>
           <div className="flex flex-col">
-            <h2 className="text-base sm:text-lg font-bold text-accent leading-snug">
+            <h2 className="text-base sm:text-lg font-bold text-on-surface leading-snug">
               {title ?? defaults.title}
             </h2>
-            <p className="text-xs sm:text-sm text-gray-500 mt-0.5 leading-relaxed">
+            <p className="text-xs sm:text-sm text-on-surface-variant mt-0.5 leading-relaxed">
               {description ?? defaults.description}
             </p>
           </div>
         </div>
 
         {isSuccess && !isGenerating && !error && (
-          <div className="inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-700 px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 self-start sm:self-center">
+          <div className="inline-flex items-center gap-1.5 bg-success-container border border-success/40 text-on-success-container px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 self-start sm:self-center">
             <CheckCircle2 size={15} aria-hidden="true" className="shrink-0" />
             <span>Relatório extraído com sucesso</span>
           </div>

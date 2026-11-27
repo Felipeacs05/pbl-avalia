@@ -76,7 +76,7 @@ export function FeedbackFormModal({
       data-testid="feedback-modal-backdrop"
     >
       <div
-        className="bg-primary w-full max-w-md rounded-[1.5rem] p-6 text-white shadow-2xl relative"
+        className="bg-surface border border-outline w-full max-w-md rounded-3xl p-6 text-on-surface shadow-2xl relative"
         role="dialog"
         aria-modal="true"
         aria-labelledby="feedback-modal-title"
@@ -87,15 +87,15 @@ export function FeedbackFormModal({
           onClick={onClose}
           disabled={isSubmitting}
           aria-label="Fechar"
-          className="absolute top-5 right-5 text-white/70 hover:text-white transition-colors cursor-pointer"
+          className="absolute top-4 right-4 min-w-11 min-h-11 w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-high transition-colors cursor-pointer"
         >
           <X size={20} />
         </button>
 
-        <h2 id="feedback-modal-title" className="text-xl font-bold mb-1">
+        <h2 id="feedback-modal-title" className="text-xl font-bold mb-1 pr-10 text-on-surface">
           Enviar Feedback
         </h2>
-        <p className="text-xs text-white/75 mb-5">
+        <p className="text-xs text-on-surface-variant mb-5">
           Direcione orientações qualitativas para um aluno ou para toda a turma.
         </p>
 
@@ -103,7 +103,7 @@ export function FeedbackFormModal({
         <div
           role="tablist"
           aria-label="Tipo de destinatário do feedback"
-          className="grid grid-cols-2 gap-2 bg-primary p-1.5 rounded-xl mb-4"
+          className="grid grid-cols-2 gap-2 bg-surface-high border border-outline p-1.5 rounded-xl mb-4"
         >
           <button
             type="button"
@@ -111,10 +111,10 @@ export function FeedbackFormModal({
             aria-selected={isIndividual}
             data-testid="tab-individual"
             onClick={() => handleTabSwitch("INDIVIDUAL")}
-            className={`flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+            className={`flex items-center justify-center gap-2 min-h-10 py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer ${
               isIndividual
-                ? "bg-primary text-white shadow-xs"
-                : "text-white/70 hover:text-white"
+                ? "bg-primary text-on-primary shadow-xs"
+                : "text-on-surface-variant hover:text-on-surface"
             }`}
           >
             <User size={15} />
@@ -127,10 +127,10 @@ export function FeedbackFormModal({
             aria-selected={!isIndividual}
             data-testid="tab-class"
             onClick={() => handleTabSwitch("CLASS")}
-            className={`flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+            className={`flex items-center justify-center gap-2 min-h-10 py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer ${
               !isIndividual
-                ? "bg-primary text-white shadow-xs"
-                : "text-white/70 hover:text-white"
+                ? "bg-primary text-on-primary shadow-xs"
+                : "text-on-surface-variant hover:text-on-surface"
             }`}
           >
             <Users size={15} />
@@ -141,7 +141,7 @@ export function FeedbackFormModal({
         {error && (
           <div
             role="alert"
-            className="mb-4 bg-red-500/20 border border-red-400 text-red-100 p-3 rounded-xl text-xs font-semibold"
+            className="mb-4 bg-danger-container border border-danger/40 text-on-danger-container p-3 rounded-xl text-xs font-semibold"
           >
             {error}
           </div>
@@ -152,7 +152,7 @@ export function FeedbackFormModal({
             <div>
               <label
                 htmlFor="student-select"
-                className="block text-xs font-semibold mb-1.5"
+                className="block text-xs font-semibold mb-1.5 text-on-surface"
               >
                 Aluno destinatário
               </label>
@@ -162,7 +162,7 @@ export function FeedbackFormModal({
                 value={selectedStudentId}
                 onChange={(e) => setSelectedStudentId(e.target.value)}
                 disabled={isSubmitting}
-                className="w-full bg-white text-gray-900 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-accent"
+                className="w-full min-h-11 bg-surface-high border border-outline-strong text-on-surface rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-accent"
                 required
               >
                 <option value="">Selecione um aluno...</option>
@@ -178,7 +178,7 @@ export function FeedbackFormModal({
           <div>
             <label
               htmlFor="feedback-textarea"
-              className="block text-xs font-semibold mb-1.5"
+              className="block text-xs font-semibold mb-1.5 text-on-surface"
             >
               Mensagem de Feedback
             </label>
@@ -194,7 +194,7 @@ export function FeedbackFormModal({
                   ? "Escreva o feedback privado para o aluno selecionado..."
                   : "Escreva o feedback geral para toda a turma..."
               }
-              className="w-full bg-white text-gray-900 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-accent resize-none"
+              className="w-full bg-surface-high border border-outline-strong text-on-surface placeholder:text-on-surface-variant rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-accent resize-none"
               required
             />
           </div>
@@ -203,7 +203,7 @@ export function FeedbackFormModal({
             type="submit"
             data-testid="submit-feedback-btn"
             disabled={isFormInvalid}
-            className="w-full bg-primary hover:bg-primary text-white py-3 rounded-xl font-bold text-sm shadow-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full min-h-11 bg-primary hover:bg-primary-hover-hover text-on-primary py-3 rounded-xl font-bold text-sm shadow-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
           >
             <Send size={16} />
             <span>{isSubmitting ? "Enviando..." : "Enviar Feedback"}</span>

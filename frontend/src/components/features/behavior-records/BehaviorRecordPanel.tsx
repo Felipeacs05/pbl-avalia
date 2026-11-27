@@ -48,22 +48,22 @@ export function BehaviorRecordPanel({
       aria-labelledby={titleId}
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
     >
-      <div className="bg-white w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl p-6 shadow-2xl relative text-gray-800">
+      <div className="bg-surface w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl p-6 shadow-2xl relative text-on-surface">
         {onClose && (
           <button
             type="button"
             onClick={onClose}
             aria-label="Fechar"
-            className="absolute top-4 right-4 min-h-11 min-w-11 rounded-full flex items-center justify-center text-gray-400 hover:text-gray-700 hover:bg-gray-100 cursor-pointer"
+            className="absolute top-4 right-4 min-h-11 min-w-11 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-high cursor-pointer"
           >
             <X size={20} />
           </button>
         )}
 
-        <h2 id={titleId} className="text-xl font-bold text-gray-900 pr-10">
+        <h2 id={titleId} className="text-xl font-bold text-on-surface pr-10">
           {student.name}
         </h2>
-        <p className="text-xs text-gray-500 mt-1 mb-4">Toque em uma tag para registrar o comportamento.</p>
+        <p className="text-xs text-on-surface-variant mt-1 mb-4">Toque em uma tag para registrar o comportamento.</p>
 
         <div className="flex flex-wrap gap-2 mb-5">
           {tags.map((tag) => (
@@ -81,12 +81,12 @@ export function BehaviorRecordPanel({
 
         <div className="flex flex-col gap-1.5 mb-4">
           <div className="flex items-center justify-between">
-            <label htmlFor={textId} className="text-sm font-semibold text-gray-700">
+            <label htmlFor={textId} className="text-sm font-semibold text-on-surface">
               Observação
             </label>
             <span
               role="status"
-              className={`text-xs font-semibold ${isTooLong ? "text-red-600" : "text-gray-400"}`}
+              className={`text-xs font-semibold ${isTooLong ? "text-red-400" : "text-on-surface-variant"}`}
             >
               {text.length}/{BEHAVIOR_TEXT_LIMIT}
             </span>
@@ -99,14 +99,14 @@ export function BehaviorRecordPanel({
             disabled={isSaving}
             aria-invalid={isTooLong}
             placeholder="Escreva uma observação sobre o comportamento..."
-            className={`w-full rounded-xl border p-3 text-sm text-gray-900 resize-none focus:outline-none focus:ring-2 disabled:opacity-60 ${
-              isTooLong ? "border-red-400 focus:ring-red-300" : "border-gray-300 focus:ring-accent"
+            className={`w-full rounded-xl border p-3 text-sm text-on-surface resize-none focus:outline-none focus:ring-2 disabled:opacity-60 ${
+              isTooLong ? "border-red-400 focus:ring-red-300" : "border-outline-strong focus:ring-accent"
             }`}
           />
         </div>
 
         {alertMessage && (
-          <div role="alert" className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-semibold text-red-700">
+          <div role="alert" className="mb-4 rounded-xl border border-danger/40 bg-danger-container px-4 py-3 text-xs font-semibold text-red-400">
             {alertMessage}
           </div>
         )}
@@ -115,7 +115,7 @@ export function BehaviorRecordPanel({
           type="button"
           onClick={handleSaveText}
           disabled={!canSaveText}
-          className="w-full min-h-11 min-w-11 rounded-xl bg-primary hover:bg-primary text-white text-sm font-semibold transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full min-h-11 min-w-11 rounded-xl bg-primary hover:bg-primary-hover text-on-primary text-sm font-semibold transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         >
           Salvar observação
         </button>

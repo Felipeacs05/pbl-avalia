@@ -13,10 +13,10 @@ interface SessionCardProps {
   onExport?: () => void; // abre a extração de relatório desta sessão
 }
 
-const GRADIENT_VARIANTS = [
-  "from-primary to-primary-container",
-  "from-primary to-primary-container",
-  "from-primary to-primary-container",
+const ACCENT_VARIANTS = [
+  "border-l-primary",
+  "border-l-accent",
+  "border-l-secondary",
 ] as const;
 
 export function SessionCard({
@@ -26,7 +26,8 @@ export function SessionCard({
   onEvaluate,
   onExport,
 }: SessionCardProps) {
-  const gradientClass = GRADIENT_VARIANTS[index % GRADIENT_VARIANTS.length];
+  const accentClass = ACCENT_VARIANTS[index % ACCENT_VARIANTS.length];
+  const isInProgress = session.status === "in_progress";
 
   return (
     <div
@@ -42,25 +43,30 @@ export function SessionCard({
       }}
       aria-label={`Sessão ${session.displayDate} - ${session.statusLabel}`}
       data-testid={`past-session-card-${session.id}`}
-      className={`w-full text-left relative bg-gradient-to-br ${gradientClass} text-white rounded-2xl p-5 shadow-md overflow-hidden transition-all hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] cursor-pointer group`}
+      className={`w-full text-left bg-surface border border-outline border-l-4 ${accentClass} text-on-surface rounded-3xl p-5 shadow-sm transition-all hover:bg-surface-high hover:border-outline-strong active:scale-[0.99] cursor-pointer group`}
     >
-      {/* Subtle background decoration */}
-      <div className="absolute top-0 right-0 w-24 h-24 bg-white/5 rounded-full -translate-y-8 translate-x-8 group-hover:bg-white/10 transition-colors" />
+      {/* Top row: Date + Status chip */}
+      <div className="flex items-center justify-between gap-3 mb-4">
+        <p className="text-3xl font-bold tracking-tight text-on-surface tabular-nums">
+          {session.displayDate}
+        </p>
 
-      {/* Date */}
-      <p className="text-4xl font-bold tracking-tight text-center mb-3 drop-shadow-sm">
-        {session.displayDate}
-      </p>
-
-      {/* Divider */}
-      <div className="w-full h-px bg-white/20 mb-3" />
-
-      {/* Status + Chart Icon */}
-      <div className="flex items-center justify-between">
-        <span className="text-sm text-white/80 font-medium leading-snug flex-1 mr-2">
+        <span
+          className={`text-xs font-semibold px-3 py-1 rounded-xl border shrink-0 ${
+            isInProgress
+              ? "bg-success-container text-on-success-container border-success/40"
+              : "bg-surface-high text-on-surface-variant border-outline"
+          }`}
+        >
           {session.statusLabel}
         </span>
-        <div className="flex items-center gap-2 shrink-0">
+      </div>
+
+      {/* Divider */}
+      <div className="w-full h-px bg-outline/70 mb-3.5" />
+
+      {/* Footer actions */}
+      <div className="flex items-center justify-end gap-2">
           {onEvaluate && (
             <button
               type="button"
@@ -70,9 +76,9 @@ export function SessionCard({
               }}
               aria-label={`Avaliar alunos da sessão ${session.displayDate}`}
               title="Avaliar alunos"
-              className="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center hover:bg-white/25 active:scale-95 transition-colors cursor-pointer"
+              className="min-w-11 min-h-11 w-11 h-11 rounded-2xl bg-surface-high border border-outline flex items-center justify-center text-on-surface hover:bg-primary-container hover:text-accent active:scale-95 transition-colors cursor-pointer"
             >
-              <ClipboardCheck size={18} className="text-white/80" aria-hidden="true" />
+              <ClipboardCheck size={18} aria-hidden="true" />
             </button>
           )}
           {onExport ? (
@@ -84,16 +90,15 @@ export function SessionCard({
               }}
               aria-label={`Extrair relatório da sessão ${session.displayDate}`}
               title="Extrair relatório da sessão"
-              className="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center hover:bg-white/25 active:scale-95 transition-colors cursor-pointer"
+              className="min-w-11 min-h-11 w-11 h-11 rounded-2xl bg-surface-high border border-outline flex items-center justify-center text-on-surface hover:bg-primary-container hover:text-accent active:scale-95 transition-colors cursor-pointer"
             >
-              <BarChart3 size={18} className="text-white/80" aria-hidden="true" />
+              <BarChart3 size={18} aria-hidden="true" />
             </button>
           ) : (
-            <div className="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center group-hover:bg-white/20 transition-colors">
-              <BarChart3 size={18} className="text-white/70" aria-hidden="true" />
+            <div className="min-w-11 min-h-11 w-11 h-11 rounded-2xl bg-surface-high border border-outline flex items-center justify-center text-on-surface-variant group-hover:text-accent transition-colors">
+              <BarChart3 size={18} aria-hidden="true" />
             </div>
           )}
-        </div>
       </div>
     </div>
   );

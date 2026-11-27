@@ -28,6 +28,7 @@
 | Lista clicável de salas na sidebar (estilo Classroom) | 2 | Exigiria estado global ou nova chamada de API compartilhada entre rotas que não carregam `useRooms()` | Criar contexto leve de navegação de salas no layout autenticado |
 | Estado de "Semestre:" vazio exibindo "—" ou ocultando rótulo | 1 | Alterar texto/condicional de dados | Tratar no modelo/componente quando o backend não retornar semestre |
 | Camadas de estado com `color-mix()` e sistema de movimento | 1 | Evolução progressiva pós-refresh | Aplicar após aprovação do design system base |
+| Hidratação SSR/Client em `/profile` (`src/hooks/useEditProfile.ts`) | 2 | Hook em Zona Vermelha lê `localStorage` sincronamente no `useState` inicial, exibindo badge `"1 Issue"` no Next.js dev | Mover leitura de `localStorage` para `useEffect` (ou estado inicial neutro) em PR funcional dedicado |
 
 ## 3. Ideias de Produto Ilustrativas dos Mockups da Sessão (Não Implementadas)
 

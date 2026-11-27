@@ -25,9 +25,9 @@ export function ClassRosterGrid({ students }: ClassRosterGridProps) {
           <li
             key={student.id}
             role="listitem"
-            className="flex flex-col items-center p-3 rounded-2xl bg-white border border-gray-100 shadow-xs"
+            className="flex flex-col items-center p-3 rounded-2xl bg-surface border border-outline shadow-xs"
           >
-            <div className="w-16 h-16 rounded-full overflow-hidden bg-primary text-white flex items-center justify-center font-bold text-sm mb-2">
+            <div className="w-16 h-16 rounded-full overflow-hidden bg-primary text-on-primary flex items-center justify-center font-bold text-sm mb-2">
               {hasPhoto ? (
                 <img
                   src={student.profileImageUrl!}
@@ -40,7 +40,7 @@ export function ClassRosterGrid({ students }: ClassRosterGridProps) {
                 <span>{student.initials}</span>
               )}
             </div>
-            <span className="text-sm font-semibold text-gray-800 text-center truncate max-w-full">
+            <span className="text-sm font-semibold text-on-surface text-center truncate max-w-full">
               {student.name}
             </span>
           </li>

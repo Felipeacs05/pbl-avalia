@@ -79,14 +79,14 @@ export function EvaluationSessionView({
     : "TEC499 - 2026.2";
 
   return (
-    <div className="w-full min-h-screen bg-bg text-gray-800 flex flex-col justify-between font-sans">
+    <div className="w-full min-h-screen bg-bg text-on-surface flex flex-col justify-between font-sans">
       {toast && <Toast message={toast.message} type={toast.type} onClose={clearToast} />}
       {/* Top Header */}
-      <header className="w-full bg-white/80 backdrop-blur-md border-b border-gray-200/70 sticky top-0 z-40 px-4 sm:px-6 py-3 flex items-center justify-between">
+      <header className="w-full bg-surface/80 backdrop-blur-md border-b border-outline/70 sticky top-0 z-40 px-4 sm:px-6 py-3 flex items-center justify-between">
         <button
           onClick={onBack}
           type="button"
-          className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-gray-100 active:scale-95 transition-all text-gray-800 cursor-pointer"
+          className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-high active:scale-95 transition-all text-on-surface cursor-pointer"
           aria-label="Voltar para a sessão"
         >
           <ArrowLeft size={22} />
@@ -104,15 +104,15 @@ export function EvaluationSessionView({
       <main className="flex-1 w-full max-w-md md:max-w-2xl lg:max-w-3xl mx-auto px-4 sm:px-6 py-6 flex flex-col gap-6">
         {/* Title Box: "Avaliar Alunos" */}
         <div className="w-full flex flex-col items-center">
-          <div className="w-full max-w-[280px] sm:max-w-xs bg-white border-2 border-outline-strong rounded-2xl py-2.5 px-6 shadow-sm text-center">
-            <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
+          <div className="w-full max-w-[280px] sm:max-w-xs bg-surface border-2 border-outline-strong rounded-2xl py-2.5 px-6 shadow-sm text-center">
+            <h1 className="text-2xl sm:text-3xl font-bold text-on-surface tracking-tight">
               Avaliar Alunos
             </h1>
           </div>
-          <p className="mt-4 text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
+          <p className="mt-4 text-2xl sm:text-3xl font-bold text-on-surface tracking-tight">
             Dia {dateLabel || "24/03"}
           </p>
-          <p className="mt-2 text-center text-xs text-gray-500">
+          <p className="mt-2 text-center text-xs text-on-surface-variant">
             Marque os alunos que receberão as ações de publicar notas.
           </p>
         </div>
@@ -121,14 +121,14 @@ export function EvaluationSessionView({
         {isLoading ? (
           <div className="py-20 flex flex-col items-center justify-center gap-3">
             <div className="w-8 h-8 border-3 border-outline-strong border-t-transparent rounded-full animate-spin" />
-            <p className="text-sm text-gray-500 animate-pulse font-medium">
+            <p className="text-sm text-on-surface-variant animate-pulse font-medium">
               Carregando alunos para avaliação...
             </p>
           </div>
         ) : error ? (
           <div
             role="alert"
-            className="w-full rounded-2xl border border-red-200 bg-red-50 p-4 text-center text-sm font-semibold text-red-700"
+            className="w-full rounded-2xl border border-danger/40 bg-danger-container p-4 text-center text-sm font-semibold text-on-danger-container"
           >
             {error}
           </div>
@@ -160,7 +160,7 @@ export function EvaluationSessionView({
             type="button"
             onClick={handlePublish}
             disabled={!canPublish}
-            className="w-full bg-primary hover:bg-primary active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all text-center cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100"
+            className="w-full bg-primary hover:bg-primary-hover active:scale-[0.99] text-on-primary py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all text-center cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100"
           >
             {hasPublished ? "Atualizar notas" : "Publicar notas"}
           </button>
@@ -170,7 +170,7 @@ export function EvaluationSessionView({
             type="button"
             onClick={handleUnpublish}
             disabled={!canUnpublish}
-            className="w-full bg-primary hover:bg-primary active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all text-center cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100"
+            className="w-full bg-primary hover:bg-primary-hover active:scale-[0.99] text-on-primary py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all text-center cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100"
           >
             Despublicar notas
           </button>
@@ -179,7 +179,7 @@ export function EvaluationSessionView({
           <button
             type="button"
             onClick={onCloseSession}
-            className="w-full bg-primary hover:bg-primary active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all text-center cursor-pointer"
+            className="w-full bg-primary hover:bg-primary-hover active:scale-[0.99] text-on-primary py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all text-center cursor-pointer"
           >
             Sair da sessão
           </button>

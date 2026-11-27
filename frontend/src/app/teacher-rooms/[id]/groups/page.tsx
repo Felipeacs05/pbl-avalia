@@ -30,15 +30,15 @@ export default function GroupManagementPage() {
   };
 
   return (
-    <div className="min-h-screen bg-primary text-gray-800 flex flex-col justify-between">
+    <div className="min-h-screen bg-primary text-on-surface flex flex-col justify-between">
       {/* CABEÇALHO GLOBAL */}
-      <header className="w-full bg-white/70 backdrop-blur-md border-b border-gray-200/80 sticky top-0 z-40 px-4 md:px-8 py-3.5 flex items-center justify-between">
+      <header className="w-full bg-surface/70 backdrop-blur-md border-b border-outline/80 sticky top-0 z-40 px-4 md:px-8 py-3.5 flex items-center justify-between">
         <button 
           onClick={handleBackToDashboard}
-          className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors"
+          className="w-10 h-10 rounded-full bg-surface-high flex items-center justify-center hover:bg-surface-high transition-colors"
           aria-label="Voltar para salas"
         >
-          <ArrowLeft size={20} className="text-gray-700" />
+          <ArrowLeft size={20} className="text-on-surface" />
         </button>
 
         <div className="bg-primary-container text-accent text-xs font-semibold px-5 py-1.5 rounded-full tracking-wide">
@@ -51,10 +51,10 @@ export default function GroupManagementPage() {
               navigator.clipboard.writeText(window.location.href);
             }
           }}
-          className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors"
+          className="w-10 h-10 rounded-full bg-surface-high flex items-center justify-center hover:bg-surface-high transition-colors"
           aria-label="Compartilhar sala"
         >
-          <Share2 size={18} className="text-gray-700" />
+          <Share2 size={18} className="text-on-surface" />
         </button>
       </header>
 

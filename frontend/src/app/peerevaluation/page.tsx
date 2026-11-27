@@ -52,7 +52,7 @@ export default function PeerEvaluationPage() {
           type="button"
           onClick={() => setIsModalOpen(true)}
           disabled={isLoading || !isPeerEvaluationOpen}
-          className="w-full py-3.5 rounded-2xl font-semibold text-sm shadow-md transition-all flex items-center justify-center gap-2 bg-primary hover:bg-primary text-white active:scale-[0.98] cursor-pointer disabled:bg-gray-300 disabled:text-gray-500 disabled:shadow-none disabled:cursor-not-allowed disabled:active:scale-100"
+          className="w-full py-3.5 rounded-2xl font-semibold text-sm shadow-md transition-all flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-on-primary active:scale-[0.98] cursor-pointer disabled:bg-surface-highest disabled:text-on-surface-variant disabled:shadow-none disabled:cursor-not-allowed disabled:active:scale-100"
         >
           {isPeerEvaluationOpen || isLoading ? <Users size={18} /> : <Lock size={18} />}
           <span>{isLoading ? "Carregando..." : "Avaliação por pares"}</span>
@@ -60,7 +60,7 @@ export default function PeerEvaluationPage() {
 
         {/* Explica por que o botão está desativado */}
         {!isLoading && !isPeerEvaluationOpen && (
-          <p className="text-xs text-gray-500 text-center">
+          <p className="text-xs text-on-surface-variant text-center">
             A avaliação entre pares ainda não foi liberada pelo tutor.
           </p>
         )}

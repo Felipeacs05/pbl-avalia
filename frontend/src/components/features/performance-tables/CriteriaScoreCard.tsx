@@ -76,7 +76,7 @@ export function CriteriaScoreCard({
         {weightLabel && (
           <p
             className={`text-xs font-medium mt-0.5 ${
-              isBlue ? "text-indigo-200" : "text-gray-300"
+              isBlue ? "text-indigo-200" : "text-on-surface-variant"
             }`}
           >
             {weightLabel}
@@ -105,7 +105,7 @@ export function CriteriaScoreCard({
               aria-label="Atendeu ao papel"
               className={`w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer ${
                 togglePassed
-                  ? "bg-primary text-white shadow-sm"
+                  ? "bg-primary text-on-primary shadow-sm"
                   : "border border-indigo-300/40 text-indigo-200 hover:text-white"
               }`}
             >

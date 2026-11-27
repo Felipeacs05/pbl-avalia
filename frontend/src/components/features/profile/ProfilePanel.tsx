@@ -13,9 +13,9 @@ export function ProfilePanel() {
   const password = useChangePassword();
 
   return (
-    <div className="w-full space-y-8">
-      <section className="bg-white p-6 rounded-2xl shadow-lg">
-        <h2 className="text-lg font-bold text-gray-800 mb-4">Dados do perfil</h2>
+    <div className="w-full space-y-6">
+      <section className="bg-surface border border-outline p-5 sm:p-6 rounded-3xl shadow-sm">
+        <h2 className="text-lg font-bold text-on-surface mb-4">Dados do perfil</h2>
         <ProfileForm
           name={profile.name}
           email={profile.email}
@@ -27,8 +27,8 @@ export function ProfilePanel() {
         />
       </section>
 
-      <section className="bg-white p-6 rounded-2xl shadow-lg">
-        <h2 className="text-lg font-bold text-gray-800 mb-4">Alterar senha</h2>
+      <section className="bg-surface border border-outline p-5 sm:p-6 rounded-3xl shadow-sm">
+        <h2 className="text-lg font-bold text-on-surface mb-4">Alterar senha</h2>
         <ChangePasswordForm
           isSubmitting={password.isSubmitting}
           successMessage={password.successMessage}

@@ -5,12 +5,14 @@
 
 import { createRequire } from "node:module";
 import { mkdirSync } from "node:fs";
-import path from "node:path";
+import * as path from "node:path";
 
-const require = createRequire(import.meta.url);
-const { chromium } = require("../frontend/node_modules/@playwright/test") as typeof import("../frontend/node_modules/@playwright/test");
-type Page = import("../frontend/node_modules/@playwright/test").Page;
-type Route = import("../frontend/node_modules/@playwright/test").Route;
+const require = createRequire(path.resolve(process.cwd(), "package.json"));
+const { chromium } = require(path.resolve(process.cwd(), "node_modules", "@playwright", "test")) as {
+  chromium: { launch: () => Promise<any> };
+};
+type Page = any;
+type Route = any;
 
 const PHASE = process.argv[2] ?? "before";
 const THEME_OVERRIDE = process.argv[3]; // opcional: "light" ou "dark"
@@ -204,11 +206,15 @@ async function run() {
       viewports?: ReadonlyArray<(typeof VIEWPORTS)[number]>;
     }> = [
       { slug: "login", url: "/", state: "default", user: TUTOR_USER, rooms: SAMPLE_ROOMS.slice(0, 1), viewports: [VIEWPORTS[0], VIEWPORTS[2]] },
+      { slug: "register", url: "/register", state: "default", user: TUTOR_USER, rooms: SAMPLE_ROOMS.slice(0, 1), viewports: [VIEWPORTS[0], VIEWPORTS[2]] },
+      { slug: "profile", url: "/profile", state: "default", user: TUTOR_USER, rooms: SAMPLE_ROOMS.slice(0, 1), viewports: [VIEWPORTS[0], VIEWPORTS[2]] },
       { slug: "teacher-rooms", url: "/teacher-rooms", state: "1-room", user: TUTOR_USER, rooms: SAMPLE_ROOMS.slice(0, 1) },
       { slug: "teacher-rooms", url: "/teacher-rooms", state: "12-rooms", user: TUTOR_USER, rooms: SAMPLE_ROOMS, viewports: [VIEWPORTS[0], VIEWPORTS[2], VIEWPORTS[3]] },
       { slug: "student-rooms", url: "/student-rooms", state: "1-room", user: STUDENT_USER, rooms: [SAMPLE_ROOMS[2]] },
       { slug: "student-rooms", url: "/student-rooms", state: "empty", user: STUDENT_USER, rooms: [], viewports: [VIEWPORTS[0], VIEWPORTS[2]] },
+      { slug: "student-room-detail", url: "/student-rooms/room-03", state: "default", user: STUDENT_USER, rooms: [SAMPLE_ROOMS[2]], viewports: [VIEWPORTS[0], VIEWPORTS[2]] },
       { slug: "teacher-disciplines", url: "/teacher-rooms/room-01/disciplines", state: "default", user: TUTOR_USER, rooms: SAMPLE_ROOMS.slice(0, 2), viewports: [VIEWPORTS[0], VIEWPORTS[2]] },
+      { slug: "teacher-carometro", url: "/teacher-rooms/room-01/disciplines?tab=people", state: "default", user: TUTOR_USER, rooms: SAMPLE_ROOMS.slice(0, 2), viewports: [VIEWPORTS[0], VIEWPORTS[2]] },
       { slug: "teacher-problem", url: "/teacher-rooms/room-01/problems/prob-01", state: "default", user: TUTOR_USER, rooms: SAMPLE_ROOMS.slice(0, 2), viewports: [VIEWPORTS[0], VIEWPORTS[2]] },
       { slug: "session", url: "/teacher-rooms/room-01/problems/prob-01/sessions/sess-01", state: "6-students", user: TUTOR_USER, rooms: SAMPLE_ROOMS.slice(0, 2), sessionStudentCount: 6, viewports: [VIEWPORTS[0], VIEWPORTS[2]] },
       { slug: "session", url: "/teacher-rooms/room-01/problems/prob-01/sessions/sess-01", state: "12-students", user: TUTOR_USER, rooms: SAMPLE_ROOMS.slice(0, 2), sessionStudentCount: 12, viewports: [VIEWPORTS[0], VIEWPORTS[2], VIEWPORTS[3]] },

@@ -82,16 +82,16 @@ export function ProblemsPage({ roomId }: { roomId: string }) {
         <button
           type="button"
           onClick={() => setIsCreating(true)}
-          className="px-4 py-2 bg-primary text-white rounded-xl text-sm font-semibold"
+          className="px-4 py-2 bg-primary text-on-primary rounded-xl text-sm font-semibold"
         >
           Criar Novo Problema
         </button>
       </div>
 
       {isCreating && (
-        <div className="p-4 bg-gray-50 border rounded-xl space-y-3">
+        <div className="p-4 bg-surface-high border rounded-xl space-y-3">
           <div>
-            <label htmlFor="create-problem-title" className="block text-sm font-medium text-gray-700">
+            <label htmlFor="create-problem-title" className="block text-sm font-medium text-on-surface">
               Título
             </label>
             <input
@@ -109,7 +109,7 @@ export function ProblemsPage({ roomId }: { roomId: string }) {
             <button
               type="button"
               onClick={handleCreate}
-              className="px-4 py-2 bg-primary text-white rounded-lg text-sm font-semibold"
+              className="px-4 py-2 bg-primary text-on-primary rounded-lg text-sm font-semibold"
             >
               Criar
             </button>

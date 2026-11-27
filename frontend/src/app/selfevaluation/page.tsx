@@ -86,7 +86,7 @@ export default function SelfEvaluationPage() {
           type="button"
           onClick={() => setIsModalOpen(true)}
           disabled={isLoading || !isSelfEvaluationOpen}
-          className="w-full py-3.5 rounded-2xl font-semibold text-sm shadow-md transition-all flex items-center justify-center gap-2 bg-primary hover:bg-primary text-white active:scale-[0.98] cursor-pointer disabled:bg-gray-300 disabled:text-gray-500 disabled:shadow-none disabled:cursor-not-allowed disabled:active:scale-100"
+          className="w-full py-3.5 rounded-2xl font-semibold text-sm shadow-md transition-all flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-on-primary active:scale-[0.98] cursor-pointer disabled:bg-surface-highest disabled:text-on-surface-variant disabled:shadow-none disabled:cursor-not-allowed disabled:active:scale-100"
         >
           {isSelfEvaluationOpen || isLoading ? <ClipboardCheck size={18} /> : <Lock size={18} />}
           <span>{isLoading ? "Carregando..." : "Autoavaliação"}</span>
@@ -94,7 +94,7 @@ export default function SelfEvaluationPage() {
 
         {/* Explica por que o botão está desativado (sem isso, o aluno não sabe o motivo) */}
         {!isLoading && !isSelfEvaluationOpen && (
-          <p className="text-xs text-gray-500 text-center">
+          <p className="text-xs text-on-surface-variant text-center">
             A autoavaliação ainda não foi liberada pelo tutor.
           </p>
         )}

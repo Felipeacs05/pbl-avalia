@@ -73,29 +73,29 @@ export function PhotoRosterList({ roomId }: PhotoRosterListProps) {
           {[1, 2, 3].map((n) => (
             <div
               key={n}
-              className="w-full h-16 bg-gray-200/80 rounded-full animate-pulse"
+              className="w-full h-16 bg-surface-high/80 rounded-full animate-pulse"
             />
           ))}
         </div>
       ) : error ? (
-        <div className="w-full max-w-md bg-red-50 border border-red-200 rounded-2xl p-5 text-center flex flex-col items-center gap-3">
+        <div className="w-full max-w-md bg-danger-container border border-danger/40 rounded-2xl p-5 text-center flex flex-col items-center gap-3">
           <AlertCircle className="text-red-500" size={32} />
-          <p className="text-sm text-red-700 font-medium">{error}</p>
+          <p className="text-sm text-on-danger-container font-medium">{error}</p>
           <button
             onClick={() => refreshStudents()}
-            className="flex items-center gap-2 text-xs font-semibold text-red-800 bg-red-100 hover:bg-red-200 px-4 py-2 rounded-xl transition-colors cursor-pointer"
+            className="flex items-center gap-2 text-xs font-semibold text-on-danger-container bg-danger-container hover:bg-danger-container px-4 py-2 rounded-xl transition-colors cursor-pointer"
           >
             <RefreshCw size={14} />
             Tentar novamente
           </button>
         </div>
       ) : students.length === 0 ? (
-        <div className="w-full max-w-md text-center py-12 px-4 bg-white/60 border border-gray-100 rounded-3xl">
-          <Users size={44} className="mx-auto text-gray-300 mb-3" />
-          <p className="text-base font-semibold text-gray-700">
+        <div className="w-full max-w-md text-center py-12 px-4 bg-surface/60 border border-outline rounded-3xl">
+          <Users size={44} className="mx-auto text-on-surface-variant mb-3" />
+          <p className="text-base font-semibold text-on-surface">
             Nenhum aluno cadastrado
           </p>
-          <p className="text-xs text-gray-400 mt-1">
+          <p className="text-xs text-on-surface-variant mt-1">
             Os alunos matriculados nesta sala aparecerão aqui.
           </p>
         </div>

@@ -41,14 +41,14 @@ export function AttendanceList({
       {error && (
         <div
           role="alert"
-          className="w-full rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700"
+          className="w-full rounded-2xl border border-danger/40 bg-danger-container px-4 py-3 text-sm font-semibold text-on-danger-container"
         >
           {error}
         </div>
       )}
 
       {students.length === 0 ? (
-        <p className="py-10 text-center text-sm text-gray-500">
+        <p className="py-10 text-center text-sm text-on-surface-variant">
           Nenhum aluno nesta sessão.
         </p>
       ) : (

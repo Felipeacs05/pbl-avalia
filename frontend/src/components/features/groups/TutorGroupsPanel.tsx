@@ -63,7 +63,7 @@ export function TutorGroupsPanel({ roomId }: { roomId: string }) {
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center p-12 text-gray-500 font-medium">
+      <div className="flex items-center justify-center p-12 text-on-surface-variant font-medium">
         Carregando grupos...
       </div>
     );
@@ -82,15 +82,15 @@ export function TutorGroupsPanel({ roomId }: { roomId: string }) {
       {/* HEADER DE GESTÃO DE GRUPOS */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
         <div>
-          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight">Gestão de Grupos</h2>
-          <p className="text-xs md:text-sm text-gray-500 mt-1">
+          <h2 className="text-2xl md:text-3xl font-bold text-on-surface tracking-tight">Gestão de Grupos</h2>
+          <p className="text-xs md:text-sm text-on-surface-variant mt-1">
             Organize os estudantes da turma em equipes para as avaliações semestrais.
           </p>
         </div>
 
         <button
           onClick={() => setIsCreateOpen(true)}
-          className="bg-primary hover:bg-primary text-white px-5 py-2.5 rounded-xl font-semibold text-sm shadow-sm transition-all flex items-center gap-2 cursor-pointer"
+          className="bg-primary hover:bg-primary-hover text-on-primary px-5 py-2.5 rounded-xl font-semibold text-sm shadow-sm transition-all flex items-center gap-2 cursor-pointer"
         >
           <Plus size={18} strokeWidth={2.5} />
           Criar grupo

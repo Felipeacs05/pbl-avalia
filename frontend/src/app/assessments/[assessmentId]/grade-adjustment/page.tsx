@@ -33,13 +33,13 @@ export default function AssessmentGradeAdjustmentPage() {
   }, [assessmentId]);
 
   return (
-    <div className="w-full min-h-screen bg-bg text-gray-800 flex flex-col font-sans">
-      <header className="w-full bg-white/80 backdrop-blur-md border-b border-gray-200/70 sticky top-0 z-40 px-4 sm:px-6 py-3 flex items-center justify-between">
+    <div className="w-full min-h-screen bg-bg text-on-surface flex flex-col font-sans">
+      <header className="w-full bg-surface/80 backdrop-blur-md border-b border-outline/70 sticky top-0 z-40 px-4 sm:px-6 py-3 flex items-center justify-between">
         <button
           type="button"
           onClick={() => router.back()}
           aria-label="Voltar"
-          className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-gray-100 active:scale-95 transition-all text-gray-800 cursor-pointer"
+          className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-high active:scale-95 transition-all text-on-surface cursor-pointer"
         >
           <ArrowLeft size={22} />
         </button>
@@ -53,8 +53,8 @@ export default function AssessmentGradeAdjustmentPage() {
 
       <main className="flex-1 w-full max-w-md mx-auto px-5 py-6 flex flex-col gap-6">
         <div className="w-full flex justify-center">
-          <div className="w-full max-w-[300px] bg-white border border-gray-200 rounded-full py-3 px-8 shadow-xs text-center">
-            <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
+          <div className="w-full max-w-[300px] bg-surface border border-outline rounded-full py-3 px-8 shadow-xs text-center">
+            <h1 className="text-2xl sm:text-3xl font-bold text-on-surface tracking-tight">
               Revisão de notas
             </h1>
           </div>
@@ -63,7 +63,7 @@ export default function AssessmentGradeAdjustmentPage() {
         {isLoading || !assessment ? (
           <div className="py-16 flex flex-col items-center justify-center gap-3">
             <div className="w-8 h-8 border-3 border-outline-strong border-t-transparent rounded-full animate-spin" />
-            <p className="text-sm text-gray-500">Carregando autoavaliação...</p>
+            <p className="text-sm text-on-surface-variant">Carregando autoavaliação...</p>
           </div>
         ) : (
           <GradeAdjustmentPanel assessment={assessment} />

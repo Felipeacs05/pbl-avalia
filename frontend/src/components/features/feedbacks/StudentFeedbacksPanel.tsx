@@ -15,12 +15,12 @@ export function StudentFeedbacksPanel({ studentId }: StudentFeedbacksPanelProps)
   return (
     <section
       aria-label="Meus Feedbacks"
-      className="w-full max-w-md mx-auto bg-primary rounded-[2rem] p-5 text-white shadow-xl"
+      className="w-full max-w-md mx-auto bg-surface border border-outline rounded-3xl p-5 text-on-surface shadow-sm"
       data-testid="student-feedbacks-panel"
     >
-      <div className="bg-primary rounded-2xl p-4 mb-4">
-        <h2 className="text-lg font-bold text-white">Meus Feedbacks</h2>
-        <p className="text-xs text-white/70">Mensagens recebidas do tutor</p>
+      <div className="bg-surface-high border border-outline rounded-2xl p-4 mb-4">
+        <h2 className="text-lg font-bold text-on-surface">Meus Feedbacks</h2>
+        <p className="text-xs text-on-surface-variant">Mensagens recebidas do tutor</p>
       </div>
 
       <StudentFeedbackList

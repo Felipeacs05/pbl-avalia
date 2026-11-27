@@ -85,3 +85,23 @@ FICHA DE IMPACTO #5
 8. Como será verificado: novos testes RTL (12→mesa, 13→lista, 12→13→12 preserva seleção, mesmos handlers) + todos os 143 arquivos Vitest existentes + screenshots after/ com 6, 12, 13 e 20 alunos em 390 e 1440 px.
 9. Risco e como reverter: commit isolado [mesa], reversível via git revert.
 ```
+
+---
+
+## FASE 4 — Auditoria Pós-Captura, Contraste Escuro 100% e Refino Mobile-First
+
+```
+FICHA DE IMPACTO #6
+1. Ponto do projeto que será manipulado: 82+ componentes em frontend/src/ (varredura de classes residuais de modo claro e contraste bg-primary + text-white), AttendanceTableView.tsx, AttendanceStudentRow.tsx, EvaluationStudentRow.tsx, PhotoRoster/StudentCard.tsx, ProblemCard.tsx, SessionCard.tsx, ReleaseEvaluationButton.tsx, ReportExportPanel.tsx, ReportExportModal.tsx, ReportExportActions.tsx, CreateProblemModal.tsx, ReleaseEvaluationModal.tsx, EvaluationToggleCard.tsx, FeedbackFormModal.tsx, StudentFeedbacksModal.tsx, StudentFeedbacksPanel.tsx, StudentFeedbackList.tsx, AddMemberModal.tsx, CreateGroupModal.tsx, EditGroupModal.tsx, GroupCard.tsx, PresetCriterionCard.tsx, PresetToggleCard.tsx, EvaluationReviewList.tsx, SessionQuickTagsCard.tsx, CreateRoomModal.tsx, EditRoomModal.tsx, AttendanceStatusModal.tsx, DisciplineTabBar.tsx, teacher-rooms/[id]/disciplines/page.tsx, teacher-rooms/[id]/problems/[problemId]/page.tsx, student-rooms/[id]/page.tsx, profile/page.tsx, ProfilePanel.tsx, ProfileForm.tsx, ChangePasswordForm.tsx e scripts/audit-screenshots.ts.
+2. O que exatamente muda:
+   - Remoção de 713 ocorrências residuais de modo claro (bg-white, bg-gray-*, text-gray-900/800/700, border-gray-*) preservando classes de contrato de testes (text-green-*, text-red-*, bg-red-*).
+   - Correção de 78 incompatibilidades de contraste/superfície: modais, listas de chamada (> 12 alunos), carômetro e cards de grupo/feedback/critérios que estavam pintados em bg-primary sólido (terracota) migrados para superfície escura elevada (bg-surface + border-outline + text-on-surface); botões primários atualizados para bg-primary hover:bg-primary-hover text-on-primary; switches de toggle diferenciando estado ligado (bg-primary) vs desligado (bg-surface-highest).
+   - Refino Mobile-First (390 px): espaçamento dedicado para 12 cadeiras na mesa redonda (48×48 px, anel expandido, grid de ações 2 colunas); hierarquia de 1 CTA primário em Problema (Iniciar Sessão em terracota, Liberar Avaliações tonal, Enviar Feedback e Extrair Relatório contornados em 2 colunas no rodapé mobile); SessionCard e ProblemCard escuros elevados com acento lateral; DisciplineTabBar alinhada em max-w-5xl com aba Pessoas em min-h-11; remoção de erros TS1259/TS1343 em scripts/audit-screenshots.ts + 4 novas rotas capturadas (register, profile, student-room-detail, teacher-carometro).
+3. Baseado em quê (evidência): Inspeção visual dos screenshots after/ (blocos brancos em teacher-disciplines, título invisível em teacher-problem, 12 cadeiras apertadas no mobile 390 px, modais/linhas em bg-primary sólido) e varredura automatizada de classes/contraste.
+4. Origem da mudança: Auditoria crítica pós-implementação | Feedback do usuário (mobile-first e consistência total de cores) | WCAG AA | M3 Dark Elevation
+5. Zona: VERDE e MESA (AttendanceTableView.tsx — apenas CSS/dimensões responsivas)
+6. Isto é APENAS VISUAL? sim
+7. O que NÃO muda: backend, hooks, services, types, mocks, textos, aria-labels, roles, data-testids, fluxos, testes existentes em tests/US*/.
+8. Como será verificado: npx tsc --noEmit + npx eslint src tests + scripts/check-contrast.mjs + 0 hex/light-residual/contrast-mismatch + npm run build + Vitest 144/144 + 36 screenshots after/ reinspecionados.
+9. Risco e como reverter: commit isolado [visual-only], reversível via git revert.
+```

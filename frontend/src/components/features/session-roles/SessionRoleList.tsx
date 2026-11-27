@@ -23,32 +23,32 @@ export function SessionRoleList({ students, error, onAssignRole }: SessionRoleLi
       {error && (
         <div
           role="alert"
-          className="w-full rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700"
+          className="w-full rounded-2xl border border-danger/40 bg-danger-container px-4 py-3 text-sm font-semibold text-on-danger-container"
         >
           {error}
         </div>
       )}
 
-      <p className="text-xs text-gray-500 px-1">
+      <p className="text-xs text-on-surface-variant px-1">
         Cada papel fica com apenas um aluno por sessão. A nota extra vai de 0 a 10.
       </p>
 
       {students.length === 0 ? (
-        <p className="py-10 text-center text-sm text-gray-500">Nenhum aluno nesta sessão.</p>
+        <p className="py-10 text-center text-sm text-on-surface-variant">Nenhum aluno nesta sessão.</p>
       ) : (
         <ul role="list" className="w-full flex flex-col gap-3 list-none p-0 m-0">
           {students.map((student) => (
             <li
               key={student.id}
               aria-busy={student.isSaving}
-              className={`w-full rounded-2xl border-2 bg-white p-3.5 shadow-sm transition-colors ${
-                student.role ? SESSION_ROLE_STYLES[student.role].border : "border-gray-200"
+              className={`w-full rounded-2xl border-2 bg-surface p-3.5 shadow-sm transition-colors ${
+                student.role ? SESSION_ROLE_STYLES[student.role].border : "border-outline"
               }`}
             >
               <div className="flex items-center justify-between gap-2 mb-3 min-w-0">
-                <p className="truncate text-sm font-bold text-gray-900">{student.name}</p>
+                <p className="truncate text-sm font-bold text-on-surface">{student.name}</p>
                 <div className="flex items-center gap-1.5 shrink-0">
-                  {student.isSaving && <span className="text-[11px] text-gray-400">Salvando…</span>}
+                  {student.isSaving && <span className="text-[11px] text-on-surface-variant">Salvando…</span>}
                   {student.role && <SessionRoleBadge role={student.role} />}
                 </div>
               </div>

@@ -10,8 +10,8 @@ import { useDisciplines } from "../../../hooks/useDiscipline";
 import { useLeaveRoom } from "../../../hooks/useLeaveRoom";
 import { useStudentRoomAccess } from "../../../hooks/useStudentRoomAccess";
 
-// Cores alternadas dos cards de problema
-const PROBLEM_GRADIENTS = ["from-primary to-primary-container", "from-primary to-primary-container"];
+// Cores de acento lateral dos cards de problema (elevação escura M3)
+const PROBLEM_ACCENTS = ["border-l-primary", "border-l-accent"];
 
 export default function StudentRoomDetailsPage() {
   const params = useParams();
@@ -49,7 +49,7 @@ export default function StudentRoomDetailsPage() {
   if (!hasAccess) {
     return isCheckingAccess ? (
       <main className="w-full min-h-screen bg-bg flex items-center justify-center">
-        <p className="text-sm text-gray-500">Carregando sala...</p>
+        <p className="text-sm text-on-surface-variant">Carregando sala...</p>
       </main>
     ) : null;
   }
@@ -71,41 +71,41 @@ export default function StudentRoomDetailsPage() {
       <div className="flex-1 flex flex-col justify-between md:hidden">
         <div className="flex-1 px-5 pt-6 pb-6 overflow-y-auto space-y-6">
           {/* Card da Disciplina */}
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 w-full">
-            <h1 className="text-2xl font-bold text-gray-900 leading-tight mb-2">
+          <div className="bg-surface rounded-2xl shadow-sm border border-outline p-6 w-full">
+            <h1 className="text-2xl font-bold text-on-surface leading-tight mb-2">
               {room?.name ?? "Sala"}
             </h1>
-            <div className="w-full h-px bg-gray-200 mb-3" />
-            <p className="text-sm text-gray-500 leading-relaxed">
+            <div className="w-full h-px bg-surface-high mb-3" />
+            <p className="text-sm text-on-surface-variant leading-relaxed">
               {disciplines.map((d) => d.name).join(" · ") || "Disciplinas da sala"}
             </p>
           </div>
 
           {/* Lista de Problemas */}
           <div className="space-y-4">
-            <h2 className="text-lg font-bold text-gray-900 tracking-tight">
+            <h2 className="text-lg font-bold text-on-surface tracking-tight">
               Problemas
             </h2>
 
-            {problems.length === 0 && <p className="text-sm text-gray-400">{emptyMessage}</p>}
+            {problems.length === 0 && <p className="text-sm text-on-surface-variant">{emptyMessage}</p>}
             {problems.map((problem, index) => (
               <button
                 key={problem.id}
                 type="button"
                 onClick={() => handleOpenProblem(problem.id)}
-                className={`w-full text-left relative bg-gradient-to-br ${PROBLEM_GRADIENTS[index % PROBLEM_GRADIENTS.length]} text-white rounded-2xl p-5 shadow-md overflow-hidden transition-all hover:shadow-lg active:scale-[0.98] cursor-pointer group`}
+                className={`w-full text-left bg-surface border border-outline border-l-4 ${PROBLEM_ACCENTS[index % PROBLEM_ACCENTS.length]} text-on-surface rounded-3xl p-5 shadow-sm transition-all hover:bg-surface-high hover:border-outline-strong active:scale-[0.98] cursor-pointer group`}
               >
-                <div className="absolute top-0 right-0 w-24 h-24 bg-white/5 rounded-full -translate-y-8 translate-x-8 group-hover:bg-white/10 transition-colors" />
-                <p className="text-2xl font-bold tracking-tight text-center mb-3 drop-shadow-sm">
-                  {problem.title}
-                </p>
-                <div className="w-full h-px bg-white/20 mb-3" />
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-white/90 font-medium leading-snug flex-1 mr-2">
-                    {problem.description} — {problem.disciplineName}
-                  </span>
-                  <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0 group-hover:bg-white/20 transition-colors">
-                    <ChevronRight size={18} className="text-white/80" />
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0 flex-1 space-y-1.5">
+                    <p className="text-lg font-bold tracking-tight text-on-surface leading-snug">
+                      {problem.title}
+                    </p>
+                    <p className="text-sm text-on-surface-variant leading-relaxed">
+                      {problem.description} — {problem.disciplineName}
+                    </p>
+                  </div>
+                  <div className="min-w-11 min-h-11 w-11 h-11 rounded-2xl bg-primary-container text-accent flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                    <ChevronRight size={18} />
                   </div>
                 </div>
               </button>
@@ -114,11 +114,11 @@ export default function StudentRoomDetailsPage() {
         </div>
 
         {/* Footer fixo no mobile */}
-        <div className="sticky bottom-0 bg-bg border-t border-gray-200/60 px-5 py-4">
+        <div className="sticky bottom-0 bg-bg/95 backdrop-blur-md border-t border-outline px-4 py-4">
           <button
             type="button"
             onClick={openLeaveModal}
-            className="w-full bg-danger-container hover:bg-danger-container active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full min-h-11 bg-danger-container hover:bg-danger-container/80 active:scale-[0.99] text-on-danger-container border border-danger/40 py-3.5 px-6 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             <LogOut size={17} />
             <span>Sair da Sala</span>
@@ -130,12 +130,12 @@ export default function StudentRoomDetailsPage() {
       <div className="hidden md:flex flex-1 max-w-6xl mx-auto w-full px-6 pt-8 pb-8 gap-8">
         {/* Coluna Esquerda: Detalhes da Disciplina + Sair da Sala */}
         <div className="w-1/2 flex flex-col gap-5">
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 w-full">
-            <h1 className="text-2xl font-bold text-gray-900 leading-tight mb-2">
+          <div className="bg-surface rounded-3xl shadow-sm border border-outline p-6 w-full">
+            <h1 className="text-2xl font-bold text-on-surface leading-tight mb-2">
               {room?.name ?? "Sala"}
             </h1>
-            <div className="w-full h-px bg-gray-200 mb-3" />
-            <p className="text-sm text-gray-500 leading-relaxed">
+            <div className="w-full h-px bg-outline/60 mb-3" />
+            <p className="text-sm text-on-surface-variant leading-relaxed">
               {disciplines.map((d) => d.name).join(" · ") || "Disciplinas da sala"}
             </p>
           </div>
@@ -143,7 +143,7 @@ export default function StudentRoomDetailsPage() {
           <button
             type="button"
             onClick={openLeaveModal}
-            className="w-full bg-danger-container hover:bg-danger-container active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full min-h-11 bg-danger-container hover:bg-danger-container/80 active:scale-[0.99] text-on-danger-container border border-danger/40 py-3.5 px-6 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             <LogOut size={17} />
             <span>Sair da Sala</span>
@@ -152,29 +152,29 @@ export default function StudentRoomDetailsPage() {
 
         {/* Coluna Direita: Problemas */}
         <div className="w-1/2 overflow-y-auto overflow-x-hidden max-h-[calc(100vh-8rem)] space-y-4 px-2 py-1 [scrollbar-gutter:stable]">
-          <h2 className="text-lg font-bold text-gray-900 tracking-tight">
+          <h2 className="text-lg font-bold text-on-surface tracking-tight">
             Problemas
           </h2>
 
-          {problems.length === 0 && <p className="text-sm text-gray-400">{emptyMessage}</p>}
+          {problems.length === 0 && <p className="text-sm text-on-surface-variant">{emptyMessage}</p>}
           {problems.map((problem, index) => (
             <button
               key={problem.id}
               type="button"
               onClick={() => handleOpenProblem(problem.id)}
-              className={`w-full text-left relative bg-gradient-to-br ${PROBLEM_GRADIENTS[index % PROBLEM_GRADIENTS.length]} text-white rounded-2xl p-5 shadow-md overflow-hidden transition-all hover:shadow-lg hover:brightness-105 active:scale-[0.99] cursor-pointer group`}
+              className={`w-full text-left bg-surface border border-outline border-l-4 ${PROBLEM_ACCENTS[index % PROBLEM_ACCENTS.length]} text-on-surface rounded-3xl p-5 shadow-sm transition-all hover:bg-surface-high hover:border-outline-strong active:scale-[0.99] cursor-pointer group`}
             >
-              <div className="absolute top-0 right-0 w-24 h-24 bg-white/5 rounded-full -translate-y-8 translate-x-8 group-hover:bg-white/10 transition-colors" />
-              <p className="text-3xl font-bold tracking-tight text-center mb-3 drop-shadow-sm">
-                {problem.title}
-              </p>
-              <div className="w-full h-px bg-white/20 mb-3" />
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-white/90 font-medium leading-snug flex-1 mr-2">
-                  {problem.description} — {problem.disciplineName}
-                </span>
-                <div className="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center shrink-0 group-hover:bg-white/20 transition-colors">
-                  <ChevronRight size={18} className="text-white/80" />
+              <div className="flex items-start justify-between gap-4">
+                <div className="min-w-0 flex-1 space-y-1.5">
+                  <p className="text-xl font-bold tracking-tight text-on-surface leading-snug">
+                    {problem.title}
+                  </p>
+                  <p className="text-sm text-on-surface-variant leading-relaxed">
+                    {problem.description} — {problem.disciplineName}
+                  </p>
+                </div>
+                <div className="min-w-11 min-h-11 w-11 h-11 rounded-2xl bg-primary-container text-accent flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                  <ChevronRight size={18} />
                 </div>
               </div>
             </button>

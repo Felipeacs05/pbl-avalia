@@ -107,7 +107,7 @@ export function PeerEvaluationModal({ isOpen, onClose, isEvaluationOpen, peers, 
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[460px] max-h-[90vh] overflow-y-auto bg-white rounded-[1.75rem] p-6 shadow-2xl flex flex-col gap-5 text-gray-900 animate-in zoom-in-95 duration-200"
+        className="w-full max-w-[460px] max-h-[90vh] overflow-y-auto bg-surface rounded-[1.75rem] p-6 shadow-2xl flex flex-col gap-5 text-on-surface animate-in zoom-in-95 duration-200"
       >
         {/* Cabeçalho: mesmo formato do modal de Tags e da autoavaliação */}
         <div className="flex items-start gap-3">
@@ -118,13 +118,13 @@ export function PeerEvaluationModal({ isOpen, onClose, isEvaluationOpen, peers, 
             <h2 id="peer-evaluation-title" className="text-xl font-bold leading-tight">
               Avaliação por pares
             </h2>
-            <p className="text-xs text-gray-500 mt-0.5">Suas notas são anônimas para os colegas.</p>
+            <p className="text-xs text-on-surface-variant mt-0.5">Suas notas são anônimas para os colegas.</p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Fechar modal"
-            className="text-gray-400 hover:text-gray-600 rounded-full p-1 transition-colors"
+            className="text-on-surface-variant hover:text-on-surface-variant rounded-full p-1 transition-colors"
           >
             <X size={20} />
           </button>
@@ -138,26 +138,26 @@ export function PeerEvaluationModal({ isOpen, onClose, isEvaluationOpen, peers, 
                 <Lock size={22} />
               </div>
               <h3 className="text-base font-bold mb-1">Período de avaliação entre pares encerrado/inativo</h3>
-              <p className="text-xs text-gray-500 leading-relaxed">
+              <p className="text-xs text-on-surface-variant leading-relaxed">
                 A avaliação entre pares deste problema não está disponível no momento. Se achar que isso é um erro, fale com seu tutor.
               </p>
             </div>
             <button
               type="button"
               onClick={onClose}
-              className="w-full py-3.5 rounded-2xl bg-primary hover:bg-primary text-white font-bold text-sm transition-colors"
+              className="w-full py-3.5 rounded-2xl bg-primary hover:bg-primary-hover text-on-primary font-bold text-sm transition-colors"
             >
               Entendi
             </button>
           </>
         ) : (
           <>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-gray-500">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">
               Colegas do grupo ({peers.length})
             </p>
 
             {peers.length === 0 ? (
-              <p className="text-xs italic text-gray-400">Nenhum colega no seu grupo para avaliar.</p>
+              <p className="text-xs italic text-on-surface-variant">Nenhum colega no seu grupo para avaliar.</p>
             ) : (
               <ul className="flex flex-col gap-3 list-none p-0">
                 {peers.map((peer) => {
@@ -182,14 +182,14 @@ export function PeerEvaluationModal({ isOpen, onClose, isEvaluationOpen, peers, 
             )}
 
             {(
-              <p className="text-xs text-gray-500 text-center">
+              <p className="text-xs text-on-surface-variant text-center">
                 Preencha todas as notas para enviar.
               </p>
             )}
 
             {/* role="alert" faz o leitor de tela (e os testes) encontrarem a mensagem de erro */}
             {error && (
-              <p role="alert" className="text-xs text-red-700 bg-red-50 border border-red-100 rounded-xl px-3 py-2">
+              <p role="alert" className="text-xs text-on-danger-container bg-danger-container border border-danger/40 rounded-xl px-3 py-2">
                 {error}
               </p>
             )}
@@ -199,7 +199,7 @@ export function PeerEvaluationModal({ isOpen, onClose, isEvaluationOpen, peers, 
                 type="button"
                 onClick={onClose}
                 disabled={isSubmitting}
-                className="py-3.5 rounded-2xl border border-gray-300 bg-white text-gray-700 font-bold text-sm hover:bg-gray-50 transition-colors disabled:opacity-60"
+                className="py-3.5 rounded-2xl border border-outline-strong bg-surface text-on-surface font-bold text-sm hover:bg-surface-high transition-colors disabled:opacity-60"
               >
                 Cancelar
               </button>
@@ -209,7 +209,7 @@ export function PeerEvaluationModal({ isOpen, onClose, isEvaluationOpen, peers, 
                 // Enquanto envia, também fica desativado
                 disabled={!canSubmit || isSubmitting}
                 className={`py-3.5 rounded-2xl font-bold text-sm transition-colors flex items-center justify-center gap-2 disabled:cursor-not-allowed ${
-                  canSubmit ? "bg-primary hover:bg-primary text-white disabled:opacity-70" : "bg-gray-300 text-gray-500"
+                  canSubmit ? "bg-primary hover:bg-primary-hover text-on-primary disabled:opacity-70" : "bg-surface-highest text-on-surface-variant"
                 }`}
               >
                 {isSubmitting ? (

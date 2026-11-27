@@ -107,7 +107,7 @@ export function GradeAdjustmentForm({
       <div className="w-full flex flex-col gap-1.5">
         <label
           htmlFor={gradeInputId}
-          className="text-sm font-bold text-gray-800 tracking-tight"
+          className="text-sm font-bold text-on-surface tracking-tight"
         >
           Nota ajustada
         </label>
@@ -124,7 +124,7 @@ export function GradeAdjustmentForm({
           }}
           disabled={isSubmitting}
           placeholder="0,0 a 10,0"
-          className="w-full rounded-2xl border border-gray-300 bg-white px-4 py-3 text-base font-semibold text-gray-900 shadow-xs focus:outline-none focus:ring-2 focus:ring-accent disabled:opacity-60"
+          className="w-full rounded-2xl border border-outline-strong bg-surface px-4 py-3 text-base font-semibold text-on-surface shadow-xs focus:outline-none focus:ring-2 focus:ring-accent disabled:opacity-60"
         />
       </div>
 
@@ -132,7 +132,7 @@ export function GradeAdjustmentForm({
       <div className="w-full flex flex-col gap-2">
         <label
           htmlFor={justificationInputId}
-          className="text-base sm:text-lg font-bold text-gray-900 text-center"
+          className="text-base sm:text-lg font-bold text-on-surface text-center"
         >
           Justificativa da mudança
         </label>
@@ -146,7 +146,7 @@ export function GradeAdjustmentForm({
           }}
           disabled={isSubmitting}
           placeholder="Descreva o motivo pedagógico para o ajuste da nota de autoavaliação..."
-          className="w-full rounded-[1.5rem] border border-gray-300 bg-white p-4 text-sm sm:text-base text-gray-900 shadow-xs focus:outline-none focus:ring-2 focus:ring-accent resize-none disabled:opacity-60"
+          className="w-full rounded-[1.5rem] border border-outline-strong bg-surface p-4 text-sm sm:text-base text-on-surface shadow-xs focus:outline-none focus:ring-2 focus:ring-accent resize-none disabled:opacity-60"
         />
       </div>
 
@@ -154,7 +154,7 @@ export function GradeAdjustmentForm({
       {activeAlert && (
         <div
           role="alert"
-          className="w-full rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700 text-center"
+          className="w-full rounded-2xl border border-danger/40 bg-danger-container px-4 py-3 text-sm font-semibold text-on-danger-container text-center"
         >
           {activeAlert}
         </div>
@@ -165,7 +165,7 @@ export function GradeAdjustmentForm({
         type="submit"
         disabled={isSubmitting}
         aria-label="Salvar ajuste"
-        className="w-full bg-primary hover:bg-primary active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+        className="w-full bg-primary hover:bg-primary-hover active:scale-[0.99] text-on-primary py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
       >
         <Plus size={18} strokeWidth={2.5} aria-hidden="true" />
         <span>Salvar ajuste</span>

@@ -28,12 +28,12 @@ export function EvaluationStudentRow({
     student.status === "ABSENT" || student.status === "JUSTIFIED_ABSENCE";
 
   const rowTone = isExplicitAbsent
-    ? "bg-primary border-outline-strong text-white"
-    : "bg-primary border-outline-strong text-white";
+    ? "bg-surface/65 border-outline/70 text-on-surface-variant"
+    : "bg-surface border-outline text-on-surface";
 
   const actionButtonTone = isExplicitAbsent
-    ? "bg-black/30 text-white hover:bg-black/40 active:bg-black/50"
-    : "bg-white/15 text-white hover:bg-white/25 active:bg-white/30";
+    ? "bg-surface-high/70 text-on-surface-variant hover:bg-surface-highest hover:text-on-surface"
+    : "bg-surface-high text-on-surface hover:bg-primary-container hover:text-accent";
 
   // Determina o texto de subtítulo:
   // Se presente -> mostra o cargo (Coordenador, Quadro, Mesa ou Membro)
@@ -53,8 +53,8 @@ export function EvaluationStudentRow({
   return (
     <li
       // selecionado: contorno azul; não selecionado: balão mais apagado
-      className={`w-full rounded-full border-2 p-1.5 pr-3 sm:p-2 sm:pr-4 flex items-center gap-2 sm:gap-3.5 shadow-sm transition-all duration-200 ${rowTone} ${
-        isSelected ? "ring-4 ring-accent ring-offset-2 ring-offset-bg" : "opacity-70"
+      className={`w-full rounded-2xl border-2 p-2 sm:p-2.5 pr-3 sm:pr-4 flex items-center gap-2.5 sm:gap-3.5 shadow-sm transition-all duration-200 ${rowTone} ${
+        isSelected ? "ring-2 ring-accent border-accent" : "opacity-80"
       }`}
     >
       <button
@@ -62,8 +62,8 @@ export function EvaluationStudentRow({
         onClick={() => onToggleSelect?.(student)}
         aria-pressed={isSelected}
         aria-label={`Selecionar ${student.name} para publicar as notas`}
-        className={`w-7 h-7 shrink-0 rounded-full border-2 flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-white ${
-          isSelected ? "bg-primary border-outline-strong text-white" : "bg-transparent border-white/70 text-transparent"
+        className={`w-7 h-7 shrink-0 rounded-full border-2 flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-accent ${
+          isSelected ? "bg-primary border-primary text-on-primary" : "bg-transparent border-outline-strong text-transparent"
         }`}
       >
         <Check size={16} strokeWidth={3} />
@@ -80,12 +80,12 @@ export function EvaluationStudentRow({
         <p className="truncate text-sm sm:text-base font-bold tracking-tight">
           {student.name}
           {isPublished && (
-            <span className="ml-2 align-middle rounded-full bg-white/25 px-2 py-0.5 text-[10px] font-semibold">
+            <span className="ml-2 align-middle rounded-lg bg-success-container text-on-success-container px-2 py-0.5 text-[10px] font-semibold">
               Publicada
             </span>
           )}
         </p>
-        <p className="truncate text-[11px] sm:text-xs opacity-85 mt-0.5">
+        <p className="truncate text-[11px] sm:text-xs text-on-surface-variant mt-0.5">
           {subtitle}
         </p>
       </div>

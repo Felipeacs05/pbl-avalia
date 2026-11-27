@@ -66,7 +66,7 @@ export function CriteriaWeightsForm({
       {errorMessage && (
         <div
           role="alert"
-          className="w-full p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-semibold"
+          className="w-full p-3.5 rounded-xl bg-danger-container border border-danger/40 text-red-400 text-sm font-semibold"
         >
           {errorMessage}
         </div>
@@ -81,17 +81,17 @@ export function CriteriaWeightsForm({
           return (
             <div
               key={criterion.criterionId}
-              className="bg-white rounded-2xl border border-gray-200 p-4 flex items-center justify-between shadow-xs"
+              className="bg-surface rounded-2xl border border-outline p-4 flex items-center justify-between shadow-xs"
             >
               <div className="min-w-0 flex-1">
                 <label
                   htmlFor={inputId}
-                  className="block text-sm font-bold text-gray-900 cursor-pointer"
+                  className="block text-sm font-bold text-on-surface cursor-pointer"
                 >
                   {criterion.criteriaName}
                 </label>
                 {criterion.criteriaDescription && (
-                  <p className="text-xs text-gray-500 mt-0.5">
+                  <p className="text-xs text-on-surface-variant mt-0.5">
                     {criterion.criteriaDescription}
                   </p>
                 )}
@@ -110,24 +110,24 @@ export function CriteriaWeightsForm({
                     handleWeightChange(criterion.criterionId, e.target.value)
                   }
                   aria-invalid={isInvalid}
-                  className={`w-20 px-3 py-2 text-center rounded-xl border font-bold text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-accent ${
-                    isInvalid ? "border-red-400" : "border-gray-300"
+                  className={`w-20 px-3 py-2 text-center rounded-xl border font-bold text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-accent ${
+                    isInvalid ? "border-red-400" : "border-outline-strong"
                   }`}
                   aria-label={criterion.criteriaName}
                 />
-                <span className="text-sm font-bold text-gray-500">%</span>
+                <span className="text-sm font-bold text-on-surface-variant">%</span>
               </div>
             </div>
           );
         })}
       </div>
 
-      <div className="w-full bg-white rounded-2xl border border-gray-200 p-4 flex items-center justify-between shadow-xs">
-        <span className="text-sm font-bold text-gray-700">Soma Total:</span>
+      <div className="w-full bg-surface rounded-2xl border border-outline p-4 flex items-center justify-between shadow-xs">
+        <span className="text-sm font-bold text-on-surface">Soma Total:</span>
         <span
           role="status"
           className={`font-bold text-base transition-colors ${
-            is100 ? "text-green-600" : "text-red-600"
+            is100 ? "text-green-400" : "text-red-400"
           }`}
         >
           {totalSum}%
@@ -136,7 +136,7 @@ export function CriteriaWeightsForm({
 
       {/* peso inválido desativa o botão; soma diferente de 100% só avisa */}
       {(!allValid || !is100) && (
-        <p className="text-xs text-center text-gray-500 font-medium">
+        <p className="text-xs text-center text-on-surface-variant font-medium">
           {!allValid
             ? "Cada peso deve ser um número inteiro de 0 a 100."
             : "A soma dos pesos deve ser 100%. Se não for, o servidor recusa o envio."}
@@ -146,7 +146,7 @@ export function CriteriaWeightsForm({
       <button
         type="submit"
         disabled={isSubmitting || !canSubmit}
-        className="w-full bg-primary hover:bg-primary active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 mt-2"
+        className="w-full bg-primary hover:bg-primary-hover active:scale-[0.99] text-on-primary py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 mt-2"
       >
         <span>{isSubmitting ? "Salvando..." : "Salvar Pesos"}</span>
       </button>

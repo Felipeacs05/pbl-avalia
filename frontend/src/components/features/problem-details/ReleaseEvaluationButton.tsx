@@ -43,7 +43,7 @@ export function ReleaseEvaluationButton({
       className={`w-full min-h-11 py-3.5 px-5 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer ${
         isReleased
           ? "bg-success-container text-on-success-container border border-success/40 hover:brightness-110"
-          : "bg-primary hover:brightness-110 text-on-primary"
+          : "bg-primary-container text-on-primary-container border border-outline-strong hover:bg-primary hover:text-on-primary"
       }`}
     >
       {isReleased && <CheckCircle2 size={18} className="text-success shrink-0" aria-hidden="true" />}

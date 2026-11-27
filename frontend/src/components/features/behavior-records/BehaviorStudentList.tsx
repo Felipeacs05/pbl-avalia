@@ -19,10 +19,10 @@ export function BehaviorStudentList({ students, onSelectStudent }: BehaviorStude
           <button
             type="button"
             onClick={() => onSelectStudent(student.id)}
-            className="w-full min-h-11 min-w-11 bg-white rounded-2xl border border-gray-200 px-4 py-3 flex items-center justify-between gap-3 text-left text-sm font-bold text-gray-900 shadow-xs hover:bg-gray-50 active:scale-[0.99] transition-all cursor-pointer"
+            className="w-full min-h-11 min-w-11 bg-surface rounded-2xl border border-outline px-4 py-3 flex items-center justify-between gap-3 text-left text-sm font-bold text-on-surface shadow-xs hover:bg-surface-high active:scale-[0.99] transition-all cursor-pointer"
           >
             {student.name}
-            <ChevronRight size={18} className="text-gray-400 shrink-0" aria-hidden="true" />
+            <ChevronRight size={18} className="text-on-surface-variant shrink-0" aria-hidden="true" />
           </button>
         </li>
       ))}

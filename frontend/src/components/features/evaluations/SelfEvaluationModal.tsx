@@ -31,8 +31,8 @@ function clampScore(value: number): number {
 
 type HttpError = { response?: { status?: number } };
 
-const SECTION_LABEL = "text-[11px] font-bold uppercase tracking-wider text-gray-500";
-const FIELD_BOX = "rounded-2xl border border-gray-200 px-4 py-3";
+const SECTION_LABEL = "text-[11px] font-bold uppercase tracking-wider text-on-surface-variant";
+const FIELD_BOX = "rounded-2xl border border-outline px-4 py-3";
 const SLIDER = "w-full accent-accent cursor-pointer disabled:cursor-not-allowed";
 
 interface SelfEvaluationModalProps {
@@ -110,7 +110,7 @@ export function SelfEvaluationModal({ isOpen, onClose, isEvaluationOpen, peers, 
           max-h + overflow-y-auto: com muitos colegas, o conteúdo rola por dentro do card. */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[460px] max-h-[90vh] overflow-y-auto bg-white rounded-[1.75rem] p-6 shadow-2xl flex flex-col gap-5 text-gray-900 animate-in zoom-in-95 duration-200"
+        className="w-full max-w-[460px] max-h-[90vh] overflow-y-auto bg-surface rounded-[1.75rem] p-6 shadow-2xl flex flex-col gap-5 text-on-surface animate-in zoom-in-95 duration-200"
       >
         {/* Cabeçalho: ícone em quadrado lilás + título + subtítulo, igual ao modal de Tags */}
         <div className="flex items-start gap-3">
@@ -127,7 +127,7 @@ export function SelfEvaluationModal({ isOpen, onClose, isEvaluationOpen, peers, 
             type="button"
             onClick={onClose}
             aria-label="Fechar modal"
-            className="text-gray-400 hover:text-gray-600 rounded-full p-1 transition-colors"
+            className="text-on-surface-variant hover:text-on-surface-variant rounded-full p-1 transition-colors"
           >
             <X size={20} />
           </button>
@@ -142,14 +142,14 @@ export function SelfEvaluationModal({ isOpen, onClose, isEvaluationOpen, peers, 
                 <Lock size={22} />
               </div>
               <h3 className="text-base font-bold mb-1">Período de autoavaliação encerrado/inativo</h3>
-              <p className="text-xs text-gray-500 leading-relaxed">
+              <p className="text-xs text-on-surface-variant leading-relaxed">
                 A autoavaliação deste problema não está disponível no momento. Se achar que isso é um erro, fale com seu tutor.
               </p>
             </div>
             <button
               type="button"
               onClick={onClose}
-              className="w-full py-3.5 rounded-2xl bg-primary hover:bg-primary text-white font-bold text-sm transition-colors"
+              className="w-full py-3.5 rounded-2xl bg-primary hover:bg-primary-hover text-on-primary font-bold text-sm transition-colors"
             >
               Entendi
             </button>
@@ -171,7 +171,7 @@ export function SelfEvaluationModal({ isOpen, onClose, isEvaluationOpen, peers, 
                   </div>
 
                   {/* Marcações 0, 5 e 10 do Figma */}
-                  <div className="flex justify-between text-[10px] text-gray-400 mt-1">
+                  <div className="flex justify-between text-[10px] text-on-surface-variant mt-1">
                     <span>0</span>
                     <span>5</span>
                     <span>10</span>
@@ -206,11 +206,11 @@ export function SelfEvaluationModal({ isOpen, onClose, isEvaluationOpen, peers, 
                 disabled={isSubmitting}
                 placeholder="Como foi sua participação nessa sessão?"
                 rows={3}
-                className="w-full border border-gray-200 rounded-2xl px-4 py-3 text-sm placeholder:text-gray-400 outline-none focus:border-outline-strong focus:ring-2 focus:ring-accent/15 resize-none"
+                className="w-full border border-outline rounded-2xl px-4 py-3 text-sm placeholder:text-on-surface-variant outline-none focus:border-outline-strong focus:ring-2 focus:ring-accent/15 resize-none"
               />
             </div>
 
-            <hr className="border-gray-100" />
+            <hr className="border-outline" />
 
             {/* Colegas do grupo (regra de negócio da US13: todos listados na mesma tela) */}
             <div className="flex flex-col gap-3">
@@ -218,7 +218,7 @@ export function SelfEvaluationModal({ isOpen, onClose, isEvaluationOpen, peers, 
 
               {peers.length === 0 ? (
                 // Sem colegas (aluno sozinho ou grupo ainda vazio): mesmo estilo do "Nenhuma tag adicionada ainda"
-                <p className="text-xs italic text-gray-400">Nenhum colega no seu grupo para avaliar.</p>
+                <p className="text-xs italic text-on-surface-variant">Nenhum colega no seu grupo para avaliar.</p>
               ) : (
                 // <ul>/<li>: cada colega é um item de lista (acessibilidade e testes com role="listitem")
                 <ul className="flex flex-col gap-3 list-none p-0">
@@ -237,7 +237,7 @@ export function SelfEvaluationModal({ isOpen, onClose, isEvaluationOpen, peers, 
                           <span className="text-sm font-bold text-accent">{score}</span>
                         </div>
 
-                        <div className="flex justify-between text-[10px] text-gray-400 mt-2">
+                        <div className="flex justify-between text-[10px] text-on-surface-variant mt-2">
                           <span>0</span>
                           <span>5</span>
                           <span>10</span>
@@ -265,7 +265,7 @@ export function SelfEvaluationModal({ isOpen, onClose, isEvaluationOpen, peers, 
                           aria-label={`Comentário sobre ${peer.name}`}
                           placeholder="Comentário (opcional)"
                           rows={2}
-                          className="w-full mt-2 border border-gray-200 rounded-xl px-3 py-2 text-xs placeholder:text-gray-400 outline-none focus:border-outline-strong resize-none"
+                          className="w-full mt-2 border border-outline rounded-xl px-3 py-2 text-xs placeholder:text-on-surface-variant outline-none focus:border-outline-strong resize-none"
                         />
                       </li>
                     );
@@ -276,7 +276,7 @@ export function SelfEvaluationModal({ isOpen, onClose, isEvaluationOpen, peers, 
 
             {/* role="alert" faz o leitor de tela (e os testes) encontrarem a mensagem de erro */}
             {error && (
-              <p role="alert" className="text-xs text-red-700 bg-red-50 border border-red-100 rounded-xl px-3 py-2">
+              <p role="alert" className="text-xs text-on-danger-container bg-danger-container border border-danger/40 rounded-xl px-3 py-2">
                 {error}
               </p>
             )}
@@ -287,7 +287,7 @@ export function SelfEvaluationModal({ isOpen, onClose, isEvaluationOpen, peers, 
                 type="button"
                 onClick={onClose}
                 disabled={isSubmitting}
-                className="py-3.5 rounded-2xl border border-gray-300 bg-white text-gray-700 font-bold text-sm hover:bg-gray-50 transition-colors disabled:opacity-60"
+                className="py-3.5 rounded-2xl border border-outline-strong bg-surface text-on-surface font-bold text-sm hover:bg-surface-high transition-colors disabled:opacity-60"
               >
                 Cancelar
               </button>
@@ -295,7 +295,7 @@ export function SelfEvaluationModal({ isOpen, onClose, isEvaluationOpen, peers, 
                 type="button"
                 onClick={handleSubmit}
                 disabled={isSubmitting}
-                className="py-3.5 rounded-2xl bg-primary hover:bg-primary text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+                className="py-3.5 rounded-2xl bg-primary hover:bg-primary-hover text-on-primary font-bold text-sm transition-colors flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {isSubmitting ? (
                   <>

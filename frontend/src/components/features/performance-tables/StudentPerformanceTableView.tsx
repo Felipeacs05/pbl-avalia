@@ -94,7 +94,7 @@ export function StudentPerformanceTableView({
   const isLoading = isRosterLoading || isEvaluationLoading || isPresetLoading;
 
   return (
-    <div className="w-full min-h-screen bg-bg text-gray-800 flex flex-col justify-between font-sans">
+    <div className="w-full min-h-screen bg-bg text-on-surface flex flex-col justify-between font-sans">
       {/* Toast Feedback (Reutilizado) */}
       {toastMessage && (
         <Toast
@@ -112,11 +112,11 @@ export function StudentPerformanceTableView({
       )}
 
       {/* Top Header */}
-      <header className="w-full bg-white/80 backdrop-blur-md border-b border-gray-200/70 sticky top-0 z-40 px-4 sm:px-6 py-3 flex items-center justify-between">
+      <header className="w-full bg-surface/80 backdrop-blur-md border-b border-outline/70 sticky top-0 z-40 px-4 sm:px-6 py-3 flex items-center justify-between">
         <button
           onClick={onBack}
           type="button"
-          className="min-h-11 min-w-11 w-11 h-11 rounded-full flex items-center justify-center hover:bg-gray-100 active:scale-95 transition-all text-gray-800 cursor-pointer"
+          className="min-h-11 min-w-11 w-11 h-11 rounded-full flex items-center justify-center hover:bg-surface-high active:scale-95 transition-all text-on-surface cursor-pointer"
           aria-label="Voltar para a tela de avaliação"
         >
           <ArrowLeft size={22} />
@@ -140,11 +140,11 @@ export function StudentPerformanceTableView({
       {/* Main Content Area */}
       <main className="flex-1 w-full max-w-md md:max-w-2xl lg:max-w-3xl mx-auto px-4 sm:px-6 py-6 flex flex-col gap-5">
         {/* Title Box: "Tabela de Desempenho" */}
-        <div className="w-full bg-white rounded-3xl border border-gray-200/80 shadow-xs py-3.5 px-6 text-center">
-          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
+        <div className="w-full bg-surface rounded-3xl border border-outline/80 shadow-xs py-3.5 px-6 text-center">
+          <h1 className="text-2xl sm:text-3xl font-bold text-on-surface tracking-tight">
             Tabela de Desempenho
           </h1>
-          <p className="mt-1 text-xs text-gray-500 font-medium">
+          <p className="mt-1 text-xs text-on-surface-variant font-medium">
             Avaliando Aluno: {studentName}
           </p>
         </div>
@@ -152,7 +152,7 @@ export function StudentPerformanceTableView({
         {isLoading ? (
           <div className="py-20 flex flex-col items-center justify-center gap-3">
             <div className="w-8 h-8 border-3 border-outline-strong border-t-transparent rounded-full animate-spin" />
-            <p className="text-sm text-gray-500 animate-pulse font-medium">
+            <p className="text-sm text-on-surface-variant animate-pulse font-medium">
               Carregando critérios de avaliação...
             </p>
           </div>
@@ -160,7 +160,7 @@ export function StudentPerformanceTableView({
           <>
             {/* Seção CRITÉRIOS */}
             <section className="flex flex-col gap-2.5">
-              <h2 className="text-xs font-bold text-gray-500 tracking-wider uppercase px-1">
+              <h2 className="text-xs font-bold text-on-surface-variant tracking-wider uppercase px-1">
                 CRITÉRIOS
               </h2>
 
@@ -179,17 +179,17 @@ export function StudentPerformanceTableView({
 
             {/* Seção Marcações Recebidas */}
             <section className="flex flex-col gap-2">
-              <h2 className="text-sm font-bold text-gray-600 px-1">
+              <h2 className="text-sm font-bold text-on-surface-variant px-1">
                 Marcações Recebidas pelo aluno durante a sessão
               </h2>
-              <div className="w-full bg-white rounded-2xl border border-gray-200/90 p-4 min-h-[90px] flex flex-wrap gap-2 content-start shadow-xs">
+              <div className="w-full bg-surface rounded-2xl border border-outline/90 p-4 min-h-[90px] flex flex-wrap gap-2 content-start shadow-xs">
                 {tags.length === 0 && (
-                  <p className="text-xs italic text-gray-400">Nenhuma marcação recebida nesta sessão.</p>
+                  <p className="text-xs italic text-on-surface-variant">Nenhuma marcação recebida nesta sessão.</p>
                 )}
                 {tags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-3.5 py-1.5 rounded-full text-xs font-medium bg-primary/60 border border-gray-400/60 text-gray-700"
+                    className="px-3.5 py-1.5 rounded-full text-xs font-medium bg-primary/60 border border-gray-400/60 text-on-surface"
                   >
                     {tag}
                   </span>
@@ -200,7 +200,7 @@ export function StudentPerformanceTableView({
             {/* Seção Autoavaliação do Aluno */}
             <section className="flex flex-col gap-2">
               <div className="flex items-center justify-between px-1">
-                <h2 className="text-sm font-bold text-gray-700 flex items-center gap-1.5">
+                <h2 className="text-sm font-bold text-on-surface flex items-center gap-1.5">
                   <User size={16} className="text-accent" />
                   <span>Autoavaliação do Aluno</span>
                 </h2>
@@ -210,16 +210,16 @@ export function StudentPerformanceTableView({
                   </span>
                 )}
               </div>
-              <div className="w-full bg-white rounded-2xl border border-gray-200/90 p-4 shadow-xs">
+              <div className="w-full bg-surface rounded-2xl border border-outline/90 p-4 shadow-xs">
                 {evaluation?.selfEvaluation ? (
                   <div className="space-y-2">
-                    <p className="text-xs text-gray-500 font-medium">Reflexão do Aluno:</p>
-                    <p className="text-sm text-gray-800 italic bg-gray-50 p-3 rounded-xl border border-gray-100">
+                    <p className="text-xs text-on-surface-variant font-medium">Reflexão do Aluno:</p>
+                    <p className="text-sm text-on-surface italic bg-surface-high p-3 rounded-xl border border-outline">
                       &quot;{evaluation.selfEvaluation.comments || "Sem comentários adicionais."}&quot;
                     </p>
                   </div>
                 ) : (
-                  <p className="text-xs italic text-gray-400">
+                  <p className="text-xs italic text-on-surface-variant">
                     O aluno ainda não enviou sua autoavaliação ou a autoavaliação não foi liberada.
                   </p>
                 )}
@@ -229,29 +229,29 @@ export function StudentPerformanceTableView({
             {/* Seção Avaliações entre Pares (Colegas) */}
             <section className="flex flex-col gap-2">
               <div className="flex items-center justify-between px-1">
-                <h2 className="text-sm font-bold text-gray-700 flex items-center gap-1.5">
+                <h2 className="text-sm font-bold text-on-surface flex items-center gap-1.5">
                   <Users size={16} className="text-accent" />
                   <span>Avaliações dos Colegas (Avaliação entre Pares)</span>
                 </h2>
                 {evaluation?.peerEvaluations && evaluation.peerEvaluations.length > 0 && (
-                  <span className="text-xs font-semibold text-gray-500">
+                  <span className="text-xs font-semibold text-on-surface-variant">
                     {evaluation.peerEvaluations.length} {evaluation.peerEvaluations.length === 1 ? "avaliação" : "avaliações"}
                   </span>
                 )}
               </div>
-              <div className="w-full bg-white rounded-2xl border border-gray-200/90 p-4 shadow-xs space-y-3">
+              <div className="w-full bg-surface rounded-2xl border border-outline/90 p-4 shadow-xs space-y-3">
                 {(!evaluation?.peerEvaluations || evaluation.peerEvaluations.length === 0) ? (
-                  <p className="text-xs italic text-gray-400">
+                  <p className="text-xs italic text-on-surface-variant">
                     Nenhuma avaliação entre pares enviada por colegas até o momento.
                   </p>
                 ) : (
                   evaluation.peerEvaluations.map((peer, idx) => (
                     <div
                       key={idx}
-                      className="p-3 rounded-xl bg-gray-50 border border-gray-100 flex flex-col gap-1.5"
+                      className="p-3 rounded-xl bg-surface-high border border-outline flex flex-col gap-1.5"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-gray-800">
+                        <span className="text-xs font-bold text-on-surface">
                           {peer.evaluatorName}
                         </span>
                         <span className="text-xs font-bold text-accent bg-primary-container px-2 py-0.5 rounded-md">
@@ -259,11 +259,11 @@ export function StudentPerformanceTableView({
                         </span>
                       </div>
                       {peer.comments ? (
-                        <p className="text-xs text-gray-600 italic">
+                        <p className="text-xs text-on-surface-variant italic">
                           &quot;{peer.comments}&quot;
                         </p>
                       ) : (
-                        <p className="text-[11px] text-gray-400 italic">
+                        <p className="text-[11px] text-on-surface-variant italic">
                           Sem comentário registrado.
                         </p>
                       )}
@@ -275,7 +275,7 @@ export function StudentPerformanceTableView({
 
             {/* Seção Mensagem ao aluno */}
             <section className="flex flex-col gap-2">
-              <h2 className="text-sm font-bold text-gray-600 px-1">
+              <h2 className="text-sm font-bold text-on-surface-variant px-1">
                 Mensagem ao aluno
               </h2>
               <textarea
@@ -283,7 +283,7 @@ export function StudentPerformanceTableView({
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Adicione observações ou feedback para o aluno..."
                 rows={4}
-                className="w-full bg-white rounded-2xl border border-gray-200/90 p-4 min-h-[120px] text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-accent shadow-xs resize-none"
+                className="w-full bg-surface rounded-2xl border border-outline/90 p-4 min-h-[120px] text-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-accent shadow-xs resize-none"
               />
             </section>
 
@@ -293,7 +293,7 @@ export function StudentPerformanceTableView({
                 type="button"
                 onClick={handleSave}
                 disabled={isSaving}
-                className="w-full bg-primary hover:bg-primary active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                className="w-full bg-primary hover:bg-primary-hover active:scale-[0.99] text-on-primary py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 <Plus size={20} />
                 <span>
