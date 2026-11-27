@@ -105,3 +105,10 @@ FICHA DE IMPACTO #6
 8. Como será verificado: npx tsc --noEmit + npx eslint src tests + scripts/check-contrast.mjs + 0 hex/light-residual/contrast-mismatch + npm run build + Vitest 144/144 + 36 screenshots after/ reinspecionados.
 9. Risco e como reverter: commit isolado [visual-only], reversível via git revert.
 ```
+
+---
+
+# Redesign Desktop (`design/desktop-redesign` — Artboards N1 a N9)
+
+> Branch dedicada `design/desktop-redesign` (base `fa42239`). Alterações **estritamente visuais**, apenas no breakpoint desktop (`lg` ≥ 1024 px), apenas nas 9 telas `N1`–`N9`, com **diff de pixels mobile/tablet = 0**. Toda edição abaixo foi precedida pela sua Ficha de Impacto.
+

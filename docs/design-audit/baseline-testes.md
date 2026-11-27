@@ -1,17 +1,18 @@
-# Baseline de Testes (Antes de Qualquer Alteração)
+# Baseline de Testes — Redesign Desktop (`design/desktop-redesign`)
 
-> Registrado em: 26/11/2026 | Branch: `design/visual-refresh` | Base commit: `5e00d17` (`develop`).
+> Registrado em: 27/11/2026 | Branch: `design/desktop-redesign` | Base commit: `fa42239` (`design/visual-refresh`).
+
+## 1. Baseline (Antes de Qualquer Alteração Visual Desktop)
 
 | Verificação | Comando | Resultado | Observações |
 |---|---|---|---|
-| **Vitest (unitários + integração)** | `npx vitest run --testTimeout=15000 --maxWorkers=2` | **PASSOU** (`Test Files 143 passed (143)`, `exit 0`) | 100% da suíte passando |
+| **ESLint (`src` e `tests`)** | `npx eslint src tests` | **PASSOU** (`exit 0`) | 0 erros, 2 warnings pré-existentes em `tests/US22/e2e/emailVerification.e2e.spec.ts` (linhas 150 e 246 — arquivo em Zona Vermelha, intocado) |
 | **TypeScript (`tsc`)** | `npx tsc --noEmit` | **PASSOU** (`exit 0`) | 0 erros de tipo |
-| **Build de produção** | `npm run build` | **PASSOU** (`✓ Compiled successfully`, `Finished TypeScript`, `exit 0`) | Next.js 16.3.5 Turbopack |
-| **ESLint (`src` e `tests`)** | `npx eslint src tests` | **PASSOU** (`exit 0`) | 0 erros, 2 warnings pré-existentes em `tests/US22/e2e/emailVerification.e2e.spec.ts` |
-| **ESLint global (`npm run lint`)** | `npm run lint` | `exit 1` (apenas por pasta local não rastreada `frontend/frontend/.next/`) | Os arquivos rastreados em `src/` e `tests/` têm 0 erros |
-| **Playwright E2E** | `npm run test:e2e` | Não verificado em banco E2E isolado | Requer container/perfil `e2e` em `:8081` + seed; verificado visualmente via `scripts/audit-screenshots.ts` contra Next.js real em `:3005` |
+| **Build de produção** | `npm run build` | **PASSOU** (`exit 0`) | Next.js 16.3.5 (Turbopack), compilado em 6.1s, 12/12 rotas estáticas + rotas dinâmicas |
+| **Vitest (unitários + integração)** | `npx vitest run --testTimeout=15000 --maxWorkers=2` | **PASSOU** (`exit 0`) | **144/144 arquivos**, **1039/1039 testes** passando |
+| **Playwright E2E (configuração e viewport)** | `frontend/playwright.config.ts` | **Verificado** | Projeto `chromium` usa `devices["Desktop Chrome"]` (**viewport `1280×720`** ≥ 1024 px). Logo, o layout desktop `lg:` **estará ativo** nos testes E2E do Playwright — atenção redobrada a seletores únicos (sem duplicatas no DOM). Execução completa da suíte E2E requer perfil Spring `e2e` na porta `:8081` + `.env.e2e`. Validação ao vivo executada contra o stack real (`avalia_backend` `:8080` + `avalia_postgres`) via `scripts/audit-screenshots.ts` |
+| **Screenshots `before/`** | `scripts/audit-screenshots.ts before dark` (modo backend real) | **CONCLUÍDO** (`36/36 PNGs`) | 9 telas (`N1`–`N9`) × 4 viewports (`390×844`, `768×1024`, `1440×900`, `1920×1080`) capturadas contra o backend/PostgreSQL reais (0 mocks) |
 
-### Métricas de Código (Baseline)
-- Ocorrências de hex hardcoded (`#[0-9A-Fa-f]{3,8}`) em `frontend/src/`: **331**
-- Ocorrências de `bg-[#...` em `frontend/src/`: **206**
-- Screenshots `before/` capturados: **28 imagens** em `docs/design-audit/before/`
+## 2. Resultado Pós-Fases (Atualizado ao Fim de Cada Fase e na Fase 6)
+
+*(Será preenchido ao longo das Fases 1 a 6 e consolidado na Fase 6.)*

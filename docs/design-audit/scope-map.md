@@ -1,87 +1,81 @@
-# Mapa de Rotas e Escopo (`scope-map.md`)
+# Mapa de Rotas e Escopo — Redesign Desktop (`design/desktop-redesign`)
 
-> Branch: `design/visual-refresh` (criada a partir de `develop` em `5e00d17`).
-> Qualquer arquivo fora deste mapa **não será tocado**.
-
-## 1. Inventário de Rotas (`frontend/src/app/**/page.tsx`)
-
-| Rota | Perfil | Componente principal |
-|---|---|---|
-| `/` | Público | `LoginAuth` (`src/app/page.tsx`) |
-| `/register` | Público | `RegisterAuth` |
-| `/forgot-password` | Público | `ForgotPasswordPanel` |
-| `/reset-password` | Público | `ResetPasswordPanel` |
-| `/verify-email` | Autenticado | `VerifyEmailPanel` |
-| `/profile` | Autenticado | `ProfilePanel` |
-| `/join/[code]` e `/app/join/[code]` | Aluno | Redirecionamento / ingresso por código |
-| `/student-rooms` | Aluno | `StudentRoomCard`, `BottomTabBar`, `EnterRoomModal` |
-| `/student-rooms/[id]` | Aluno | `ProblemDetailsHeader`, `LeaveRoomModal` |
-| `/student-rooms/[id]/problems/[problemId]` | Aluno | `ProblemDetailsHeader`, `StudentSelfEvaluationModal`, `StudentPeerEvaluationModal` |
-| `/student-rooms/[id]/problems/[problemId]/sessions/[sessionId]` | Aluno | `SelfAssessmentGrade`, `SessionQuickTagsCard`, `StudentFeedbacksModal` |
-| `/students/[studentId]/feedbacks` | Aluno / Professor | `StudentFeedbacksModal` / lista de feedbacks |
-| `/teacher-rooms` | Professor | `RoomList`, `RoomCard`, `BottomTabBar`, `CreateRoomModal`, `EditRoomModal` |
-| `/teacher-rooms/[id]` | Professor | Redirecionamento / visão da sala |
-| `/teacher-rooms/[id]/disciplines` | Professor | `DisciplineHeader`, `ProblemCard`, `PhotoRosterList`, `TutorGroupsPanel`, `DisciplineTabBar` |
-| `/teacher-rooms/[id]/groups` | Professor | `TutorGroupsPanel` |
-| `/teacher-rooms/[id]/problems/[problemId]` | Professor | `ProblemDetailsHeader`, `ProblemInfoCard`, `ReleaseEvaluationButton`, `PastSessionsList` |
-| `/teacher-rooms/[id]/problems/[problemId]/preset` | Professor | `CriteriaPresetPage` |
-| `/teacher-rooms/[id]/problems/[problemId]/sessions/[sessionId]` | Professor | `AttendanceSessionView` → `AttendancePanel` → `AttendanceList` / **Mesa (≤ 12)** |
-| `/teacher-rooms/[id]/problems/[problemId]/sessions/[sessionId]/evaluate` | Professor | `EvaluationSessionView` |
-| `/teacher-rooms/[id]/problems/[problemId]/sessions/[sessionId]/evaluate/[studentId]` | Professor | `StudentPerformanceTable` |
-| `/teacher-rooms/[id]/problems/[problemId]/sessions/[sessionId]/evaluation` | Professor | Tela de avaliação da sessão |
-| `/teacher-rooms/[id]/problems/[problemId]/sessions/[sessionId]/review` | Professor | `EvaluationReviewView` |
-| `/teacher-rooms/[id]/reports/final` | Professor | `ClassReportPanel`, `ClassReportTable`, `WithdrawnStudentsTable` |
-| `/selfevaluation`, `/peerevaluation`, `/assessments/[assessmentId]`, `/assessments/[assessmentId]/grade-adjustment`, `/performance-tables/[tableId]/weights`, `/problems/[problemId]/feedbacks`, `/sessions/[sessionId]/attendance`, `/sessions/[sessionId]/behavior`, `/sessions/[sessionId]/roles` | Professor / Aluno (rotas diretas) | Componentes de avaliação, pesos, feedbacks, presença, comportamento e papéis |
+> Branch: `design/desktop-redesign` (criada a partir de `design/visual-refresh` em `fa42239`).
+> Escopo estrito: **apenas visual, apenas desktop (`lg` ≥ 1024 px), apenas as 9 telas `N1`–`N9`**. Mobile (`390×844` e `768×1024`) deve permanecer com **diff de pixels = 0**.
+> O shell desktop **não é aplicado em `src/app/layout.tsx`** — é **opt-in por rota** apenas nas telas cobertas.
 
 ---
 
-## 2. Arquivos Permitidos por Zona
+## 1. Mapa das 9 Telas Cobertas (Protótipo → Rota Real → Arquivo Real)
 
-### Fase 1 — Base (Tokens, Tema Escuro e Alvos de Toque)
-| Arquivo | Zona | Motivo |
-|---|---|---|
-| `frontend/src/app/globals.css` | VERDE | Tokens semânticos M3 (`--avalia-*`, `@theme inline`), tema escuro padrão + claro pronto, remoção de Arial forçada e `@media (prefers-color-scheme: dark)`, `color-scheme: dark`, `dialog:modal` |
-| `frontend/src/app/layout.tsx` | VERDE COM RESSALVA | Adicionar atributo estático `data-theme="dark"` no `<html>` e meta `color-scheme` |
-| `frontend/src/components/ui/IconButton.tsx` | VERDE | Aumentar alvo de toque para ≥ 44×44 px (`min-w-11 min-h-11`) e usar tokens |
-| `frontend/src/components/ui/PrimaryButton.tsx` | VERDE | Migrar `#757DC3` para `bg-primary text-on-primary` (contraste AA ≥ 4,5:1), forma `rounded-2xl` |
-| `frontend/src/components/ui/LoginButton.tsx` | VERDE | Migrar hex solto para tokens semânticos |
-| `frontend/src/components/ui/Input.tsx` | VERDE | Migrar cores para tokens semânticos (`surface`, `outline-strong`, `on-surface`) |
-| `frontend/src/components/ui/Toast.tsx` | VERDE | Migrar cores para tokens semânticos |
-| `frontend/src/components/ui/Avatar.tsx` | VERDE | Migrar hex soltos para tokens semânticos |
-| `frontend/src/components/ui/ConfirmModal.tsx` | VERDE | Unificar superfície de modal com tokens semânticos (sem alterar comportamento Esc/foco) |
+Descoberta validada via `Get-ChildItem src/app -Recurse -Filter page.tsx` e verificação ao vivo no navegador:
 
-### Fase 2 — Consistência, Paleta Determinística, Desktop (Classroom) e Feedback da Banca
-| Arquivo | Zona | Motivo |
-|---|---|---|
-| `frontend/src/utils/roomColor.ts` (novo) | VERDE COM RESSALVA | Função pura determinística que mapeia `room.code` → uma das 8 classes de cor de disciplina (`room-hue-0`..`7`) |
-| `frontend/src/components/features/navigation/BottomTabBar.tsx` | VERDE | Tema escuro + responsividade desktop (sidebar esquerda estilo Classroom em `lg:` + barra inferior no mobile) + rótulos ≥ 12 px + indicador ativo 64×32 px |
-| `frontend/src/components/features/rooms/RoomList.tsx` | VERDE | Grade responsiva `grid-cols-1 md:grid-cols-2 xl:grid-cols-3` (equivalente a `auto-fill minmax(300px, 1fr)`) |
-| `frontend/src/components/features/rooms/RoomCard.tsx` | VERDE | Cabeçalho com cor determinística da disciplina, chip retangular (`rounded-xl`), remoção de divisória sobreposta, alvos ≥ 44 px, sem hex solto |
-| `frontend/src/components/features/rooms-student/StudentRoomCard.tsx` | VERDE | Cabeçalho com cor determinística da disciplina, avatar limpo sem linha atravessando, chip informativo retangular (`rounded-xl`), texto ≥ 14 px, sem hex solto |
-| `frontend/src/app/teacher-rooms/page.tsx` | VERDE | Fundo `bg-bg`, layout com espaço para sidebar desktop (`lg:pl-64`), cabeçalho com `max-w` e sem hex solto |
-| `frontend/src/app/student-rooms/page.tsx` | VERDE | Fundo `bg-bg`, grade de cards responsiva, espaço para sidebar desktop (`lg:pl-64`), sem hex solto |
-| `frontend/src/app/page.tsx` e `frontend/src/components/features/auth/LoginAuth.tsx`, `RegisterAuth.tsx`, `src/app/register/page.tsx` | VERDE | Unificar login/cadastro na mesma paleta do resto do app (Feedback #1) |
-| `frontend/src/components/features/rooms/CreateRoomModal.tsx`, `EditRoomModal.tsx`, `rooms-student/EnterRoomModal.tsx`, `LeaveRoomModal.tsx` | VERDE | Unificar família visual de modais para superfície do tema |
-| `frontend/src/components/PhotoRoster/PhotoRosterList.tsx`, `StudentCard.tsx` | VERDE | Remover pílula do título informativo `"Carômetro"` (Feedback #5), aplicar tokens |
-| `frontend/src/components/features/problem-details/ProblemDetailsHeader.tsx`, `ReleaseEvaluationButton.tsx`, `ProblemInfoCard.tsx`, `PastSessionsList.tsx`, `SessionCard.tsx` | VERDE | Tag do topo retangular (`rounded-xl`, Feedback #3 e #5), botão CTA sem ícone ou ícone de destravar coerente (Feedback #6 e #7), alvos ≥ 44 px, tokens |
-| `frontend/src/components/features/disciplines/DisciplineHeader.tsx`, `DisciplineTabBar.tsx`, `ProblemCard.tsx`, `CreateProblemModal.tsx` | VERDE | Tokens semânticos, formas padronizadas, sem hex solto |
-| `frontend/src/components/features/attendance/StudentTagsModal.tsx`, `AssignRoleModal.tsx`, `AttendanceStatusModal.tsx`, `SessionTitle.tsx` | VERDE | Corrigir contraste e contêineres tonais de tags (Feedback #4), unificar modais, sem preto/branco puro |
-| Demais páginas/componentes com hex solto em `frontend/src/` | VERDE | Migração estrita de `className` para eliminar hex soltos (`#[0-9A-Fa-f]`) fora de `globals.css` (Feedback #1) |
-
-### Fase 3 — Exceção: Sessão em Mesa Redonda (≤ 12) e Lista (> 12)
-| Arquivo | Zona | Motivo |
-|---|---|---|
-| `frontend/src/components/features/attendance/AttendanceTableView.tsx` (novo) | MESA | Nova visualização em mesa redonda (vista de cima, cadeiras ao redor, painel do aluno selecionado) reutilizando 100% dos dados, modais e handlers existentes |
-| `frontend/src/components/features/attendance/AttendancePanel.tsx` | MESA | Alternância automática `students.length <= 12` (mesa) vs `> 12` (lista atual `AttendanceList`), preservando aluno selecionado e exibindo aviso discreto quando `> 12` |
-| `frontend/src/components/features/attendance/AttendanceSessionView.tsx` | MESA | Layout modo foco no desktop (sem sidebar), cabeçalho mínimo com chip retangular, tokens escuros |
-| `frontend/src/components/features/attendance/AttendanceList.tsx` e `AttendanceStudentRow.tsx` | VERDE | Polimento visual com tokens semânticos mantendo 100% da estrutura e handlers |
-| `frontend/tests/design-refresh/AttendanceTableView.test.tsx` (novo) | MESA | Novos testes RTL obrigatórios (≤ 12 mesa, > 12 lista, 12→13→12 preserva seleção, mesmos handlers) |
+| Artboard | Slug | Rota Real Confirmada | Arquivo(s) da Rota | Perfil | Observação |
+|---|---|---|---|---|---|
+| **N1 Login** | `login` | `/` *(não existe `/login`)* | `frontend/src/app/page.tsx`, `src/components/features/auth/LoginAuth.tsx` | Público | Título real atual: `"Acessar Conta"` (usado em `tests/US02/e2e/login.e2e.spec.ts`) |
+| **N2 Register** | `register` | `/register` | `frontend/src/app/register/page.tsx`, `src/components/features/auth/RegisterAuth.tsx` | Público | Mantém `<input type="file">` nativo estilizado com `file:` |
+| **N3 Salas (Professor)** | `teacher-rooms` | `/teacher-rooms` | `frontend/src/app/teacher-rooms/page.tsx`, `RoomList.tsx`, `RoomCard.tsx` | Professor | Título real atual: `"Avalia - Suas Salas"` (usado em `tests/US02/fixtures.ts`) |
+| **N4 Salas (Aluno)** | `student-rooms` | `/student-rooms` | `frontend/src/app/student-rooms/page.tsx`, `StudentRoomCard.tsx` | Aluno | Preserva `LEGACY_CARD_TONES` e avatar/campos testados em `US04` |
+| **N5 Disciplina (Professor)** | `teacher-disciplines` | `/teacher-rooms/[id]/disciplines` *(nota: `/teacher-rooms/[id]` redireciona para cá)* | `frontend/src/app/teacher-rooms/[id]/disciplines/page.tsx`, `DisciplineHeader.tsx`, `ProblemCard.tsx`, `DisciplineTabBar.tsx`, `ReportExportPanel.tsx`, `ReportExportActions.tsx` | Professor | `ProblemCard` mantém `<h3>` filho direto do card (`US05` `cardOf()` usa `.parentElement`) |
+| **N6 Problema (Professor)** | `teacher-problem` | `/teacher-rooms/[id]/problems/[problemId]` | `frontend/src/app/teacher-rooms/[id]/problems/[problemId]/page.tsx`, `ProblemDetailsHeader.tsx`, `ProblemInfoCard.tsx`, `PastSessionsList.tsx`, `SessionCard.tsx`, `ReleaseEvaluationButton.tsx` | Professor | Preserva botão `"Critérios e Pesos"` e layout `md` (`768×1024`) intocado |
+| **N7 Carômetro (Professor)** | `teacher-carometro` | `/teacher-rooms/[id]/disciplines?tab=people` | `frontend/src/app/teacher-rooms/[id]/disciplines/page.tsx`, `PhotoRosterList.tsx`, `StudentCard.tsx`, `DisciplineTabBar.tsx` | Professor | Grade `auto-fill minmax(220px, 1fr)` e card vertical centralizado apenas em `lg:` |
+| **N8 Sala (Aluno)** | `student-room-detail` | `/student-rooms/[id]` | `frontend/src/app/student-rooms/[id]/page.tsx`, `ProblemDetailsHeader.tsx` | Aluno | Mantém nome e descrição da sala e botão `"Sair da Sala"` com mesmo handler |
+| **N9 Perfil** | `profile` | `/profile` | `frontend/src/app/profile/page.tsx`, `ProfilePanel.tsx`, `ProfileForm.tsx`, `ProfilePhotoUpload.tsx`, `ChangePasswordForm.tsx`, `ThemeSelector.tsx` | Ambos | Reutiliza botão de voltar (`router.back()`) em cabeçalho `lg:`; preserva `ThemeSelector` existente |
 
 ---
 
-## 3. Zona Vermelha (Intocável)
+## 2. Arquivos que Serão Tocados e Classificação de Zona
+
+| Fase | Arquivo | Zona | O que muda (somente em `lg:` ≥ 1024 px) |
+|---|---|---|---|
+| 1 | `frontend/src/app/globals.css` | **VERDE** | Conferir/complementar token semântico se faltar (sem redefinir tokens existentes) |
+| 1 | `frontend/src/components/features/navigation/BottomTabBar.tsx` | **VERDE COM RESSALVA** | Refinar sidebar desktop 264 px (`lg:w-[264px]`), marca `"Avalia"` 40 px + 24/700, itens 48 px com `aria-current="page"`, divisor, rodapé Perfil 56 px com avatar 36 px; prop opcional `dockedActionGap?: "teacher" \| "student"` para manter mobile 100% idêntico quando a ação principal move para o cabeçalho em `lg:` |
+| 1 | `frontend/src/components/features/problem-details/ProblemDetailsHeader.tsx` | **VERDE COM RESSALVA** | Prop opcional `desktopShell?: boolean` (opt-in para N6 e N8, mantendo telas fora de escopo 100% intocadas): cabeçalho 64 px em `lg:`, botão voltar 44×44, chip retangular `rounded-lg`, botão compartilhar 44×44 em `primary-container`, `onShare` opcional |
+| 2 | `frontend/src/components/features/disciplines/DisciplineTabBar.tsx` | **VERDE COM RESSALVA** | Prop opcional `desktopMode?: "top-tabs"` (opt-in para N5 e N7, deixando `/groups` fora de escopo 100% intocada): em `lg:` vira linha de abas de 48 px no topo, sem ícones, sublinhado 3 px `accent` e `aria-current="page"` |
+| 2 | `frontend/src/components/features/disciplines/DisciplineHeader.tsx` | **VERDE COM RESSALVA** | Prop opcional `bannerHueClass?: string` para virar banner colorido full-width em `lg:` (`min-h-[148px]`, `rounded-3xl`, título 32/700 `on-primary` à esquerda, descrição `#F0DCCB`) |
+| 2 | `frontend/src/components/features/disciplines/ProblemCard.tsx` | **VERDE** | Em `lg:` layout CSS Grid em 2 colunas (título+descrição à esquerda, 3 ícones 44×44 centralizados verticalmente à direita, sem divisor), mantendo `<h3>` filho direto da raiz |
+| 2 | `frontend/src/components/features/problem-details/SessionCard.tsx` | **VERDE** | Em `lg:` linha única horizontal (data 32/700 + tag verde retangular `rounded-lg` + espaçador + 2 botões circulares 44×44 em `primary-container`), sem alterar `< lg` |
+| 2 | `frontend/src/components/features/problem-details/PastSessionsList.tsx` | **VERDE** | Em `lg:` título `18/700` com `mb-3.5` e espaçamento de lista de 16 px |
+| 2 | `frontend/src/components/features/problem-details/ProblemInfoCard.tsx` | **VERDE COM RESSALVA** | Prop opcional `desktopBannerHueClass?: string` + modo `lg:contents` para separar banner colorido (título+descrição) e CTA `"Iniciar Sessão"` (pílula 48 px sem ícone em `lg:`) mantendo único DOM e `< lg` intocado |
+| 2 | `frontend/src/components/features/problem-details/ReleaseEvaluationButton.tsx` | **VERDE** | Prop opcional `desktopOutline?: boolean` para estilo outline pílula 48 px em `lg:` no painel N6 mantendo `< lg` intocado |
+| 2 | `frontend/src/components/features/reports/ReportExportPanel.tsx` e `ReportExportActions.tsx` | **VERDE COM RESSALVA** | Prop opcional `desktopStacked?: boolean` (opt-in para coluna 340 px em N5, deixando `/reports/final` e `EvaluationSessionView` intocados): botões tonais pílula 48 px empilhados em largura total em `lg:` |
+| 2 | `frontend/src/components/ui/IconButton.tsx`, `PrimaryButton.tsx`, `LoginButton.tsx` | **VERDE** | Ajustes estritamente `lg:` ou via prop opcional `className` preservando 0 diff abaixo de `lg` e preservando telas fora de escopo |
+| 3 | `frontend/src/app/page.tsx`, `LoginAuth.tsx`, `frontend/src/app/register/page.tsx`, `RegisterAuth.tsx` | **VERDE COM RESSALVA** | Layout dividido `lg:` (painel marca 44% + formulário 440 px com marca 32 px), inputs 48 px `bg-bg`, CTA pílula 48 px, 2 colunas de senha + `file:` em Register |
+| 4 | `frontend/src/app/teacher-rooms/page.tsx`, `RoomList.tsx`, `RoomCard.tsx`, `frontend/src/app/student-rooms/page.tsx`, `StudentRoomCard.tsx` | **VERDE COM RESSALVA** | Cabeçalho inline `lg:` com botão principal reposicionado (único DOM), grade `auto-fill minmax(320px,1fr)` `gap-6`, cartões desktop N3/N4 |
+| 5 | `frontend/src/app/teacher-rooms/[id]/disciplines/page.tsx`, `PhotoRosterList.tsx`, `StudentCard.tsx` | **VERDE COM RESSALVA** | Shell N5/N7 (sidebar 264 px + header 64 px + abas 48 px + banner + 2 colunas `minmax(0,1fr) 340px` + carômetro `auto-fill minmax(220px,1fr)` com card vertical 80 px avatar) |
+| 5 | `frontend/src/app/teacher-rooms/[id]/problems/[problemId]/page.tsx` | **VERDE COM RESSALVA** | Shell N6 (sidebar 264 px + header 64 px + banner + 2 colunas: sessões à esquerda, painel 340 px à direita) |
+| 5 | `frontend/src/app/student-rooms/[id]/page.tsx` | **VERDE COM RESSALVA** | Shell N8 (sidebar 264 px + header 64 px + banner + 2 colunas: problemas à esquerda, botão perigo outline `"Sair da Sala"` à direita) |
+| 5 | `frontend/src/app/profile/page.tsx`, `ProfilePanel.tsx`, `ProfileForm.tsx`, `ProfilePhotoUpload.tsx`, `ChangePasswordForm.tsx`, `ThemeSelector.tsx` | **VERDE COM RESSALVA** | Shell N9 (sidebar 264 px + header 64 px com botão voltar reutilizado e `h1` "Meu perfil" + 2 colunas iguais para Dados do perfil e Alterar senha, mantendo `ThemeSelector`) |
+| 0/6 | `scripts/audit-screenshots.ts`, `scripts/check-contrast.mjs`, `docs/design-audit/*` | **AUDITORIA (fora de produção)** | Scripts de captura/contraste e documentação de auditoria |
+
+---
+
+## 3. Telas Fora de Escopo (Intocadas — Próximas Telas a Receber o Shell)
+
+Nenhuma destas rotas será alterada neste redesign (o shell desktop é opt-in por rota e **não** é aplicado em `layout.tsx`):
+
+- `/teacher-rooms/[id]/groups` (aba Grupos)
+- `/teacher-rooms/[id]/problems/[problemId]/preset` (Pré-set de Critérios e Pesos)
+- `/teacher-rooms/[id]/problems/[problemId]/sessions/[sessionId]` (Sessão / Chamada e Mesa Redonda)
+- `/teacher-rooms/[id]/problems/[problemId]/sessions/[sessionId]/evaluate` (Avaliação da Sessão)
+- `/teacher-rooms/[id]/problems/[problemId]/sessions/[sessionId]/evaluate/[studentId]` (Tabela de Desempenho do Aluno)
+- `/teacher-rooms/[id]/problems/[problemId]/sessions/[sessionId]/evaluation`
+- `/teacher-rooms/[id]/problems/[problemId]/sessions/[sessionId]/review` (Revisão de Notas da Sessão)
+- `/teacher-rooms/[id]/reports/final` (Relatório Final da Turma)
+- `/student-rooms/[id]/problems/[problemId]` (Problema do Aluno — Autoavaliação / Pares)
+- `/student-rooms/[id]/problems/[problemId]/sessions/[sessionId]` (Sessão do Aluno)
+- `/students/[studentId]/feedbacks` e `/problems/[problemId]/feedbacks`
+- `/forgot-password`, `/reset-password`, `/verify-email`
+- `/join/[code]` e `/app/join/[code]`
+- `/selfevaluation`, `/peerevaluation`, `/assessments/[assessmentId]`, `/assessments/[assessmentId]/grade-adjustment`, `/performance-tables/[tableId]/weights`, `/sessions/[sessionId]/attendance`, `/sessions/[sessionId]/behavior`, `/sessions/[sessionId]/roles`
+
+---
+
+## 4. Zona Vermelha (Estritamente Proibida)
+
 - `backend/**`
 - `frontend/src/hooks/**`, `frontend/src/services/**`, `frontend/src/types/**`, `frontend/src/mocks/**`
-- `frontend/tests/US*/**` (nenhum teste existente alterado)
+- `frontend/src/app/layout.tsx` (evita vazar shell desktop para telas fora de escopo)
+- `frontend/tests/**` (nenhum teste existente alterado)
 - `frontend/package.json`, `frontend/next.config.ts`, `frontend/eslint.config.mjs`, `frontend/tsconfig.json`, `frontend/vitest.config.mts`, `frontend/playwright.config.ts`
-- `.github/**`, `docker-compose*`
+- `.env*`, `.github/**`, `docker-compose*`, `frontend/Dockerfile`
