@@ -27,7 +27,7 @@ export function RoomList({ rooms, onEnter, onEdit, onShare, onCopyLink, onDelete
 
     return (
     // INJEÇÃO TDD: Mudado de <div> para <ul>
-    <ul className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 m-0 p-0 list-none">
+    <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[repeat(auto-fill,minmax(320px,1fr))] gap-5 lg:gap-6 m-0 p-0 list-none">
         {rooms.map((room) => (
         <RoomCard
             key={room.id}

@@ -170,3 +170,21 @@ FICHA DE IMPACTO #9
 9. Risco e reversão: commit isolado [visual-only] na branch design/desktop-redesign, reversível via git revert.
 ```
 
+## FASE 4 — Salas (`N3` Professor e `N4` Aluno)
+
+```
+FICHA DE IMPACTO #10
+1. Ponto do projeto que será manipulado: frontend/src/app/teacher-rooms/page.tsx, components/features/rooms/RoomList.tsx, RoomCard.tsx, frontend/src/app/student-rooms/page.tsx, components/features/rooms-student/StudentRoomCard.tsx
+2. O que exatamente muda:
+   - teacher-rooms/page.tsx (N3) e student-rooms/page.tsx (N4): área de conteúdo com lg:pl-[264px], padding lg:px-10 lg:py-8 e contêiner interno max-w 1120 px úteis; cabeçalho em linha em lg: com título 32/700 à esquerda ("Avalia - Suas Salas" preservado) e botão principal existente ("Criar nova sala" / "Entrar em sala") reposicionado em DOM único (fixed no slot exato bottom-[78px] abaixo de lg com BottomTabBar mobileActionPaddingClass="pt-[68px]" para 0 diff mobile, e lg:static pílula 48 px no canto superior direito em desktop).
+   - RoomList.tsx e grid de student-rooms: grade lg:grid-cols-[repeat(auto-fill,minmax(320px,1fr))] com lg:gap-6 (sem alterar grid-cols-1 md:grid-cols-2 abaixo de lg).
+   - RoomCard.tsx e StudentRoomCard.tsx: lg:rounded-[20px], cabeçalho colorido lg:min-h-[96px] com título 20/700 alinhado embaixo, corpo padding 16 24 gap 10, tag de código retangular lg:rounded-lg (13/700), 3 botões circulares tonais 44×44 no rodapé do professor; preservação de LEGACY_CARD_TONES e textos testados na US04.
+3. Baseado em quê (evidência): before/teacher-rooms__desktop__default.png e before/student-rooms__desktop__default.png (CTA preso no rodapé da sidebar, grade fixa) + medição exata dos pixels mobile (btnHeight=44, bottomGap=78, navHeight=135) + artboards N3 e N4 + Seção 6 (N3/N4).
+4. Origem: especificação artboards N3 e N4 + Seções 4.1, 5 e 6
+5. Zona: VERDE (RoomList, RoomCard, StudentRoomCard) e VERDE COM RESSALVA (reposicionamento de botão em DOM único em teacher-rooms e student-rooms)
+6. É APENAS VISUAL? sim
+7. O que NÃO muda: useRooms, useCopyLink, modais (Create/Edit/Enter/Confirm), handlers, textos ("Avalia - Suas Salas", "Criar nova sala", "Entrar em sala", "Tutor : ..."), roles (listitem), aria-labels, LEGACY_CARD_TONES e 0 pixels abaixo de lg.
+8. Verificação: npx eslint src tests + npx tsc --noEmit + npm run build + Vitest (144/144) + git diff --name-only.
+9. Risco e reversão: commit isolado [visual-only] na branch design/desktop-redesign, reversível via git revert.
+```
+
