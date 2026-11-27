@@ -9,9 +9,8 @@ import { DisciplineHeader } from "../../../../components/features/disciplines/Di
 import { ProblemCard } from "../../../../components/features/disciplines/ProblemCard";
 import { DisciplineTabBar } from "../../../../components/features/disciplines/DisciplineTabBar";
 import { BottomTabBar } from "../../../../components/features/navigation/BottomTabBar";
-import { PrimaryButton } from "../../../../components/ui/PrimaryButton";
 import { PhotoRosterList } from "../../../../components/PhotoRoster/PhotoRosterList";
-import { ArrowLeft, Share2, BookOpen, Table2, Plus } from "lucide-react";
+import { ArrowLeft, Share2, BookOpen, Table2 } from "lucide-react";
 import { CreateProblemModal } from "../../../../components/features/disciplines/CreateProblemModal";
 import { ReportExportPanel } from "../../../../components/features/reports/ReportExportPanel";
 import { ReportExportModal } from "../../../../components/features/reports/ReportExportModal";
@@ -164,7 +163,11 @@ function DisciplinesContent() {
         roomId={roomId}
         onTabChange={handleTabChange}
         desktopMode="top-tabs"
-        mobileActionPaddingClass={showNewProblemAction ? "pt-[66px]" : undefined}
+        onNewProblem={
+          showNewProblemAction
+            ? () => setIsCreateProblemOpen(true)
+            : undefined
+        }
       />
 
       {/* Scrollable content */}
@@ -200,8 +203,8 @@ function DisciplinesContent() {
                   bannerLgBgClass={bannerLgBgClass}
                 />
 
-                <div className="space-y-6 lg:space-y-0 lg:grid lg:grid-cols-1 min-[1364px]:grid-cols-[minmax(0,1fr)_340px] lg:gap-6 lg:items-start w-full">
-                  {/* Problem list (left column on lg:) */}
+                <div className="space-y-6 lg:space-y-0 lg:grid lg:grid-cols-1 xl:grid-cols-[minmax(0,1fr)_340px] lg:gap-6 lg:items-start lg:content-start w-full">
+                  {/* Problem list (left column on xl:) */}
                   <div className="space-y-4 w-full">
                     {discipline.problems.length === 0 ? (
                       <div className="bg-surface rounded-2xl border border-dashed border-outline-strong p-8 text-center">
@@ -230,18 +233,8 @@ function DisciplinesContent() {
                     )}
                   </div>
 
-                  {/* Right actions column (340px on desktop >= 1100px useful width) */}
-                  <div className="flex flex-col gap-6 lg:gap-3.5 w-full">
-                    <div className="fixed bottom-[80px] left-4 right-4 sm:left-6 sm:right-6 md:max-w-sm md:mx-auto z-[51] lg:static lg:max-w-none lg:mx-0 lg:w-full">
-                      <PrimaryButton
-                        icon={<Plus size={20} strokeWidth={2.5} />}
-                        onClick={() => setIsCreateProblemOpen(true)}
-                        className="lg:h-12 lg:min-h-12 lg:py-0 lg:px-6 lg:rounded-full lg:text-[15px]"
-                      >
-                        Novo Problema
-                      </PrimaryButton>
-                    </div>
-
+                  {/* Right actions column (340px on xl:; xl:pt-[62px] aligns right under "+ Novo Problema") */}
+                  <div className="flex flex-col gap-6 lg:gap-3.5 xl:pt-[62px] w-full">
                     {/* Relatório final da turma na tela, com as notas por problema (US20) */}
                     <button
                       type="button"

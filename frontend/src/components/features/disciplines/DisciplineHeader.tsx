@@ -22,7 +22,7 @@ export function DisciplineHeader({
     <div
       className={`mb-6 w-full flex flex-col items-center text-center ${
         hasBanner
-          ? `lg:rounded-3xl lg:px-8 lg:py-7 lg:min-h-[148px] lg:items-start lg:justify-end lg:text-left ${bannerLgBgClass}`
+          ? `lg:rounded-3xl lg:px-8 lg:py-7 lg:min-h-[148px] lg:h-[148px] lg:items-start lg:justify-end lg:text-left ${bannerLgBgClass}`
           : ""
       }`}
     >

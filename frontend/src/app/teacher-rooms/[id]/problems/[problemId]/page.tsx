@@ -309,23 +309,23 @@ export default function ProblemDetailsPage() {
           </div>
 
           {/* ===== DESKTOP LAYOUT (>= md) ===== */}
-          <div className="hidden md:flex lg:grid lg:grid-cols-1 min-[1364px]:grid-cols-[minmax(0,1fr)_340px] flex-1 max-w-6xl lg:max-w-[1200px] mx-auto w-full px-6 pt-8 pb-8 lg:px-10 lg:py-8 gap-8 lg:gap-6 lg:items-start">
+          <div className="hidden md:flex lg:grid lg:grid-cols-1 xl:grid-cols-[minmax(0,1fr)_340px] lg:content-start flex-1 max-w-6xl lg:max-w-[1200px] mx-auto w-full px-6 pt-8 pb-8 lg:px-10 lg:py-8 gap-8 lg:gap-6 lg:items-start">
             {/* Tablet (md) left column; on desktop (lg:) splits via lg:contents into full-width banner + right actions panel */}
             <div className="w-1/2 flex flex-col gap-5 lg:contents">
-              <div
-                className={`bg-surface rounded-t-3xl border-x border-t border-outline px-6 pt-6 pb-5 w-full lg:col-span-full lg:row-start-1 lg:rounded-3xl lg:border-0 lg:px-8 lg:py-7 lg:min-h-[148px] lg:flex lg:flex-col lg:justify-end ${bannerLgBgClass}`}
-              >
-                <h1 className="text-xl lg:text-[32px] font-bold text-on-surface lg:text-on-primary leading-tight lg:leading-[1.15] mb-2 lg:mb-1.5">
-                  {problem.title}
-                </h1>
-                <div className="w-full h-px bg-outline mb-3 lg:hidden" />
-                <p className="text-sm lg:text-[15px] text-on-surface-variant lg:text-on-primary-subtle leading-relaxed">
-                  {problem.description}
-                </p>
-              </div>
+              <div className="bg-surface rounded-3xl shadow-sm border border-outline p-6 w-full lg:contents">
+                <div
+                  className={`lg:col-span-full lg:row-start-1 lg:rounded-3xl lg:border-0 lg:px-8 lg:py-7 lg:min-h-[148px] lg:flex lg:flex-col lg:justify-end ${bannerLgBgClass}`}
+                >
+                  <h1 className="text-xl lg:text-[32px] font-bold text-on-surface lg:text-on-primary leading-tight lg:leading-[1.15] mb-2 lg:mb-1.5">
+                    {problem.title}
+                  </h1>
+                  <div className="w-full h-px bg-outline mb-3 lg:hidden" />
+                  <p className="text-sm lg:text-[15px] text-on-surface-variant lg:text-on-primary-subtle leading-relaxed mb-5 lg:mb-0">
+                    {problem.description}
+                  </p>
+                </div>
 
-              <div className="flex flex-col gap-5 -mt-5 lg:mt-0 min-[1364px]:col-start-2 min-[1364px]:row-start-2 lg:bg-surface lg:border lg:border-outline lg:rounded-[20px] lg:p-5 lg:gap-3">
-                <div className="bg-surface rounded-b-3xl shadow-sm border-x border-b border-outline px-6 pb-6 w-full lg:bg-transparent lg:rounded-none lg:shadow-none lg:border-0 lg:p-0">
+                <div className="xl:col-start-2 xl:row-start-2 lg:bg-surface lg:border-x lg:border-t lg:border-outline lg:rounded-t-[20px] lg:px-5 lg:pt-5 lg:pb-3">
                   <button
                     onClick={handleStartSession}
                     disabled={isStartingSession}
@@ -337,7 +337,9 @@ export default function ProblemDetailsPage() {
                     {isStartingSession ? "Iniciando..." : "Iniciar Sessão"}
                   </button>
                 </div>
+              </div>
 
+              <div className="flex flex-col gap-5 lg:gap-3 xl:col-start-2 xl:row-start-3 lg:bg-surface lg:border-x lg:border-b lg:border-outline lg:rounded-b-[20px] lg:px-5 lg:pb-5 lg:-mt-6">
                 {/* Status Badge when an evaluation is released */}
                 {evaluationStatus.isReleased && (
                   <div className="bg-primary-container border border-outline-strong/30 rounded-2xl p-4 flex items-center justify-between shadow-sm">
@@ -405,8 +407,8 @@ export default function ProblemDetailsPage() {
               </div>
             </div>
 
-            {/* Session history (right column on md tablet, left column on lg: desktop) */}
-            <div className="w-1/2 lg:w-full overflow-y-auto lg:overflow-visible max-h-[calc(100vh-8rem)] lg:max-h-none min-[1364px]:col-start-1 min-[1364px]:row-start-2">
+            {/* Session history (right column on md tablet, left column on xl: desktop) */}
+            <div className="w-1/2 lg:w-full overflow-y-auto lg:overflow-visible max-h-[calc(100vh-8rem)] lg:max-h-none xl:col-start-1 xl:row-start-2 xl:row-span-2">
               <PastSessionsList
                 sessions={problem.sessions}
                 onSelectSession={handleSelectPastSession}

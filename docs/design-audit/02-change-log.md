@@ -212,3 +212,23 @@ FICHA DE IMPACTO #11
 8. Verificação: npx eslint src tests + npx tsc --noEmit + npm run build + Vitest (144/144) + git diff --name-only.
 9. Risco e reversão: commit isolado [visual-only] na branch design/desktop-redesign, reversível via git revert.
 ```
+
+
+## FASE 6 — Verificação Final e Ajustes de Regressão Zero
+
+```
+FICHA DE IMPACTO #12
+1. Ponto do projeto que será manipulado: frontend/src/app/globals.css, components/features/navigation/BottomTabBar.tsx, app/teacher-rooms/page.tsx, app/student-rooms/page.tsx, components/features/disciplines/DisciplineTabBar.tsx, DisciplineHeader.tsx, app/teacher-rooms/[id]/disciplines/page.tsx, app/teacher-rooms/[id]/problems/[problemId]/page.tsx, app/student-rooms/[id]/page.tsx, scripts/check-contrast.mjs
+2. O que exatamente muda:
+   - N5, N6, N8: substituição do breakpoint arbitrário min-[1364px]: por xl: (garantindo ordem de cascata pós-lg: no Tailwind v4 para ativar as 2 colunas minmax(0,1fr) 340px em 1440×900 e 1920×1080 e colapsar abaixo de xl:) + adição de lg:content-start para eliminar o esticamento vertical do grid e fazer o banner (lg:col-span-full) cobrir 100% das 2 colunas.
+   - N3, N4, N5 (regressão mobile 0 px): reposicionamento do botão primário diretamente de dentro de BottomTabBar e DisciplineTabBar apenas em lg:/xl: (mantendo 100% da árvore DOM e camada de composição intactas abaixo de lg, eliminando até o desvio ±1/255 de shadow-sm em mobile/tablet).
+   - N6 (regressão tablet 768×1024 0 px): preservação do contêiner único bg-surface rounded-3xl shadow-sm border border-outline p-6 w-full lg:contents abaixo de lg, eliminando qualquer diferença de sombra em 768×1024.
+   - globals.css e check-contrast.mjs: ajuste de --avalia-on-primary-subtle no tema claro de #E8ECF8 para #F5F7FC (contraste ≥ 4,5:1 sobre todos os 8 matizes claros de sala).
+3. Baseado em quê (evidência): inspeção dos 9 screenshots after/ (1440×900) mostrando N5 em 1 coluna e banner parcial em N6/N8, saída de diff-mobile.mjs (desvio ±1/255 em 7 arquivos) e saída de check-contrast.mjs (4,25:1 em light-sub-esmeralda/ambar).
+4. Origem: auditoria automática da Fase 6 (Seções 0.5, 4.6, 8 e 11)
+5. Zona: VERDE e VERDE COM RESSALVA
+6. É APENAS VISUAL? sim
+7. O que NÃO muda: hooks, services, rotas, handlers, textos, roles, aria-labels, data-testids, testes existentes e telas fora de escopo.
+8. Verificação: npm run build + scripts/audit-screenshots.ts after + diff-mobile.mjs (alvo: 0 px diff em 18/18) + check-contrast.mjs (ALL PASS) + inspeção visual dos 9 after/ desktop + eslint + tsc + Vitest 144/144.
+9. Risco e reversão: commit isolado [visual-only] na branch design/desktop-redesign, reversível via git revert.
+```

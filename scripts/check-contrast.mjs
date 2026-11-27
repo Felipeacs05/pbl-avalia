@@ -28,6 +28,7 @@ const dark = {
   surfaceHigh: "#2E2821",
   primary: "#864633",
   onPrimary: "#F6EDDD",
+  onPrimarySubtle: "#F0DCCB",
   primaryContainer: "#3A2F27",
   onPrimaryContainer: "#F0C9A8",
   onSurface: "#E8DFD0",
@@ -37,6 +38,7 @@ const dark = {
   accent: "#E0A66B",
   onAccent: "#2A1D10",
   error: "#E58B7E",
+  dangerOutline: "#9E5B52",
   errorContainer: "#442622",
   onErrorContainer: "#F6C8C1",
   success: "#86B892",
@@ -53,6 +55,7 @@ const light = {
   surfaceHigh: "#EEF0F6",
   primary: "#3B4C9B",
   onPrimary: "#FFFFFF",
+  onPrimarySubtle: "#F5F7FC",
   primaryContainer: "#E8EBF7",
   onPrimaryContainer: "#182860",
   onSurface: "#111827",
@@ -62,6 +65,7 @@ const light = {
   accent: "#182860",
   onAccent: "#FFFFFF",
   error: "#C81E1E",
+  dangerOutline: "#C81E1E",
   errorContainer: "#FDE8E8",
   onErrorContainer: "#9B1C1C",
   success: "#15803D",
@@ -123,6 +127,9 @@ const p1 = checkPairs("DARK THEME", [
   ["onSuccessContainer on successCont", dark.onSuccessContainer, dark.successContainer, 4.5],
   ["onWarningContainer on warningCont", dark.onWarningContainer, dark.warningContainer, 4.5],
   ["outlineStrong on surface (UI)", dark.outlineStrong, dark.surface, 3.0],
+  ["dangerOutline on bg (UI)", dark.dangerOutline, dark.bg, 3.0],
+  ["dangerOutline on surface (UI)", dark.dangerOutline, dark.surface, 3.0],
+  ["accent link on bg", dark.accent, dark.bg, 4.5],
 ]);
 
 const p2 = checkPairs("LIGHT THEME", [
@@ -149,8 +156,19 @@ const p3 = checkPairs(
 );
 
 const p4 = checkPairs(
-  "ROOM HUES LIGHT (onPrimary #FBF7EF)",
+  "ROOM HUES LIGHT (onPrimary #FFFFFF)",
   roomHuesLight.map(([name, hex]) => [`light-${name}`, light.onPrimary, hex, 4.5])
 );
 
-console.log(`\nOVERALL: ${p1 && p2 && p3 && p4 ? "ALL PASS" : "SOME FAILED"}`);
+const p5 = checkPairs(
+  "DESKTOP BANNER SUBTITLES DARK (onPrimarySubtle #F0DCCB)",
+  roomHuesDark.map(([name, hex]) => [`dark-sub-${name}`, dark.onPrimarySubtle, hex, 4.5])
+);
+
+const p6 = checkPairs(
+  "DESKTOP BANNER SUBTITLES LIGHT (onPrimarySubtle #F5F7FC)",
+  roomHuesLight.map(([name, hex]) => [`light-sub-${name}`, light.onPrimarySubtle, hex, 4.5])
+);
+
+console.log(`\nOVERALL: ${p1 && p2 && p3 && p4 && p5 && p6 ? "ALL PASS" : "SOME FAILED"}`);
+process.exit(p1 && p2 && p3 && p4 && p5 && p6 ? 0 : 1);

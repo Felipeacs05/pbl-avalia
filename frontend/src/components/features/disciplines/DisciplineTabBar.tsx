@@ -53,21 +53,34 @@ export function DisciplineTabBar({
       aria-label="Abas da turma"
       className={`fixed bottom-0 left-0 right-0 bg-surface/95 backdrop-blur-md border-t border-outline ${navTopPadding} pb-3 px-4 sm:px-6 z-50 ${
         isTopTabs
-          ? "lg:sticky lg:top-16 lg:bottom-auto lg:left-auto lg:right-auto lg:bg-surface lg:backdrop-blur-none lg:border-t-0 lg:border-b lg:border-outline lg:pb-0 lg:px-6 lg:z-30"
+          ? "lg:static lg:bottom-auto lg:left-auto lg:right-auto lg:bg-surface lg:backdrop-blur-none lg:border-t-0 lg:border-b lg:border-outline lg:pb-0 lg:px-6 lg:z-30"
           : ""
       }`}
     >
-      <div className={`max-w-5xl mx-auto w-full ${isTopTabs ? "lg:max-w-none lg:mx-0" : ""}`}>
+      <div className={`max-w-5xl mx-auto w-full ${isTopTabs ? "lg:max-w-none lg:mx-0 lg:flex lg:items-center lg:justify-between" : ""}`}>
         {actionButton ? (
           <div className={`mb-2.5 w-full ${isTopTabs ? "lg:hidden" : ""}`}>{actionButton}</div>
         ) : onNewProblem ? (
-          <div className={`mb-2.5 w-full md:max-w-sm md:mx-auto ${isTopTabs ? "lg:hidden" : ""}`}>
-            <PrimaryButton
-              icon={<Plus size={20} strokeWidth={2.5} />}
-              onClick={onNewProblem}
-            >
-              Novo Problema
-            </PrimaryButton>
+          <div
+            className={`mb-2.5 w-full md:max-w-sm md:mx-auto ${
+              isTopTabs
+                ? "lg:order-2 lg:mb-0 lg:w-auto lg:max-w-none lg:mx-0 xl:absolute xl:top-[316px] xl:left-[264px] xl:right-0 xl:px-10 xl:pointer-events-none xl:z-20"
+                : ""
+            }`}
+          >
+            <div className={isTopTabs ? "xl:max-w-[1120px] xl:mx-auto xl:flex xl:justify-end" : ""}>
+              <PrimaryButton
+                icon={<Plus size={20} strokeWidth={2.5} />}
+                onClick={onNewProblem}
+                className={
+                  isTopTabs
+                    ? "lg:w-auto lg:min-h-11 lg:h-11 lg:py-0 lg:px-5 lg:rounded-full lg:text-sm xl:pointer-events-auto xl:w-[340px] xl:h-12 xl:min-h-12 xl:px-6 xl:text-[15px]"
+                    : ""
+                }
+              >
+                Novo Problema
+              </PrimaryButton>
+            </div>
           </div>
         ) : null}
 

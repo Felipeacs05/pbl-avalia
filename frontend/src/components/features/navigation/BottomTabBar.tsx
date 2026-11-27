@@ -38,10 +38,16 @@ export function BottomTabBar({
       </div>
 
       {onCreateRoom && (
-        <div className="mb-3 lg:mb-6 lg:order-2">
-          <PrimaryButton icon={isStudent ? undefined : <Plus size={20} strokeWidth={2.5} />} onClick={onCreateRoom}>
-            {isStudent ? "Entrar em sala" : "Criar nova sala"}
-          </PrimaryButton>
+        <div className="mb-3 lg:mb-0 lg:fixed lg:top-8 lg:left-[264px] lg:right-0 lg:px-10 lg:pointer-events-none lg:z-30">
+          <div className="lg:max-w-[1120px] lg:mx-auto lg:flex lg:justify-end">
+            <PrimaryButton
+              icon={isStudent ? undefined : <Plus size={20} strokeWidth={2.5} />}
+              onClick={onCreateRoom}
+              className="lg:pointer-events-auto lg:w-auto lg:h-12 lg:min-h-12 lg:py-0 lg:px-6 lg:rounded-full lg:text-[15px]"
+            >
+              {isStudent ? "Entrar em sala" : "Criar nova sala"}
+            </PrimaryButton>
+          </div>
         </div>
       )}
 
