@@ -53,13 +53,13 @@ export function VerifyEmailForm({
         <input
           id="verification-code"
           type="text"
-          inputMode="numeric"
+          inputMode="text"
           autoComplete="one-time-code"
           value={code}
           onChange={(e) => setCode(e.target.value)}
-          placeholder="000000"
+          placeholder="Cole o código recebido por e-mail"
           disabled={isSubmitting}
-          className="w-full p-3 border border-outline-strong rounded-xl focus:outline-none focus:ring-2 focus:ring-accent text-on-surface text-center tracking-widest placeholder:text-on-surface-variant disabled:opacity-60"
+          className="w-full p-3 border border-outline-strong rounded-xl focus:outline-none focus:ring-2 focus:ring-accent text-on-surface text-center tracking-wide placeholder:text-on-surface-variant disabled:opacity-60"
         />
       </div>
 
