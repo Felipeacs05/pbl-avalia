@@ -1,0 +1,87 @@
+# Log de Mudanças e Fichas de Impacto (`02-change-log.md`)
+
+> Toda edição em arquivo de produção é precedida por sua Ficha de Impacto conforme Seção 0.4.
+
+---
+
+## FASE 1 — Base (Tokens, Tema Escuro, Tipografia e Alvos de Toque)
+
+```
+FICHA DE IMPACTO #1
+1. Ponto do projeto que será manipulado: frontend/src/app/globals.css e frontend/src/app/layout.tsx
+2. O que exatamente muda: Definição dos tokens semânticos M3 (--avalia-*, @theme inline) para tema escuro "Grafite quente" (padrão) e claro "Papel quente" ([data-theme="light"]), 8 matizes determinísticos de salas (--avalia-room-0..7), remoção de Arial forçada e @media (prefers-color-scheme: dark), adição de color-scheme: dark e atributo estático data-theme="dark" em <html>.
+3. Baseado em quê (evidência): before/login__desktop__default.png e before/teacher-rooms__desktop__1-room.png mostram fundo claro de alto brilho e fonte Arial sobrescrevendo Geist; globals.css:15-26.
+4. Origem da mudança: Feedback banca #1 | Nielsen H4/H8 | M3 Color & Typography | Pedido do usuário (modo escuro/cores quentes)
+5. Zona: VERDE (globals.css) e VERDE COM RESSALVA (layout.tsx: data-theme="dark")
+6. Isto é APENAS VISUAL? sim
+7. O que NÃO muda: rotas, hooks, services, textos, roles, aria-*, data-testid, metadata.
+8. Como será verificado: scripts/check-contrast.mjs + npx eslint src tests + npx tsc --noEmit + Vitest + build + screenshots after/.
+9. Risco e como reverter: commit isolado [visual-only], reversível via git revert.
+```
+
+```
+FICHA DE IMPACTO #2
+1. Ponto do projeto que será manipulado: frontend/src/components/ui/IconButton.tsx, PrimaryButton.tsx, LoginButton.tsx, Input.tsx, Toast.tsx, Avatar.tsx, ConfirmModal.tsx
+2. O que exatamente muda: IconButton de w-8 h-8 (32px) para min-w-11 min-h-11 (44×44 px); PrimaryButton e LoginButton de #757DC3 (~3,7:1) para bg-primary text-on-primary (6,15:1) com rounded-2xl; Input, Toast, Avatar e ConfirmModal migrados para tokens semânticos escuros sem alterar props ou comportamento.
+3. Baseado em quê (evidência): before/teacher-rooms__desktop__1-room.png (botões de 32px no card), before/login__desktop__default.png (CTA #757DC3 de baixo contraste).
+4. Origem da mudança: Feedback banca #1/#7 | Nielsen H3/H4 | M3 Touch Targets & Contrast
+5. Zona: VERDE
+6. Isto é APENAS VISUAL? sim
+7. O que NÃO muda: props, handlers onClick/onClose/onConfirm, textos, aria-label, role, autoFocus, lógica de Esc do ConfirmModal.
+8. Como será verificado: npx eslint src tests + Vitest + build.
+9. Risco e como reverter: commit isolado [visual-only], reversível via git revert.
+```
+
+---
+
+## FASE 2 — Consistência, Paleta Determinística de Salas, Desktop (Classroom) e Feedback da Banca
+
+```
+FICHA DE IMPACTO #3
+1. Ponto do projeto que será manipulado: frontend/src/utils/roomColor.ts (novo), RoomCard.tsx, StudentRoomCard.tsx, RoomList.tsx, teacher-rooms/page.tsx, student-rooms/page.tsx, BottomTabBar.tsx
+2. O que exatamente muda:
+   - Função pura determinística getRoomHueIndex(code) / getRoomHueBgClass(code) para 8 matizes sem gradiente.
+   - RoomList e student-rooms com grade responsiva (grid-cols-1 md:grid-cols-2 xl:grid-cols-3) e max-width no desktop.
+   - RoomCard e StudentRoomCard no padrão cabeçalho colorido + superfície escura, chip de código retangular (rounded-xl), remoção da linha divisória atravessando o avatar no StudentRoomCard, tipografia ≥ 14px.
+   - BottomTabBar reposicionada por CSS como sidebar esquerda em lg: (estilo Classroom) e mantida como barra inferior no mobile, com rótulos ≥ 12px e indicador ativo 64×32 px (w-16 h-8).
+3. Baseado em quê (evidência): before/teacher-rooms__desktop__1-room.png, before/teacher-rooms__desktop__12-rooms.png, before/student-rooms__desktop__1-room.png (cards 100% largura, linha atravessando avatar, BottomTabBar esticada em 1440px, labels de 10px/11px).
+4. Origem da mudança: Feedback banca #1/#2/#3/#5 | Nielsen H4/H6/H8 | M3 Navigation & Layout
+5. Zona: VERDE e VERDE COM RESSALVA (roomColor.ts)
+6. Isto é APENAS VISUAL? sim
+7. O que NÃO muda: props de RoomCard/StudentRoomCard/RoomList/BottomTabBar, handlers, links, textos, roles (listitem), aria-labels.
+8. Como será verificado: Vitest (US02, US03, US04, US25 e suíte completa) + screenshots after/ em 390/768/1440/1920px com 1 e 12 salas.
+9. Risco e como reverter: commit isolado [visual-only], reversível via git revert.
+```
+
+```
+FICHA DE IMPACTO #4
+1. Ponto do projeto que será manipulado: Login/Cadastro (src/app/page.tsx, LoginAuth.tsx, RegisterAuth.tsx, register/page.tsx), Modais (CreateRoomModal, EditRoomModal, EnterRoomModal, LeaveRoomModal, StudentTagsModal, AssignRoleModal, AttendanceStatusModal), Carômetro (PhotoRosterList.tsx, StudentCard.tsx), Problema/Disciplina (ProblemDetailsHeader.tsx, ReleaseEvaluationButton.tsx, DisciplineHeader.tsx, DisciplineTabBar.tsx, ProblemCard.tsx, SessionTitle.tsx) e demais arquivos com hex soltos em src/.
+2. O que exatamente muda: Unificação da paleta escura quente em todas as telas e modais (eliminando hex soltos em src/); remoção de pílula em "Carômetro" e chips informativos de topo (rounded-xl); alvos de toque ≥ 44 px em ProblemDetailsHeader; contêineres tonais em StudentTagsModal; aplicação da regra de ícones em ReleaseEvaluationButton.
+3. Baseado em quê (evidência): before/login__desktop__default.png, before/teacher-disciplines__desktop__default.png, before/teacher-problem__desktop__default.png, before/session__desktop__12-students.png, grep de 331 hex hardcoded em src/.
+4. Origem da mudança: Feedback banca #1/#3/#4/#5/#6/#7 | Nielsen H3/H4/H8 | M3 Surfaces & Shapes
+5. Zona: VERDE
+6. Isto é APENAS VISUAL? sim
+7. O que NÃO muda: comportamento de modais (Esc/backdrop), textos, roles, aria-labels, hooks, services, fluxos.
+8. Como será verificado: grep de hex em src/ (alvo: 0 fora de globals.css), eslint, tsc, build, Vitest (143/143), screenshots after/.
+9. Risco e como reverter: commit isolado [visual-only], reversível via git revert.
+```
+
+---
+
+## FASE 3 — Exceção: Tela de Sessão com Mesa Redonda (≤ 12) e Lista (> 12)
+
+```
+FICHA DE IMPACTO #5
+1. Ponto do projeto que será manipulado: frontend/src/components/features/attendance/AttendanceTableView.tsx (novo), AttendancePanel.tsx, AttendanceSessionView.tsx, AttendanceList.tsx, AttendanceStudentRow.tsx, e novo teste frontend/tests/design-refresh/AttendanceTableView.test.tsx.
+2. O que exatamente muda:
+   - Nova visualização em mesa redonda (vista de cima, palco aspect-square com posições percentuais, mesa central com 2 anéis concêntricos, N cadeiras <button> com encosto curvo SVG voltado para fora, navegação por setas, painel do aluno selecionado reutilizando os mesmos botões e modais de Papel, Tags e Presença).
+   - Alternância automática em AttendancePanel: ≤ 12 alunos → mesa; > 12 alunos → lista atual (AttendanceList) com aviso discreto "Mais de 12 alunos: exibindo em lista", preservando aluno selecionado nas transições 12→13→12.
+   - Polimento visual de AttendanceSessionView (modo foco desktop, chip retangular, tokens escuros) e AttendanceList/AttendanceStudentRow.
+3. Baseado em quê (evidência): before/session__desktop__12-students.png, before/session__mobile__6-students.png e análise completa em docs/design-audit/04-mesa-analise.md.
+4. Origem da mudança: Exceção mesa (Seção 7) | Nielsen H2/H7/H8 | Projeção em sala
+5. Zona: MESA (AttendanceTableView, AttendancePanel, AttendanceSessionView, teste novo) e VERDE (AttendanceList, AttendanceStudentRow)
+6. Isto é APENAS VISUAL? sim, exceto mesa (reaproveitando 100% dos hooks, dados, modais e handlers existentes)
+7. O que NÃO muda: useSessionRoster, useAttendance, useSessionRoles, AssignRoleModal, AttendanceStatusModal, StudentTagsModal, handler onEndSession, nenhum teste existente em tests/US*/.
+8. Como será verificado: novos testes RTL (12→mesa, 13→lista, 12→13→12 preserva seleção, mesmos handlers) + todos os 143 arquivos Vitest existentes + screenshots after/ com 6, 12, 13 e 20 alunos em 390 e 1440 px.
+9. Risco e como reverter: commit isolado [mesa], reversível via git revert.
+```

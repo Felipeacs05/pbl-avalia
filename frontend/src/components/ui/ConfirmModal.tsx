@@ -75,37 +75,37 @@ export function ConfirmModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl relative text-gray-800 flex flex-col gap-4"
+        className="bg-surface border border-outline w-full max-w-sm rounded-3xl p-6 shadow-2xl relative text-on-surface flex flex-col gap-4"
       >
         <button
           type="button"
           onClick={onClose}
           disabled={busy}
           aria-label="Fechar"
-          className="absolute top-5 right-5 text-gray-400 hover:text-gray-700 transition-colors p-1 rounded-full hover:bg-gray-100 disabled:opacity-50"
+          className="absolute top-3 right-3 min-w-11 min-h-11 flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors rounded-full hover:bg-surface-high disabled:opacity-50 cursor-pointer"
         >
           <X size={20} />
         </button>
 
-        <div className="flex items-center gap-3 pr-8">
+        <div className="flex items-center gap-3 pr-10">
           <div
             className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 ${
-              isDanger ? "bg-red-100 text-red-600" : "bg-[#EEEDF8] text-[#4354A0]"
+              isDanger ? "bg-danger-container text-on-danger-container" : "bg-primary-container text-on-primary-container"
             }`}
           >
             <AlertTriangle size={20} />
           </div>
-          <h2 id="confirm-modal-title" className="text-lg font-bold text-gray-900 leading-tight">
+          <h2 id="confirm-modal-title" className="text-lg font-bold text-on-surface leading-tight">
             {title}
           </h2>
         </div>
 
-        <div id={messageId} className="text-sm text-gray-600 leading-relaxed">
+        <div id={messageId} className="text-sm text-on-surface-variant leading-relaxed">
           {message}
         </div>
 
         {error && (
-          <p role="alert" className="text-xs font-semibold text-red-700 bg-red-50 border border-red-100 rounded-xl px-3 py-2">
+          <p role="alert" className="text-xs font-semibold text-on-danger-container bg-danger-container border border-danger/30 rounded-xl px-3 py-2">
             {error}
           </p>
         )}
@@ -117,7 +117,7 @@ export function ConfirmModal({
             onClick={onClose}
             disabled={busy}
             autoFocus={isDanger} // em ações perigosas, o foco começa em "Cancelar" (Enter não exclui por acidente)
-            className="py-3 rounded-2xl border border-gray-300 bg-white text-gray-700 font-bold text-sm hover:bg-gray-50 transition-colors disabled:opacity-60"
+            className="min-h-11 py-3 rounded-2xl border border-outline-strong bg-surface-high text-on-surface font-bold text-sm hover:bg-primary-container transition-colors disabled:opacity-60 cursor-pointer"
           >
             {cancelLabel}
           </button>
@@ -127,8 +127,8 @@ export function ConfirmModal({
             onClick={handleConfirm}
             disabled={busy}
             autoFocus={!isDanger}
-            className={`py-3 rounded-2xl text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 disabled:opacity-70 ${
-              isDanger ? "bg-red-600 hover:bg-red-700" : "bg-[#4354A0] hover:bg-[#384890]"
+            className={`min-h-11 py-3 rounded-2xl font-bold text-sm transition-all flex items-center justify-center gap-2 disabled:opacity-70 cursor-pointer ${
+              isDanger ? "bg-red-700 hover:bg-red-600 text-on-primary" : "bg-primary text-on-primary hover:brightness-110"
             }`}
           >
             {busy && <Loader2 size={16} className="animate-spin" />}

@@ -15,7 +15,7 @@ export function LoginButton({ text, onClick, type = 'submit', disabled }: LoginB
             type={type}
             onClick={onClick}
             disabled={disabled}
-            className="w-full min-h-11 min-w-11 bg-[#757DC3] hover:bg-[#636BAE] text-white py-3 rounded-xl font-semibold text-sm shadow-sm transition-colors flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
+            className="w-full min-h-11 min-w-11 bg-primary hover:brightness-110 text-on-primary py-3 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-70 disabled:cursor-not-allowed"
         >
             {text}
         </button>
