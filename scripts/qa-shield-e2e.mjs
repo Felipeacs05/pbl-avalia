@@ -603,42 +603,69 @@ async function run() {
     }
     check("T14", "Perfil N9 (Tema Claro persiste) + Persistência pós-restart do backend", themePersisted === "light" && survivedRestart, `theme=${themePersisted}, survived=${survivedRestart}`);
 
-    // T15: Zero erros de console, zero pageErrors e zero HTTP 4xx/5xx inesperados
-    check("T15", "ZERO erros de console, ZERO pageErrors (React/Hydration) e ZERO HTTP 4xx/5xx inesperados", report.consoleErrors.length === 0 && report.pageErrors.length === 0 && report.networkErrors.length === 0, `console=${report.consoleErrors.length}, page=${report.pageErrors.length}, net=${report.networkErrors.length}`);
+    // T15: Convite sem login (primeiro acesso) e com token expirado (401)
+    currentStep = "T15_UNAUTH_AND_EXPIRED_INVITE";
+    const guestCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const guestPage = await guestCtx.newPage();
+    const guestApis = [];
+    guestPage.on("response", (r) => { if (r.url().includes("/api/")) guestApis.push(r.status()); });
+    await guestPage.goto(`${BASE}/app/join/${roomCode}`, { waitUntil: "networkidle" });
+    await guestPage.waitForURL((u) => u.pathname === "/" && u.search.includes(`joinCode=${roomCode}`), { timeout: 10000 }).catch(() => {});
+    await guestPage.waitForTimeout(300);
+    const guestUrlOk = guestPage.url().includes(`/?joinCode=${roomCode}`);
+    const guestBannerOk = (await guestPage.locator("body").innerText()).includes(roomCode);
+    const guestNoApiLeak = guestApis.length === 0;
+
+    // Simula token expirado (401) abrindo link de convite
+    await guestPage.evaluate(() => localStorage.setItem("token", "expired.invalid.jwt"));
+    await guestPage.goto(`${BASE}/app/join/${roomCode}`, { waitUntil: "networkidle" });
+    await guestPage.waitForURL((u) => u.pathname === "/" && u.search.includes(`joinCode=${roomCode}`), { timeout: 10000 }).catch(() => {});
+    await guestPage.waitForTimeout(300);
+    const expiredRedirectOk = guestPage.url().includes(`/?joinCode=${roomCode}`);
+    const expiredTokenCleared = (await guestPage.evaluate(() => localStorage.getItem("token"))) === null;
+    await guestCtx.close();
+    check("T15", "Convite sem login e com JWT expirado (401) redirecionam para /?joinCode= sem criar usuário nulo", guestUrlOk && guestBannerOk && guestNoApiLeak && expiredRedirectOk && expiredTokenCleared, `unauthRedirect=${guestUrlOk}, banner=${guestBannerOk}, apiCalls=${guestApis.length}, expiredRedirect=${expiredRedirectOk}, cleared=${expiredTokenCleared}`);
+
+    // T16: Zero erros de console, zero pageErrors e zero HTTP 4xx/5xx inesperados
+    check("T16", "ZERO erros de console, ZERO pageErrors (React/Hydration) e ZERO HTTP 4xx/5xx inesperados", report.consoleErrors.length === 0 && report.pageErrors.length === 0 && report.networkErrors.length === 0, `console=${report.consoleErrors.length}, page=${report.pageErrors.length}, net=${report.networkErrors.length}`);
   } finally {
     fs.writeFileSync(path.join(OUT_DIR, "qa-shield-report.json"), JSON.stringify(report, null, 2));
     await browser.close();
     try {
-      const cleanupSql = `
-DO $$
-DECLARE
-  qa_user_ids uuid[];
-  qa_room_ids uuid[];
-  qa_prob_ids uuid[];
-  qa_sess_ids uuid[];
-BEGIN
-  SELECT array_agg(id) INTO qa_user_ids FROM users WHERE email LIKE 'qa.shield.%.${TS}@uefs.br';
-  SELECT array_agg(id) INTO qa_room_ids FROM rooms WHERE tutor_id = ANY(qa_user_ids);
-  SELECT array_agg(id) INTO qa_prob_ids FROM problems WHERE room_id = ANY(qa_room_ids);
-  SELECT array_agg(id) INTO qa_sess_ids FROM tutoring_sessions WHERE problem_id = ANY(qa_prob_ids);
-  DELETE FROM session_student_evaluations WHERE session_id = ANY(qa_sess_ids) OR student_id = ANY(qa_user_ids);
-  DELETE FROM assessments WHERE problem_id = ANY(qa_prob_ids) OR evaluator_id = ANY(qa_user_ids) OR target_id = ANY(qa_user_ids);
-  DELETE FROM feedbacks WHERE problem_id = ANY(qa_prob_ids) OR student_id = ANY(qa_user_ids) OR tutor_id = ANY(qa_user_ids);
-  DELETE FROM attendances WHERE session_id = ANY(qa_sess_ids) OR student_id = ANY(qa_user_ids);
-  DELETE FROM session_role_assignment WHERE session_id = ANY(qa_sess_ids) OR student_id = ANY(qa_user_ids);
-  DELETE FROM behavior_record WHERE session_id = ANY(qa_sess_ids) OR student_id = ANY(qa_user_ids);
-  DELETE FROM behavior_tag WHERE room_id = ANY(qa_room_ids);
-  DELETE FROM criteria WHERE performance_table_id IN (SELECT id FROM performance_tables WHERE room_id = ANY(qa_room_ids) OR problem_id = ANY(qa_prob_ids));
-  DELETE FROM performance_tables WHERE room_id = ANY(qa_room_ids) OR problem_id = ANY(qa_prob_ids);
-  DELETE FROM tutoring_sessions WHERE id = ANY(qa_sess_ids);
-  DELETE FROM group_member WHERE user_id = ANY(qa_user_ids);
-  DELETE FROM groups WHERE room_id = ANY(qa_room_ids);
-  DELETE FROM problems WHERE id = ANY(qa_prob_ids);
-  DELETE FROM room_members WHERE room_id = ANY(qa_room_ids) OR user_id = ANY(qa_user_ids);
-  DELETE FROM rooms WHERE id = ANY(qa_room_ids);
-  DELETE FROM email_verification_token WHERE user_id = ANY(qa_user_ids);
-  DELETE FROM users WHERE id = ANY(qa_user_ids);
-END $$;`;
+      const cleanupSql = [
+        "DO $$",
+        "DECLARE",
+        "  qa_user_ids uuid[];",
+        "  qa_room_ids uuid[];",
+        "  qa_prob_ids uuid[];",
+        "  qa_sess_ids uuid[];",
+        "  qa_sut_ids bigint[];",
+        "BEGIN",
+        `  SELECT array_agg(id) INTO qa_user_ids FROM users WHERE email LIKE 'qa.shield.%.${TS}@uefs.br';`,
+        "  SELECT array_agg(id) INTO qa_room_ids FROM rooms WHERE tutor_id = ANY(qa_user_ids);",
+        "  SELECT array_agg(id) INTO qa_prob_ids FROM problems WHERE room_id = ANY(qa_room_ids);",
+        "  SELECT array_agg(id) INTO qa_sess_ids FROM tutoring_sessions WHERE problem_id = ANY(qa_prob_ids);",
+        "  SELECT array_agg(single_usage_token_id) INTO qa_sut_ids FROM email_verification_token WHERE user_id = ANY(qa_user_ids);",
+        "  DELETE FROM session_student_evaluations WHERE session_id = ANY(qa_sess_ids) OR student_id = ANY(qa_user_ids);",
+        "  DELETE FROM assessments WHERE problem_id = ANY(qa_prob_ids) OR evaluator_id = ANY(qa_user_ids) OR target_id = ANY(qa_user_ids);",
+        "  DELETE FROM feedbacks WHERE problem_id = ANY(qa_prob_ids) OR student_id = ANY(qa_user_ids) OR tutor_id = ANY(qa_user_ids);",
+        "  DELETE FROM attendances WHERE session_id = ANY(qa_sess_ids) OR student_id = ANY(qa_user_ids);",
+        "  DELETE FROM session_role_assignment WHERE session_id = ANY(qa_sess_ids) OR student_id = ANY(qa_user_ids);",
+        "  DELETE FROM behavior_record WHERE session_id = ANY(qa_sess_ids) OR student_id = ANY(qa_user_ids);",
+        "  DELETE FROM behavior_tag WHERE room_id = ANY(qa_room_ids);",
+        "  DELETE FROM criteria WHERE performance_table_id IN (SELECT id FROM performance_tables WHERE room_id = ANY(qa_room_ids) OR problem_id = ANY(qa_prob_ids));",
+        "  DELETE FROM performance_tables WHERE room_id = ANY(qa_room_ids) OR problem_id = ANY(qa_prob_ids);",
+        "  DELETE FROM tutoring_sessions WHERE id = ANY(qa_sess_ids);",
+        "  DELETE FROM group_member WHERE user_id = ANY(qa_user_ids) OR group_id IN (SELECT id FROM groups WHERE room_id = ANY(qa_room_ids));",
+        "  DELETE FROM groups WHERE room_id = ANY(qa_room_ids);",
+        "  DELETE FROM problems WHERE id = ANY(qa_prob_ids);",
+        "  DELETE FROM room_members WHERE room_id = ANY(qa_room_ids) OR user_id = ANY(qa_user_ids);",
+        "  DELETE FROM rooms WHERE id = ANY(qa_room_ids);",
+        "  DELETE FROM email_verification_token WHERE user_id = ANY(qa_user_ids);",
+        "  DELETE FROM single_usage_token WHERE id = ANY(qa_sut_ids);",
+        "  DELETE FROM users WHERE id = ANY(qa_user_ids);",
+        "END $$;",
+      ].join("\n");
       execSync("docker exec -i avalia_postgres psql -U tfs_user -d tfs_test", { input: cleanupSql, stdio: "ignore" });
     } catch {}
   }

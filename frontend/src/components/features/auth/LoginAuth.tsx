@@ -2,7 +2,7 @@
 
 // src/components/features/auth/LoginAuth.tsx
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { LoginButton } from "@/components/ui/LoginButton";
 import { useAuth } from "@/hooks/useAuth";
 import Link from "next/link";
@@ -10,9 +10,23 @@ import Link from "next/link";
 export function LoginAuth() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [inviteCode, setInviteCode] = useState<string | null>(null);
 
   // Pega a função de login, o estado de carregando e o erro do Hook
   const { login, isLoading, error } = useAuth();
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const urlCode = new URLSearchParams(window.location.search).get('joinCode')?.trim().toUpperCase();
+    const storedCode = localStorage.getItem('pendingJoinCode')?.trim().toUpperCase();
+    const resolved = urlCode || storedCode || null;
+    if (urlCode) {
+      localStorage.setItem('pendingJoinCode', urlCode);
+    }
+    if (resolved) {
+      setInviteCode(resolved);
+    }
+  }, []);
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault(); // Impede a tela de recarregar
@@ -21,6 +35,12 @@ export function LoginAuth() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4 w-full max-w-sm lg:max-w-none lg:space-y-[18px]">
+      {inviteCode && (
+        <div role="status" className="p-3 text-xs font-medium text-on-surface bg-primary-container/60 rounded-xl border border-outline-strong">
+          Convite para a sala <strong className="text-accent">{inviteCode}</strong>. Faça login ou cadastre-se para entrar automaticamente.
+        </div>
+      )}
+
       {/* Exibe a mensagem de erro vermelha se a autenticação falhar */}
       {error && (
         <div role="alert" className="p-3 text-xs font-semibold text-on-danger-container bg-danger-container rounded-xl border border-danger/40">

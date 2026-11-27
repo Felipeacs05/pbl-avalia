@@ -57,6 +57,17 @@ export default function JoinByLinkPage() {
         const status = errObj.response?.status;
         const msg = errObj.response?.data?.message || "";
 
+        if (status === 401) {
+          // Sessão expirada ou token inválido: limpa o token antigo, preserva o código e manda para login/cadastro
+          if (typeof window !== "undefined") {
+            localStorage.removeItem("token");
+            localStorage.removeItem("user");
+            localStorage.setItem("pendingJoinCode", rawCode);
+          }
+          push(`/?joinCode=${rawCode}`);
+          return;
+        }
+
         if (status === 400 && msg.includes("Tutor não pode")) {
           // O próprio tutor abriu o link: redireciona para a aba do professor
           push("/teacher-rooms");
