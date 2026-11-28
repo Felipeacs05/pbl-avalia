@@ -138,6 +138,20 @@ public class CriteriaPresetController {
         }
 
         PerformanceTable saved = performanceTableRepository.save(table);
+        if (problem != null) {
+            boolean problemChanged = false;
+            if (!selfEnabled && Boolean.TRUE.equals(problem.getSelfAssessmentReleased())) {
+                problem.setSelfAssessmentReleased(false);
+                problemChanged = true;
+            }
+            if (!peerEnabled && Boolean.TRUE.equals(problem.getPeerAssessmentReleased())) {
+                problem.setPeerAssessmentReleased(false);
+                problemChanged = true;
+            }
+            if (problemChanged) {
+                problemRepository.save(problem);
+            }
+        }
         return ResponseEntity.ok(toPresetItems(saved));
     }
 

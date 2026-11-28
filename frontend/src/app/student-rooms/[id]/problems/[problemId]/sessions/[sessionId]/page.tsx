@@ -5,6 +5,7 @@ import React, { useState, useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { MessageSquare, UserCheck, Users } from "lucide-react";
 import { ProblemDetailsHeader } from "../../../../../../../components/features/problem-details/ProblemDetailsHeader";
+import { BottomTabBar } from "../../../../../../../components/features/navigation/BottomTabBar";
 import { SelfAssessmentGrade } from "../../../../../../../components/features/grade-adjustment/SelfAssessmentGrade";
 import { SessionQuickTagsCard } from "../../../../../../../components/features/feedback/SessionQuickTagsCard";
 import { StudentFeedbacksModal } from "../../../../../../../components/features/feedback/StudentFeedbacksModal";
@@ -137,17 +138,19 @@ export default function StudentSessionDashboardPage() {
 
   if (!hasAccess) {
     return isCheckingAccess ? (
-      <main className="w-full min-h-screen bg-bg flex items-center justify-center">
+      <main className="w-full min-h-screen bg-bg flex items-center justify-center lg:pl-[264px]">
         <p className="text-sm text-on-surface-variant">Carregando...</p>
+        <BottomTabBar activeTab="student" desktopOnly />
       </main>
     ) : null;
   }
 
   return (
-    <main className="w-full min-h-screen bg-bg font-sans relative flex flex-col">
+    <main className="w-full min-h-screen bg-bg font-sans relative flex flex-col lg:pl-[264px]">
       {/* Header responsivo igual ao fluxo do professor */}
       <ProblemDetailsHeader
         disciplineTag={disciplineTag}
+        desktopShell
         onBack={() =>
           router.push(`/student-rooms/${roomId}/problems/${problemId}`)
         }
@@ -329,6 +332,8 @@ export default function StudentSessionDashboardPage() {
           onSubmitted={setToastMessage}
         />
       )}
+
+      <BottomTabBar activeTab="student" desktopOnly />
     </main>
   );
 }

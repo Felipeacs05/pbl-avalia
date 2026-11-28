@@ -623,8 +623,15 @@ async function run() {
     await guestPage.waitForTimeout(300);
     const expiredRedirectOk = guestPage.url().includes(`/?joinCode=${roomCode}`);
     const expiredTokenCleared = (await guestPage.evaluate(() => localStorage.getItem("token"))) === null;
+    // Simula acesso direto a rota privada (/student-rooms/<id>) SEM login -> deve redirecionar para /
+    await guestPage.evaluate(() => { localStorage.removeItem("token"); localStorage.removeItem("user"); localStorage.removeItem("pendingJoinCode"); });
+    await guestPage.goto(`${BASE}/student-rooms/${roomId}`, { waitUntil: "networkidle" });
+    await guestPage.waitForURL((u) => u.pathname === "/", { timeout: 10000 }).catch(() => {});
+    await guestPage.waitForTimeout(300);
+    const privateRouteProtected = new URL(guestPage.url()).pathname === "/";
+
     await guestCtx.close();
-    check("T15", "Convite sem login e com JWT expirado (401) redirecionam para /?joinCode= sem criar usuário nulo", guestUrlOk && guestBannerOk && guestNoApiLeak && expiredRedirectOk && expiredTokenCleared, `unauthRedirect=${guestUrlOk}, banner=${guestBannerOk}, apiCalls=${guestApis.length}, expiredRedirect=${expiredRedirectOk}, cleared=${expiredTokenCleared}`);
+    check("T15", "Proteção total: convite sem login, JWT expirado (401) e acesso direto a rota privada redirecionam para /", guestUrlOk && guestBannerOk && guestNoApiLeak && expiredRedirectOk && expiredTokenCleared && privateRouteProtected, `unauthRedirect=${guestUrlOk}, banner=${guestBannerOk}, apiCalls=${guestApis.length}, expiredRedirect=${expiredRedirectOk}, cleared=${expiredTokenCleared}, privateRedirect=${privateRouteProtected}`);
 
     // T16: Zero erros de console, zero pageErrors e zero HTTP 4xx/5xx inesperados
     check("T16", "ZERO erros de console, ZERO pageErrors (React/Hydration) e ZERO HTTP 4xx/5xx inesperados", report.consoleErrors.length === 0 && report.pageErrors.length === 0 && report.networkErrors.length === 0, `console=${report.consoleErrors.length}, page=${report.pageErrors.length}, net=${report.networkErrors.length}`);

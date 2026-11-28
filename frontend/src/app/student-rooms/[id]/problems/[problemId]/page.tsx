@@ -4,6 +4,7 @@
 import React, { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { ProblemDetailsHeader } from "../../../../../components/features/problem-details/ProblemDetailsHeader";
+import { BottomTabBar } from "../../../../../components/features/navigation/BottomTabBar";
 import { BarChart3, UserCheck, Users } from "lucide-react";
 import { StudentSelfEvaluationModal } from "../../../../../components/features/evaluations/StudentSelfEvaluationModal";
 import { StudentPeerEvaluationModal } from "../../../../../components/features/evaluations/StudentPeerEvaluationModal";
@@ -58,17 +59,19 @@ export default function StudentProblemSessionsPage() {
 
   if (!hasAccess) {
     return isCheckingAccess ? (
-      <main className="w-full min-h-screen bg-bg flex items-center justify-center">
+      <main className="w-full min-h-screen bg-bg flex items-center justify-center lg:pl-[264px]">
         <p className="text-sm text-on-surface-variant">Carregando...</p>
+        <BottomTabBar activeTab="student" desktopOnly />
       </main>
     ) : null;
   }
 
   return (
-    <main className="w-full min-h-screen bg-bg font-sans relative flex flex-col">
+    <main className="w-full min-h-screen bg-bg font-sans relative flex flex-col lg:pl-[264px]">
       {/* Header responsivo igual ao professor */}
       <ProblemDetailsHeader
         disciplineTag={disciplineTag}
+        desktopShell
         onBack={() => router.push(`/student-rooms/${roomId}`)}
         onShare={() => {
           if (navigator.clipboard) {
@@ -231,6 +234,8 @@ export default function StudentProblemSessionsPage() {
           onSubmitted={setToastMessage}
         />
       )}
+
+      <BottomTabBar activeTab="student" desktopOnly />
     </main>
   );
 }

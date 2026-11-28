@@ -1,5 +1,7 @@
 // src/services/authFetch.ts
 import { redirectIfEmailNotVerified } from './emailNotVerified';
+import { IS_TEST } from './apiMode';
+import { isPublicAppRoute } from '@/components/ui/RouteAuthGuard';
 
 /**
  * Retorna os headers com Authorization: Bearer <token> injetado
@@ -26,6 +28,19 @@ export async function authFetch(input: RequestInfo | URL, init?: RequestInit): P
     ...init,
     headers,
   });
+  // 401 em rota privada: limpa sessão vencida/inexistente e redireciona para o login
+  if (
+    response.status === 401 &&
+    !IS_TEST &&
+    typeof window !== 'undefined' &&
+    !isPublicAppRoute(window.location.pathname)
+  ) {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+    window.location.href = '/';
+    return response;
+  }
   // 403 de e-mail não verificado (US22). Lê uma cópia: o corpo original continua para quem chamou
   if (response.status === 403) {
     const data = await response.clone().json().catch(() => null);
