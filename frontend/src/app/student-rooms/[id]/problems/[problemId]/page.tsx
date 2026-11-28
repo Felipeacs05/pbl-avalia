@@ -183,7 +183,7 @@ export default function StudentProblemSessionsPage() {
         </div>
 
         {/* Coluna Direita: Sessões realizadas */}
-        <div className="w-1/2 overflow-y-auto max-h-[calc(100vh-8rem)] space-y-4">
+        <div className="w-1/2 min-w-0 space-y-4">
           <h2 className="text-lg font-bold text-on-surface tracking-tight">
             Sessões realizadas
           </h2>
@@ -196,7 +196,7 @@ export default function StudentProblemSessionsPage() {
               key={session.id}
               type="button"
               onClick={() => handleOpenSession(session.id)}
-              className={`w-full text-left relative bg-gradient-to-br ${session.gradient} text-white rounded-2xl p-5 shadow-md overflow-hidden transition-all hover:shadow-lg hover:scale-[1.01] active:scale-[0.99] cursor-pointer group`}
+              className={`w-full text-left relative bg-gradient-to-br ${session.gradient} text-white rounded-2xl p-5 shadow-md overflow-hidden transition-all hover:shadow-lg hover:-translate-y-0.5 active:scale-[0.99] cursor-pointer group`}
             >
               <div className="absolute top-0 right-0 w-24 h-24 bg-white/5 rounded-full -translate-y-8 translate-x-8 group-hover:bg-white/10 transition-colors" />
               <p className="text-4xl font-bold tracking-tight text-center mb-3 drop-shadow-sm">
