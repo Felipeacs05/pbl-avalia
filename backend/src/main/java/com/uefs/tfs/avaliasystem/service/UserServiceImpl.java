@@ -12,8 +12,10 @@ import com.uefs.tfs.avaliasystem.exception.UserNotFoundException;
 import com.uefs.tfs.avaliasystem.model.User;
 import com.uefs.tfs.avaliasystem.repository.UserRepository;
 import jakarta.mail.MessagingException;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.mail.MailException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -30,6 +32,7 @@ import java.nio.file.StandardCopyOption;
 import java.util.Set;
 import java.util.UUID;
 
+@Slf4j
 @Service
 public class UserServiceImpl implements UserService {
 
@@ -121,7 +124,11 @@ public class UserServiceImpl implements UserService {
 
         User savedUser = userRepository.save(user);
 
-        emailVerificationService.requestEmailVerification(savedUser);
+        try {
+            emailVerificationService.requestEmailVerification(savedUser);
+        } catch (MessagingException | MailException ex) {
+            log.error("Falha ao enviar e-mail de verificação após cadastro do usuário {}: {}", savedUser.getEmail(), ex.getMessage());
+        }
 
         return savedUser;
     }

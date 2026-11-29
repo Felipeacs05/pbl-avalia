@@ -11,10 +11,26 @@ export const api = axios.create({
   },
 });
 
-// Interceptor para injetar o token JWT em todas as requisições
+const PUBLIC_AUTH_PATHS = [
+  '/auth/login',
+  '/auth/register',
+  '/auth/password/recover',
+  '/auth/password/reset',
+  '/auth/email/verify',
+  '/auth/email/resend',
+  '/auth/verify-email',
+  '/auth/resend-verification',
+];
+
+function isPublicAuthEndpoint(url?: string): boolean {
+  if (!url) return false;
+  return PUBLIC_AUTH_PATHS.some((path) => url.includes(path));
+}
+
+// Interceptor para injetar o token JWT apenas em requisições autenticadas
 api.interceptors.request.use(
   (config) => {
-    if (typeof window !== 'undefined') {
+    if (typeof window !== 'undefined' && !isPublicAuthEndpoint(config.url)) {
       const token = localStorage.getItem('token');
       if (token && config.headers) {
         config.headers.Authorization = `Bearer ${token}`;
