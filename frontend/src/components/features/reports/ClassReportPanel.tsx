@@ -15,8 +15,8 @@ export function ClassReportPanel({ roomId }: { roomId: string }) {
     <section className="w-full flex flex-col gap-5">
       {canShowReport && (
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">Relatório final</p>
-          <h2 className="text-xl font-bold text-gray-900">{report.roomName}</h2>
+          <p className="text-xs font-semibold uppercase tracking-wide text-on-surface-variant">Relatório final</p>
+          <h2 className="text-xl font-bold text-on-surface">{report.roomName}</h2>
         </div>
       )}
 

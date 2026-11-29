@@ -1,11 +1,14 @@
 // src/components/features/attendance/StudentTagsModal.tsx
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { X, MapPin, Plus, Tag as TagIcon } from "lucide-react";
+import { authFetch } from "../../../services/authFetch";
+import { IS_TEST, USE_REAL_API } from "../../../services/apiMode";
 
 interface StudentTagsModalProps {
   isOpen: boolean;
+  roomId?: string;
   studentName: string;
   initialTags?: string[];
   onClose: () => void;
@@ -13,16 +16,19 @@ interface StudentTagsModalProps {
 }
 
 const DEFAULT_SUGGESTIONS = [
+  "Uso de celular/notebook fora de contexto",
+  "Atraso",
+  "Não participação",
   "Participativo",
   "Boa argumentação",
-  "Pontual",
-  "Dúvida em conceito",
   "Liderança colaborativa",
+  "Pontual",
   "Comunicação clara",
 ] as const;
 
 export function StudentTagsModal({
   isOpen,
+  roomId,
   studentName,
   initialTags = [],
   onClose,
@@ -30,14 +36,56 @@ export function StudentTagsModal({
 }: StudentTagsModalProps) {
   const [tags, setTags] = useState<string[]>(initialTags);
   const [inputValue, setInputValue] = useState("");
+  const [customSuggestions, setCustomSuggestions] = useState<string[]>([]);
+
+  useEffect(() => {
+    setTags(initialTags);
+  }, [initialTags, isOpen]);
+
+  useEffect(() => {
+    if (!isOpen || !roomId || !USE_REAL_API || IS_TEST) return;
+    let active = true;
+    authFetch(`/api/v1/rooms/${roomId}/behavior-tags`, { method: "GET" })
+      .then((res) => (res.ok ? (res.json() as Promise<Array<{ name?: string }>>) : []))
+      .then((items) => {
+        if (!active || !Array.isArray(items)) return;
+        const names = items
+          .map((item) => item?.name?.trim())
+          .filter((name): name is string => Boolean(name));
+        setCustomSuggestions(names);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [isOpen, roomId]);
 
   if (!isOpen) return null;
 
-  const handleAddTag = (tagToAdd: string) => {
+  const allSuggestions = Array.from(
+    new Map(
+      [...DEFAULT_SUGGESTIONS, ...customSuggestions].map((s) => [s.toLowerCase(), s])
+    ).values()
+  );
+
+  const handleAddTag = (tagToAdd: string, persistCustom = false) => {
     const trimmed = tagToAdd.trim();
     if (!trimmed) return;
     if (!tags.some((t) => t.toLowerCase() === trimmed.toLowerCase())) {
       setTags([...tags, trimmed]);
+    }
+    if (
+      persistCustom &&
+      !allSuggestions.some((s) => s.toLowerCase() === trimmed.toLowerCase())
+    ) {
+      setCustomSuggestions((prev) => [...prev, trimmed]);
+      if (roomId && USE_REAL_API && !IS_TEST) {
+        authFetch(`/api/v1/rooms/${roomId}/behavior-tags`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: trimmed }),
+        }).catch(() => {});
+      }
     }
     setInputValue("");
   };
@@ -49,7 +97,7 @@ export function StudentTagsModal({
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
       e.preventDefault();
-      handleAddTag(inputValue);
+      handleAddTag(inputValue, true);
     }
   };
 
@@ -65,51 +113,51 @@ export function StudentTagsModal({
       aria-labelledby="student-tags-title"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200"
     >
-      <div className="bg-white w-full max-w-md rounded-3xl p-6 shadow-2xl relative text-gray-800">
+      <div className="bg-surface border border-outline w-full max-w-md rounded-3xl p-6 shadow-2xl relative text-on-surface max-h-[90vh] overflow-y-auto">
         <button
           onClick={onClose}
           type="button"
           aria-label="Fechar modal de tags"
-          className="absolute top-5 right-5 text-gray-400 hover:text-gray-700 transition-colors p-1 rounded-full hover:bg-gray-100"
+          className="absolute top-3 right-3 min-w-11 min-h-11 flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors rounded-full hover:bg-surface-high cursor-pointer"
         >
           <X size={20} />
         </button>
 
-        <div className="flex items-center gap-3 mb-2">
-          <div className="w-10 h-10 rounded-2xl bg-[#EEEDF8] text-[#4354A0] flex items-center justify-center shrink-0">
+        <div className="flex items-center gap-3 mb-2 pr-10">
+          <div className="w-10 h-10 rounded-2xl bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
             <MapPin size={22} />
           </div>
           <div>
-            <h2 id="student-tags-title" className="text-xl font-bold text-gray-900 leading-tight">
+            <h2 id="student-tags-title" className="text-xl font-bold text-on-surface leading-tight">
               Tags de Observação
             </h2>
-            <p className="text-xs text-gray-500 font-medium">
-              Anotações formativas para <strong className="text-gray-700">{studentName}</strong>
+            <p className="text-xs text-on-surface-variant font-medium">
+              Anotações formativas para <strong className="text-on-surface">{studentName}</strong>
             </p>
           </div>
         </div>
 
-        <p className="text-xs text-gray-500 mb-4 mt-2">
-          Insira marcadores pedagógicos para registrar o comportamento e desempenho nesta sessão:
+        <p className="text-xs text-on-surface-variant mb-4 mt-2">
+          Insira marcadores pedagógicos ou observações rápidas de comportamento e participação:
         </p>
 
         {/* Input para nova tag */}
         <div className="flex items-center gap-2 mb-4">
           <div className="relative flex-1">
-            <TagIcon size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+            <TagIcon size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" />
             <input
               type="text"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               onKeyDown={handleKeyDown}
-              placeholder="Digitar nova tag..."
-              className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-gray-300 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#4354A0]"
+              placeholder="Nova marcação ou observação..."
+              className="w-full min-h-11 pl-9 pr-3 py-2.5 rounded-xl border border-outline-strong bg-surface-high text-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-accent"
             />
           </div>
           <button
             type="button"
-            onClick={() => handleAddTag(inputValue)}
-            className="py-2.5 px-3.5 bg-[#4354A0] hover:bg-[#354382] text-white rounded-xl text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer"
+            onClick={() => handleAddTag(inputValue, true)}
+            className="min-h-11 py-2.5 px-3.5 bg-primary hover:brightness-110 text-on-primary rounded-2xl text-xs font-semibold flex items-center gap-1 transition-all cursor-pointer"
           >
             <Plus size={16} />
             <span>Adicionar</span>
@@ -118,11 +166,11 @@ export function StudentTagsModal({
 
         {/* Tags Atuais do Aluno */}
         <div className="mb-4">
-          <span className="text-xs font-semibold text-gray-600 mb-2 block">
+          <span className="text-xs font-semibold text-on-surface-variant mb-2 block">
             Tags aplicadas ({tags.length}):
           </span>
           {tags.length === 0 ? (
-            <p className="text-xs text-gray-400 italic py-2">
+            <p className="text-xs text-on-surface-variant italic py-2">
               Nenhuma tag adicionada ainda.
             </p>
           ) : (
@@ -130,14 +178,14 @@ export function StudentTagsModal({
               {tags.map((tag, idx) => (
                 <span
                   key={idx}
-                  className="inline-flex items-center gap-1.5 bg-[#EEEDF8] text-[#2E3A70] text-xs font-semibold px-3 py-1.5 rounded-full"
+                  className="inline-flex items-center gap-1.5 bg-primary-container text-on-primary-container text-xs font-semibold px-3 py-1.5 rounded-xl"
                 >
                   #{tag}
                   <button
                     type="button"
                     onClick={() => handleRemoveTag(idx)}
                     aria-label={`Remover tag ${tag}`}
-                    className="hover:text-red-500 transition-colors cursor-pointer"
+                    className="hover:text-danger transition-colors cursor-pointer"
                   >
                     <X size={13} />
                   </button>
@@ -148,23 +196,23 @@ export function StudentTagsModal({
         </div>
 
         {/* Sugestões Rápidas */}
-        <div className="mb-6 pt-3 border-t border-gray-100">
-          <span className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider mb-2 block">
-            Sugestões rápidas:
+        <div className="mb-6 pt-3 border-t border-outline">
+          <span className="text-xs font-semibold text-on-surface-variant uppercase tracking-wider mb-2 block">
+            Marcações rápidas da sala:
           </span>
-          <div className="flex flex-wrap gap-1.5">
-            {DEFAULT_SUGGESTIONS.map((suggestion) => {
+          <div className="flex flex-wrap gap-2">
+            {allSuggestions.map((suggestion) => {
               const alreadyHas = tags.some((t) => t.toLowerCase() === suggestion.toLowerCase());
               return (
                 <button
                   key={suggestion}
                   type="button"
                   disabled={alreadyHas}
-                  onClick={() => handleAddTag(suggestion)}
-                  className={`text-[11px] px-2.5 py-1 rounded-lg border transition-all cursor-pointer ${
+                  onClick={() => handleAddTag(suggestion, false)}
+                  className={`min-h-9 text-xs px-3 py-1.5 rounded-xl border transition-all cursor-pointer ${
                     alreadyHas
-                      ? "border-gray-200 text-gray-400 bg-gray-50 opacity-60 cursor-not-allowed"
-                      : "border-gray-300 text-gray-700 hover:border-[#4354A0] hover:bg-[#EEEDF8]/40"
+                      ? "border-outline text-on-surface-variant bg-surface-high opacity-50 cursor-not-allowed"
+                      : "border-outline-strong text-on-surface bg-surface-high hover:border-accent hover:bg-primary-container hover:text-on-primary-container"
                   }`}
                 >
                   +{suggestion}
@@ -179,14 +227,14 @@ export function StudentTagsModal({
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 py-3 px-4 rounded-xl border border-gray-300 text-gray-700 hover:bg-gray-100 font-semibold text-sm transition-colors cursor-pointer text-center"
+            className="flex-1 min-h-11 py-3 px-4 rounded-2xl border border-outline-strong bg-surface-high text-on-surface hover:bg-primary-container font-semibold text-sm transition-colors cursor-pointer text-center"
           >
             Cancelar
           </button>
           <button
             type="button"
             onClick={handleSave}
-            className="flex-1 py-3 px-4 rounded-xl bg-[#4354A0] hover:bg-[#354382] text-white font-semibold text-sm shadow-sm transition-colors cursor-pointer text-center"
+            className="flex-1 min-h-11 py-3 px-4 rounded-2xl bg-primary hover:brightness-110 text-on-primary font-semibold text-sm shadow-sm transition-all cursor-pointer text-center"
           >
             Salvar Tags
           </button>

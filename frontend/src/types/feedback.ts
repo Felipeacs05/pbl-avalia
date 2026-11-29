@@ -34,6 +34,7 @@ export interface StudentFeedback {
   grade: number;
   text: string;
   createdAt: string;
+  targetType?: FeedbackTargetType;
 }
 
 export interface StudentFeedbackPageResponse {

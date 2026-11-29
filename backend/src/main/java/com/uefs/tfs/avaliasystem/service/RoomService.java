@@ -121,7 +121,8 @@ public class RoomService {
 
         if (entityManager != null) {
             try {
-                // 1. Filhos de sessões tutoriais (cargos, presenças, registros de comportamento e feedbacks)
+                // 1. Filhos de sessões tutoriais (cargos, presenças, avaliações, registros de comportamento e feedbacks)
+                entityManager.createNativeQuery("DELETE FROM session_student_evaluations WHERE session_id IN (SELECT ts.id FROM tutoring_sessions ts JOIN problems p ON ts.problem_id = p.id WHERE p.room_id = :roomId)").setParameter("roomId", roomId).executeUpdate();
                 entityManager.createNativeQuery("DELETE FROM session_role_assignment WHERE session_id IN (SELECT ts.id FROM tutoring_sessions ts JOIN problems p ON ts.problem_id = p.id WHERE p.room_id = :roomId)").setParameter("roomId", roomId).executeUpdate();
                 entityManager.createNativeQuery("DELETE FROM attendances WHERE session_id IN (SELECT ts.id FROM tutoring_sessions ts JOIN problems p ON ts.problem_id = p.id WHERE p.room_id = :roomId)").setParameter("roomId", roomId).executeUpdate();
                 entityManager.createNativeQuery("DELETE FROM behavior_record WHERE session_id IN (SELECT ts.id FROM tutoring_sessions ts JOIN problems p ON ts.problem_id = p.id WHERE p.room_id = :roomId)").setParameter("roomId", roomId).executeUpdate();
@@ -211,7 +212,8 @@ public class RoomService {
         members.add(new RoomMemberResponse(
                 tutor.getId(),
                 tutor.getName(),
-                Role.TUTOR
+                Role.TUTOR,
+                tutor.getProfilePictureUrl()
         ));
 
         roomMemberRepository.findAllByRoomIdAndActiveTrueOrderByUserNameAsc(roomId).stream()
@@ -219,7 +221,8 @@ public class RoomService {
                 .map(member -> new RoomMemberResponse(
                         member.getUser().getId(),
                         member.getUser().getName(),
-                        member.getRole()
+                        member.getRole(),
+                        member.getUser().getProfilePictureUrl()
                 ))
                 .forEach(members::add);
 
@@ -254,7 +257,6 @@ public class RoomService {
     public void leaveRoom(UUID roomId, UUID studentId) {
         Room room = roomRepository.findById(roomId)
                 .orElseThrow(() -> new ResourceNotFoundException("Sala não encontrada"));
-
         if (room.getTutor() != null && room.getTutor().getId().equals(studentId)) {
             throw new IllegalArgumentException("Tutor não pode sair da própria sala");
         }
@@ -275,13 +277,20 @@ public class RoomService {
         member.setUnlinkedAt(now);
         roomMemberRepository.save(member);
 
-        Notification notification = new Notification();
-        notification.setRecipient(room.getTutor());
-        notification.setRoom(room);
-        notification.setStudent(member.getUser());
-        notification.setType(NotificationType.STUDENT_LEFT);
-        notification.setCreatedAt(now);
-        notificationRepository.save(notification);
+        if (groupMemberRepository != null) {
+            groupMemberRepository.findByGroupRoomIdAndUserId(roomId, studentId)
+                    .ifPresent(groupMemberRepository::delete);
+        }
+
+        if (notificationRepository != null) {
+            Notification notification = new Notification();
+            notification.setRecipient(room.getTutor());
+            notification.setRoom(room);
+            notification.setStudent(member.getUser());
+            notification.setType(NotificationType.STUDENT_LEFT);
+            notification.setCreatedAt(now);
+            notificationRepository.save(notification);
+        }
     }
 
     @Transactional(readOnly = true)

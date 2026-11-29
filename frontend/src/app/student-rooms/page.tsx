@@ -1,9 +1,8 @@
 "use client";
 
-import React, { Suspense, useCallback, useState } from "react";
+import React, { Suspense, useCallback, useRef, useState } from "react";
 import { useRooms } from "../../hooks/useRooms";
 import { BottomTabBar } from "../../components/features/navigation/BottomTabBar";
-import { RoomsHeader } from "../../components/features/rooms/RoomsHeader";
 import { StudentRoomCard } from "../../components/features/rooms-student/StudentRoomCard";
 import { useRouter, useSearchParams } from "next/navigation";
 import { EnterRoomModal } from "../../components/features/rooms-student/EnterRoomModal";
@@ -32,9 +31,12 @@ function StudentContent() {
   const [attemptedCode, setAttemptedCode] = useState("");
   const [blockMessage, setBlockMessage] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const isJoiningRef = useRef(false);
   const clearToast = useCallback(() => setToastMessage(null), []);
 
   const handleConfirmCode = async (code: string) => {
+    if (isJoiningRef.current) return;
+    isJoiningRef.current = true;
     setBlockMessage(null);
     setToastMessage(null);
     try {
@@ -89,20 +91,24 @@ function StudentContent() {
       } else {
         console.error("Erro ao entrar na sala:", error);
       }
+    } finally {
+      isJoiningRef.current = false;
     }
   };
 
   return (
-    <main className="w-full min-h-screen bg-[#F8F9FA] font-sans relative flex flex-col">
-      <div className="flex-1 px-5 pt-12 pb-36 overflow-y-auto">
-        <RoomsHeader />
+    <main className="w-full min-h-screen bg-bg text-on-surface font-sans relative flex flex-col lg:pl-[264px]">
+      <div className="flex-1 px-5 sm:px-8 pt-10 pb-36 lg:px-10 lg:py-8 overflow-y-auto w-full max-w-6xl lg:max-w-[1200px] mx-auto">
+        <h1 className="text-2xl sm:text-3xl lg:text-[32px] lg:leading-[48px] font-bold text-center lg:text-left text-on-surface mb-8 lg:mb-7 tracking-tight lg:pr-52">
+          Avalia - Suas Salas
+        </h1>
 
         {isLoading ? (
-          <p className="mt-10 text-center text-sm text-gray-500 animate-pulse">
+          <p className="mt-10 text-center text-sm text-on-surface-variant animate-pulse">
             Carregando salas...
           </p>
         ) : (
-          <div className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[repeat(auto-fill,minmax(320px,1fr))] gap-5 lg:gap-6">
             {rooms.map((room, index) => (
               <StudentRoomCard
                 key={room.id}
@@ -128,9 +134,9 @@ function StudentContent() {
       )}
 
       {isErrorModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 animate-in fade-in duration-200">
-          <div className="w-full max-w-xs bg-white rounded-2xl p-6 text-center shadow-xl border border-gray-100 flex flex-col items-center">
-            <div className="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center mb-3">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-in fade-in duration-200">
+          <div className="w-full max-w-xs bg-surface rounded-3xl p-6 text-center shadow-2xl border border-outline flex flex-col items-center">
+            <div className="w-12 h-12 rounded-full bg-danger-container text-on-danger-container flex items-center justify-center mb-3">
               <svg
                 className="w-6 h-6 stroke-2"
                 fill="none"
@@ -145,14 +151,14 @@ function StudentContent() {
               </svg>
             </div>
 
-            <h3 className="text-base font-bold text-gray-900 mb-1">
+            <h3 className="text-base font-bold text-on-surface mb-1">
               {blockMessage ? "Muitas tentativas" : "Código errado"}
             </h3>
-            <p className="text-xs text-gray-500 mb-5 leading-relaxed">
+            <p className="text-xs text-on-surface-variant mb-5 leading-relaxed">
               {blockMessage ?? (
                 <>
                   O código{" "}
-                  <span className="font-semibold text-gray-700">
+                  <span className="font-semibold text-on-surface">
                     “{attemptedCode}”
                   </span>{" "}
                   não corresponde a nenhuma sala ativa. Verifique com seu
@@ -165,7 +171,7 @@ function StudentContent() {
               <button
                 type="button"
                 onClick={() => setIsErrorModalOpen(false)}
-                className="flex-1 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
+                className="flex-1 min-h-11 py-2 text-xs font-semibold text-on-surface bg-surface-high border border-outline-strong hover:bg-primary-container rounded-2xl transition-colors cursor-pointer"
               >
                 {blockMessage ? "Entendi" : "Fechar"}
               </button>
@@ -176,7 +182,7 @@ function StudentContent() {
                     setIsErrorModalOpen(false);
                     setIsModalOpen(true);
                   }}
-                  className="flex-1 py-2 text-xs font-semibold text-white bg-[#182860] hover:bg-[#121e48] rounded-lg transition-colors"
+                  className="flex-1 min-h-11 py-2 text-xs font-semibold text-on-primary bg-primary hover:brightness-110 rounded-2xl transition-all cursor-pointer"
                 >
                   Tentar de novo
                 </button>

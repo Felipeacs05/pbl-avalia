@@ -1,5 +1,6 @@
 package com.uefs.tfs.avaliasystem.security;
 
+import com.uefs.tfs.avaliasystem.exception.EmailNotVerifiedException;
 import com.uefs.tfs.avaliasystem.model.User;
 import com.uefs.tfs.avaliasystem.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -22,10 +23,9 @@ public class EmailVerificationSecurity {
         if (userOptional.isEmpty()) {
             return false;
         }
-        System.out.println("ASDAADDSA USUARIO VERIFICADO:" + userOptional.get().getEmail());
-
-        System.out.println("ASDAADDSA USUARIO VERIFICADO:" + userOptional.get().isEmailVerified());
-        return userOptional.get().isEmailVerified();
-
+        if (!userOptional.get().isEmailVerified()) {
+            throw new EmailNotVerifiedException("E-mail não verificado. Confirme seu e-mail para continuar.");
+        }
+        return true;
     }
 }

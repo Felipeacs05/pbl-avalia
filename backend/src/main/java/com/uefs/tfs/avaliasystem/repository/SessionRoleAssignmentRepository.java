@@ -20,6 +20,8 @@ public interface SessionRoleAssignmentRepository extends JpaRepository<SessionRo
 
     Optional<SessionRoleAssignment> findBySessionIdAndStudentId(UUID sessionId, UUID studentId);
 
+    Optional<SessionRoleAssignment> findBySessionIdAndRole(UUID sessionId, SessionRole role);
+
     @Query("""
             SELECT a FROM SessionRoleAssignment a
             JOIN FETCH a.session s

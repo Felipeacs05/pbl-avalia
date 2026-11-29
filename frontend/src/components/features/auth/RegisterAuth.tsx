@@ -35,9 +35,9 @@ export function RegisterAuth() {
         />
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4 w-full max-w-sm">
+        <form onSubmit={handleSubmit} className="space-y-4 w-full max-w-sm lg:max-w-none lg:space-y-[18px]">
         <div>
-            <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">Nome Completo</label>
+            <label htmlFor="name" className="block text-sm font-medium lg:font-semibold text-on-surface mb-1 lg:mb-1.5">Nome Completo</label>
             <input
             id="name"
             type="text"
@@ -46,12 +46,12 @@ export function RegisterAuth() {
             required
             placeholder="Ex: João da Silva"
             disabled={loading}
-            className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#757DC3] disabled:opacity-60 placeholder-gray-400 text-gray-900"
+            className="w-full p-3 lg:h-12 lg:min-h-12 lg:px-3.5 lg:py-0 border border-outline-strong lg:bg-bg rounded-xl focus:outline-none focus:ring-2 focus:ring-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60 placeholder:text-on-surface-variant text-on-surface lg:text-[15px]"
             />
         </div>
 
         <div>
-            <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">E-mail</label>
+            <label htmlFor="email" className="block text-sm font-medium lg:font-semibold text-on-surface mb-1 lg:mb-1.5">E-mail</label>
             <input
             id="email"
             type="email"
@@ -60,13 +60,13 @@ export function RegisterAuth() {
             required
             placeholder="seu@email.com"
             disabled={loading}
-            className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#757DC3] disabled:opacity-60 placeholder-gray-400 text-gray-900"
+            className="w-full p-3 lg:h-12 lg:min-h-12 lg:px-3.5 lg:py-0 border border-outline-strong lg:bg-bg rounded-xl focus:outline-none focus:ring-2 focus:ring-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60 placeholder:text-on-surface-variant text-on-surface lg:text-[15px]"
             />
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3 lg:gap-4">
             <div>
-            <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">Senha</label>
+            <label htmlFor="password" className="block text-sm font-medium lg:font-semibold text-on-surface mb-1 lg:mb-1.5">Senha</label>
             <input
                 id="password"
                 type="password"
@@ -75,11 +75,11 @@ export function RegisterAuth() {
                 required
                 placeholder="••••••••"
                 disabled={loading}
-                className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#757DC3] disabled:opacity-60 placeholder-gray-400 text-gray-900"
+                className="w-full p-3 lg:h-12 lg:min-h-12 lg:px-3.5 lg:py-0 border border-outline-strong lg:bg-bg rounded-xl focus:outline-none focus:ring-2 focus:ring-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60 placeholder:text-on-surface-variant text-on-surface lg:text-[15px]"
             />
             </div>
             <div>
-            <label htmlFor="confirm-password" className="block text-sm font-medium text-gray-700 mb-1">Confirme sua senha</label>
+            <label htmlFor="confirm-password" className="block text-sm font-medium lg:font-semibold text-on-surface mb-1 lg:mb-1.5">Confirme sua senha</label>
             <input
                 id="confirm-password"
                 type="password"
@@ -88,15 +88,15 @@ export function RegisterAuth() {
                 required
                 placeholder="••••••••"
                 disabled={loading}
-                className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#757DC3] disabled:opacity-60 placeholder-gray-400 text-gray-900"
+                className="w-full p-3 lg:h-12 lg:min-h-12 lg:px-3.5 lg:py-0 border border-outline-strong lg:bg-bg rounded-xl focus:outline-none focus:ring-2 focus:ring-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60 placeholder:text-on-surface-variant text-on-surface lg:text-[15px]"
             />
             </div>
         </div>
 
         <div>
             {/* [OPCIONAL] Indicação sutil de que o campo não é obrigatório (Estética e design minimalista) */}
-            <label htmlFor="image" className="block text-sm font-medium text-gray-700 mb-1">
-                Foto de Perfil <span className="text-xs font-normal text-gray-400">(Opcional)</span>
+            <label htmlFor="image" className="block text-sm font-medium lg:font-semibold text-on-surface mb-1 lg:mb-1.5">
+                Foto de Perfil <span className="text-xs font-normal text-on-surface-variant">(Opcional)</span>
             </label>
             {/* [OPCIONAL] Atributo nativo `required` removido: o navegador não bloqueia mais o envio com "Selecione um arquivo." */}
             <input
@@ -105,10 +105,10 @@ export function RegisterAuth() {
             accept="image/png, image/jpeg, image/jpg"
             onChange={handleImageChange}
             disabled={loading}
-            className="w-full text-sm text-gray-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-[#CDD3EE] file:text-[#182860] hover:file:bg-[#b5beeb] transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+            className="w-full text-sm text-on-surface-variant file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-primary-container file:text-accent hover:file:bg-primary lg:file:rounded-full lg:file:px-5 lg:file:h-12 lg:file:py-0 lg:file:text-on-primary-container lg:hover:file:bg-primary-container lg:hover:file:brightness-110 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60 disabled:cursor-not-allowed"
             />
             {image && (
-            <p className="text-[11px] text-green-600 mt-2 font-semibold ml-1">
+            <p className="text-[11px] text-success mt-2 font-semibold ml-1">
                 ✓ Imagem selecionada com sucesso
             </p>
             )}
@@ -117,15 +117,15 @@ export function RegisterAuth() {
         <button
             type="submit"
             disabled={loading}
-            className="w-full min-h-11 min-w-11 bg-[#757DC3] hover:bg-[#636BAE] text-white py-3 rounded-xl font-semibold text-sm shadow-sm transition-colors flex items-center justify-center disabled:opacity-70 disabled:cursor-not-allowed mt-4"
+            className="w-full min-h-11 min-w-11 lg:h-12 lg:min-h-12 bg-primary hover:bg-primary-hover text-on-primary py-3 lg:py-0 lg:px-6 rounded-xl lg:rounded-full font-semibold text-sm lg:text-[15px] shadow-sm transition-colors flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-70 disabled:cursor-not-allowed mt-4"
         >
             {loading ? "Criando conta..." : "Cadastrar"}
         </button>
 
         <div className="text-center pt-2">
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-on-surface-variant">
             Já tem uma conta?{" "}
-            <Link href="/" className="font-semibold text-[#182860] hover:text-[#757DC3] hover:underline transition-colors">
+            <Link href="/" className="font-semibold lg:font-bold text-accent hover:text-accent hover:underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded">
                 Faça login
             </Link>
             </p>

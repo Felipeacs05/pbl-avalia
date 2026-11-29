@@ -32,34 +32,34 @@ export function VerifyEmailForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4 w-full max-w-sm">
-      <p className="text-sm text-gray-600 text-center">
-        Enviamos um código de verificação para <strong className="text-gray-800">{email}</strong>.
+      <p className="text-sm text-on-surface-variant text-center">
+        Enviamos um código de verificação para <strong className="text-on-surface">{email}</strong>.
         Digite-o abaixo para confirmar sua conta.
       </p>
 
       {error && (
-        <div role="alert" className="p-3 text-xs text-red-600 bg-red-100 rounded-lg border border-red-200">
+        <div role="alert" className="p-3 text-xs text-danger bg-danger-container rounded-lg border border-danger/40">
           {error}
         </div>
       )}
       {successMessage && (
-        <div role="status" className="p-3 text-sm text-green-800 bg-green-50 rounded-lg border border-green-200">
+        <div role="status" className="p-3 text-sm text-on-success-container bg-success-container rounded-lg border border-success/40">
           {successMessage}
         </div>
       )}
 
       <div>
-        <label htmlFor="verification-code" className="block text-sm font-medium text-gray-700 mb-1">Código de verificação</label>
+        <label htmlFor="verification-code" className="block text-sm font-medium text-on-surface mb-1">Código de verificação</label>
         <input
           id="verification-code"
           type="text"
-          inputMode="numeric"
+          inputMode="text"
           autoComplete="one-time-code"
           value={code}
           onChange={(e) => setCode(e.target.value)}
-          placeholder="000000"
+          placeholder="Cole o código recebido por e-mail"
           disabled={isSubmitting}
-          className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#757DC3] text-black text-center tracking-widest placeholder-gray-400 disabled:opacity-60"
+          className="w-full p-3 border border-outline-strong rounded-xl focus:outline-none focus:ring-2 focus:ring-accent text-on-surface text-center tracking-wide placeholder:text-on-surface-variant disabled:opacity-60"
         />
       </div>
 
@@ -69,7 +69,7 @@ export function VerifyEmailForm({
         type="button"
         onClick={() => void onResend()}
         disabled={isSubmitting}
-        className="w-full text-sm font-semibold text-[#182860] hover:text-[#757DC3] hover:underline disabled:opacity-60 disabled:cursor-not-allowed disabled:no-underline"
+        className="w-full text-sm font-semibold text-accent hover:text-accent hover:underline disabled:opacity-60 disabled:cursor-not-allowed disabled:no-underline"
       >
         Reenviar e-mail
       </button>

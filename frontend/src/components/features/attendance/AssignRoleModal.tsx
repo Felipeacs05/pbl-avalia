@@ -88,38 +88,38 @@ export function AssignRoleModal({
       aria-labelledby="assign-role-title"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200"
     >
-      <div className="bg-white w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl p-6 shadow-2xl relative text-gray-800">
+      <div className="bg-surface w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl p-6 shadow-2xl relative text-on-surface">
         <button
           onClick={onClose}
           type="button"
           aria-label="Fechar modal de papéis"
-          className="absolute top-5 right-5 text-gray-400 hover:text-gray-700 transition-colors p-1 rounded-full hover:bg-gray-100"
+          className="absolute top-5 right-5 text-on-surface-variant hover:text-on-surface transition-colors p-1 rounded-full hover:bg-surface-high"
         >
           <X size={20} />
         </button>
 
         <div className="flex items-center gap-3 mb-2">
-          <div className="w-10 h-10 rounded-2xl bg-[#EEEDF8] text-[#4354A0] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-2xl bg-primary-container text-accent flex items-center justify-center shrink-0">
             <SessionRoleIcon role={selectedRole} size={22} />
           </div>
           <div>
-            <h2 id="assign-role-title" className="text-xl font-bold text-gray-900 leading-tight">
+            <h2 id="assign-role-title" className="text-xl font-bold text-on-surface leading-tight">
               Papel na Sessão
             </h2>
-            <p className="text-xs text-gray-500 font-medium">
-              Definir função para <strong className="text-gray-700">{studentName}</strong>
+            <p className="text-xs text-on-surface-variant font-medium">
+              Definir função para <strong className="text-on-surface">{studentName}</strong>
             </p>
           </div>
         </div>
 
-        <p className="text-xs text-gray-500 mb-4 mt-2">
+        <p className="text-xs text-on-surface-variant mb-4 mt-2">
           Na metodologia PBL, cada sessão tutorial possui <strong>apenas um</strong> de cada papel. Veja os papéis disponíveis:
         </p>
 
         {/* aluno ausente só pode ficar sem papel*/}
         {!canReceiveRole && (
-          <div role="note" className="mb-4 bg-gray-50 border border-gray-200 text-gray-700 p-3 rounded-2xl text-xs flex items-start gap-2">
-            <Info size={16} className="text-gray-500 shrink-0 mt-0.5" />
+          <div role="note" className="mb-4 bg-surface-high border border-outline text-on-surface p-3 rounded-2xl text-xs flex items-start gap-2">
+            <Info size={16} className="text-on-surface-variant shrink-0 mt-0.5" />
             <p>
               Só é possível atribuir papel a alunos <strong>presentes</strong> ou <strong>atrasados</strong>. Registre a
               presença de {studentName} primeiro.
@@ -143,13 +143,13 @@ export function AssignRoleModal({
                 aria-pressed={isSelected}
                 className={`w-full text-left p-3.5 rounded-2xl border-2 transition-all flex items-start gap-3 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${
                   isSelected
-                    ? "border-[#4354A0] bg-[#EEEDF8]/50 shadow-xs ring-1 ring-[#4354A0]"
-                    : "border-gray-200 hover:border-gray-300 hover:bg-gray-50"
+                    ? "border-outline-strong bg-primary-container/50 shadow-xs ring-1 ring-accent"
+                    : "border-outline hover:border-outline-strong hover:bg-surface-high"
                 }`}
               >
                 <div
                   className={`w-5 h-5 rounded-full border-2 mt-0.5 flex items-center justify-center shrink-0 ${
-                    isSelected ? "border-[#4354A0] bg-[#4354A0] text-white" : "border-gray-300"
+                    isSelected ? "border-outline-strong bg-primary text-on-primary" : "border-outline-strong"
                   }`}
                 >
                   {isSelected && <Check size={12} strokeWidth={3} />}
@@ -157,22 +157,22 @@ export function AssignRoleModal({
 
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-2 mb-0.5">
-                    <p className="text-sm font-bold text-gray-900">{SESSION_ROLE_LABELS[role]}</p>
+                    <p className="text-sm font-bold text-on-surface">{SESSION_ROLE_LABELS[role]}</p>
                     {isOccupiedByCurrent ? (
-                      <span className="text-[10px] font-semibold bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-full shrink-0">
+                      <span className="text-[10px] font-semibold bg-primary-container text-on-primary-container px-2.5 py-0.5 rounded-full shrink-0">
                         Papel atual
                       </span>
                     ) : isOccupiedByOther ? (
-                      <span className="text-[10px] font-semibold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full truncate max-w-[55%]">
+                      <span className="text-[10px] font-semibold bg-warning-container text-on-warning-container px-2.5 py-0.5 rounded-full truncate max-w-[55%]">
                         Ocupado por {occupant.studentName.split(" ")[0]}
                       </span>
                     ) : (
-                      <span className="text-[10px] font-semibold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full shrink-0">
+                      <span className="text-[10px] font-semibold bg-success-container text-on-success-container px-2.5 py-0.5 rounded-full shrink-0">
                         Disponível
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-gray-500 leading-relaxed">{ROLE_DESCRIPTIONS[role]}</p>
+                  <p className="text-xs text-on-surface-variant leading-relaxed">{ROLE_DESCRIPTIONS[role]}</p>
                 </div>
               </button>
             );
@@ -185,11 +185,11 @@ export function AssignRoleModal({
             aria-pressed={selectedRole === null}
             className={`w-full text-left p-3 rounded-2xl border transition-all flex items-center gap-3 cursor-pointer ${
               selectedRole === null
-                ? "border-[#4354A0] bg-[#EEEDF8]/30 font-semibold"
-                : "border-dashed border-gray-300 text-gray-500 hover:bg-gray-50"
+                ? "border-outline-strong bg-primary-container/30 font-semibold"
+                : "border-dashed border-outline-strong text-on-surface-variant hover:bg-surface-high"
             }`}
           >
-            <UserCheck size={18} className="text-gray-400 shrink-0 ml-1" />
+            <UserCheck size={18} className="text-on-surface-variant shrink-0 ml-1" />
             <span className="text-xs">Sem papel específico (Membro comum da equipe)</span>
           </button>
         </div>
@@ -197,8 +197,8 @@ export function AssignRoleModal({
         {/* Nota extra pelo papel (US10): só aparece quando há papel escolhido */}
         {selectedRole && (
           <div className="mb-4 flex items-center justify-between gap-3">
-            <label htmlFor="assign-role-extra-grade" className="text-sm font-semibold text-gray-700">
-              Nota extra <span className="font-normal text-gray-400">(0 a 10)</span>
+            <label htmlFor="assign-role-extra-grade" className="text-sm font-semibold text-on-surface">
+              Nota extra <span className="font-normal text-on-surface-variant">(0 a 10)</span>
             </label>
             <input
               id="assign-role-extra-grade"
@@ -211,21 +211,21 @@ export function AssignRoleModal({
                 setGradeError(null);
               }}
               aria-invalid={Boolean(gradeError)}
-              className={`w-24 px-3 py-2 text-center rounded-xl border text-sm font-bold text-gray-800 focus:outline-none focus:ring-2 ${
-                gradeError ? "border-red-400 focus:ring-red-300" : "border-gray-300 focus:ring-[#4354A0]"
+              className={`w-24 px-3 py-2 text-center rounded-xl border text-sm font-bold text-on-surface focus:outline-none focus:ring-2 ${
+                gradeError ? "border-red-400 focus:ring-red-300" : "border-outline-strong focus:ring-accent"
               }`}
             />
           </div>
         )}
         {gradeError && (
-          <p role="alert" className="-mt-2 mb-4 text-xs font-semibold text-red-600">
+          <p role="alert" className="-mt-2 mb-4 text-xs font-semibold text-danger">
             {gradeError}
           </p>
         )}
 
         {/* Regra 2: aviso de transferência quando o papel pertence a outro aluno */}
         {selectedRoleOccupant && selectedRole && (
-          <div className="mb-4 bg-amber-50 border border-amber-200 text-amber-900 p-3 rounded-2xl text-xs flex items-start gap-2 animate-in fade-in">
+          <div className="mb-4 bg-warning-container border border-warning/40 text-on-warning-container p-3 rounded-2xl text-xs flex items-start gap-2 animate-in fade-in">
             <AlertCircle size={16} className="text-amber-600 shrink-0 mt-0.5" />
             <p>
               O papel <strong>{SESSION_ROLE_LABELS[selectedRole]}</strong> já está com{" "}
@@ -239,7 +239,7 @@ export function AssignRoleModal({
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 py-3 px-4 rounded-xl border border-gray-300 text-gray-700 hover:bg-gray-100 font-semibold text-sm transition-colors cursor-pointer text-center"
+            className="flex-1 py-3 px-4 rounded-xl border border-outline-strong text-on-surface hover:bg-surface-high font-semibold text-sm transition-colors cursor-pointer text-center"
           >
             Cancelar
           </button>
@@ -247,7 +247,7 @@ export function AssignRoleModal({
             type="button"
             onClick={handleSave}
             disabled={unchanged}
-            className="flex-1 py-3 px-4 rounded-xl bg-[#4354A0] hover:bg-[#354382] text-white font-semibold text-sm shadow-sm transition-colors cursor-pointer text-center disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex-1 py-3 px-4 rounded-xl bg-primary hover:bg-primary-hover text-on-primary font-semibold text-sm shadow-sm transition-colors cursor-pointer text-center disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Confirmar Papel
           </button>

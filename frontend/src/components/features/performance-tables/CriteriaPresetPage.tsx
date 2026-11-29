@@ -90,16 +90,16 @@ export function CriteriaPresetPage({
   );
 
   return (
-    <div className="w-full min-h-screen bg-[#F5F5F7] text-gray-800 flex flex-col font-sans">
+    <div className="w-full min-h-screen bg-bg text-on-surface flex flex-col font-sans">
       {toast && <Toast message={toast.message} type={toast.type} onClose={clearToast} />}
 
       {/* Cabeçalho igual ao das telas de sessão */}
-      <header className="w-full bg-white/80 backdrop-blur-md border-b border-gray-200/70 sticky top-0 z-40 px-4 sm:px-6 py-3 flex items-center justify-between">
+      <header className="w-full bg-surface/80 backdrop-blur-md border-b border-outline/70 sticky top-0 z-40 px-4 sm:px-6 py-3 flex items-center justify-between">
         {onBack ? (
           <button
             onClick={onBack}
             type="button"
-            className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-gray-100 active:scale-95 transition-all text-gray-800 cursor-pointer"
+            className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-high active:scale-95 transition-all text-on-surface cursor-pointer"
             aria-label="Voltar"
           >
             <ArrowLeft size={22} />
@@ -107,27 +107,27 @@ export function CriteriaPresetPage({
         ) : (
           <div className="w-10" aria-hidden="true" />
         )}
-        <div className="bg-[#C5CCE8] text-[#2E3A70] text-xs font-semibold px-5 py-1.5 rounded-full tracking-wide select-none">
+        <div className="bg-primary-container text-accent text-xs font-semibold px-5 py-1.5 rounded-full tracking-wide select-none">
           {roomCodeTag}
         </div>
         <div className="w-10" aria-hidden="true" />
       </header>
 
       <main className="flex-1 w-full max-w-md md:max-w-xl mx-auto px-4 sm:px-6 py-6 flex flex-col gap-5">
-        <div className="w-full bg-white rounded-3xl border border-gray-200/80 shadow-xs py-3.5 px-6 text-center">
-          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">Pre-set de Critérios</h1>
+        <div className="w-full bg-surface rounded-3xl border border-outline/80 shadow-xs py-3.5 px-6 text-center">
+          <h1 className="text-2xl sm:text-3xl font-bold text-on-surface tracking-tight">Pre-set de Critérios</h1>
         </div>
 
         {isLoading ? (
           <div className="py-20 flex flex-col items-center justify-center gap-3">
-            <div className="w-8 h-8 border-3 border-[#4354A0] border-t-transparent rounded-full animate-spin" />
-            <p className="text-sm text-gray-500 animate-pulse font-medium">Carregando critérios...</p>
+            <div className="w-8 h-8 border-3 border-outline-strong border-t-transparent rounded-full animate-spin" />
+            <p className="text-sm text-on-surface-variant animate-pulse font-medium">Carregando critérios...</p>
           </div>
         ) : (
           <>
             {toggleCriteria.length > 0 && (
               <section className="flex flex-col gap-2.5" aria-labelledby="toggles-title">
-                <h2 id="toggles-title" className="text-xs font-bold text-gray-500 tracking-wider uppercase px-1">
+                <h2 id="toggles-title" className="text-xs font-bold text-on-surface-variant tracking-wider uppercase px-1">
                   Avaliações
                 </h2>
                 <ul className="flex flex-col gap-2.5 list-none p-0">
@@ -145,11 +145,11 @@ export function CriteriaPresetPage({
             )}
 
             <section className="flex flex-col gap-2.5" aria-labelledby="criteria-title">
-              <h2 id="criteria-title" className="text-xs font-bold text-gray-500 tracking-wider uppercase px-1">
+              <h2 id="criteria-title" className="text-xs font-bold text-on-surface-variant tracking-wider uppercase px-1">
                 Critérios
               </h2>
               {weightedCriteria.length === 0 ? (
-                <p className="text-xs italic text-gray-400 px-1">Nenhum critério cadastrado.</p>
+                <p className="text-xs italic text-on-surface-variant px-1">Nenhum critério cadastrado.</p>
               ) : (
                 <ul className="flex flex-col gap-2.5 list-none p-0">{weightedCriteria.map(renderCard)}</ul>
               )}
@@ -157,18 +157,18 @@ export function CriteriaPresetPage({
               <button
                 type="button"
                 onClick={() => setModal({ mode: "add" })}
-                className="w-full bg-[#757DC3] hover:bg-[#6870B5] active:scale-[0.99] text-white py-2.5 px-6 rounded-xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full bg-primary hover:bg-primary-hover active:scale-[0.99] text-on-primary py-2.5 px-6 rounded-xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Plus size={18} />
                 <span>Adicionar Critério</span>
               </button>
             </section>
 
-            <div className="w-full bg-white rounded-2xl border border-gray-200 p-4 flex items-center justify-between shadow-xs">
-              <span className="text-sm font-bold text-gray-700">Soma Total:</span>
+            <div className="w-full bg-surface rounded-2xl border border-outline p-4 flex items-center justify-between shadow-xs">
+              <span className="text-sm font-bold text-on-surface">Soma Total:</span>
               <span
                 role="status"
-                className={`font-bold text-base transition-colors ${is100 ? "text-green-600" : "text-red-600"}`}
+                className={`font-bold text-base transition-colors ${is100 ? "text-green-400" : "text-red-400"}`}
               >
                 {totalWeight}%
               </span>
@@ -176,15 +176,15 @@ export function CriteriaPresetPage({
 
             <div className="w-full pt-6 pb-6 mt-auto flex flex-col gap-2">
               {!is100 && (
-                <p className="text-xs text-center text-gray-500 font-medium">
+                <p className="text-xs text-center text-on-surface-variant font-medium">
                   A soma dos pesos deve ser 100%. Se não for, o servidor recusa o envio.
                 </p>
               )}
               {hasChanges && (
-                <p className="text-xs text-center text-gray-500">Há alterações não salvas.</p>
+                <p className="text-xs text-center text-on-surface-variant">Há alterações não salvas.</p>
               )}
               {showNoCriteriaWarning && !hasWeightedCriteria && (
-                <p className="text-xs text-center text-red-600 font-semibold">
+                <p className="text-xs text-center text-red-400 font-semibold">
                   Adicione pelo menos um critério antes de salvar o pré-set.
                 </p>
               )}
@@ -194,7 +194,7 @@ export function CriteriaPresetPage({
                 type="button"
                 onClick={handleSave}
                 disabled={!canSave}
-                className="w-full bg-[#757DC3] hover:bg-[#6870B5] active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100"
+                className="w-full bg-primary hover:bg-primary-hover active:scale-[0.99] text-on-primary py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100"
               >
                 {isSaving ? <Loader2 size={20} className="animate-spin" /> : <Plus size={20} />}
                 <span>{isSaving ? "Salvando..." : "Salvar Pre-set"}</span>

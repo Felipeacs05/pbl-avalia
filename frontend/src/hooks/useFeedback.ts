@@ -5,6 +5,7 @@ import { useState, useCallback, useEffect } from "react";
 import type { FeedbackItem, FeedbackPayload } from "../types/feedback";
 import { getStudentFeedbacks, submitFeedback } from "../services/feedbackService";
 import { gradeAdjustmentMock } from "../mocks/gradeAdjustment.mock";
+import { USE_REAL_API } from "../services/apiMode";
 
 const DEFAULT_ALICE_ASSESSMENT_ID = "151e1515-e15b-15d5-a515-151515151515";
 
@@ -13,6 +14,9 @@ function mergeWithLiveTutorAdjustment(
   studentId: string | undefined,
   data: FeedbackItem[]
 ): FeedbackItem[] {
+  if (USE_REAL_API) {
+    return data;
+  }
   const assessment = gradeAdjustmentMock.getAssessmentById(DEFAULT_ALICE_ASSESSMENT_ID);
   const isModified = Boolean(
     assessment.modifiedByTutor ?? assessment.ajustado_por_tutor
@@ -48,6 +52,10 @@ export function useFeedback(problemId: string, studentId?: string) {
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   const fetchFeedbacks = useCallback(async () => {
+    if (USE_REAL_API && !studentId) {
+      setIsLoading(false);
+      return;
+    }
     setIsLoading(true);
     setError(null);
     try {
@@ -63,6 +71,10 @@ export function useFeedback(problemId: string, studentId?: string) {
   }, [problemId, studentId]);
 
   useEffect(() => {
+    if (USE_REAL_API && !studentId) {
+      setIsLoading(false);
+      return;
+    }
     let isCancelled = false;
     getStudentFeedbacks(problemId, studentId)
       .then((data) => {

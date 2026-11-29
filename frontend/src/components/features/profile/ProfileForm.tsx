@@ -16,7 +16,7 @@ interface ProfileFormProps {
 }
 
 const inputClassName =
-  "w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#757DC3] text-black placeholder-gray-500 disabled:opacity-60";
+  "w-full min-h-11 lg:h-12 lg:min-h-12 p-3 lg:px-3.5 lg:py-0 bg-surface-high lg:bg-bg border border-outline-strong rounded-xl focus:outline-none focus:ring-2 focus:ring-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent text-on-surface lg:text-[15px] placeholder:text-on-surface-variant disabled:opacity-60";
 
 // Dados cadastrais: nome e foto podem mudar; o e-mail identifica a conta e fica só para leitura
 export function ProfileForm({ name, email, photoUrl, isSaving = false, successMessage, error, onSubmit }: ProfileFormProps) {
@@ -35,18 +35,18 @@ export function ProfileForm({ name, email, photoUrl, isSaving = false, successMe
       <ProfilePhotoUpload name={currentName} photoUrl={photoUrl} isUploading={isSaving} onChange={setPhoto} />
 
       {error && (
-        <div role="alert" className="p-3 text-xs text-red-600 bg-red-100 rounded-lg border border-red-200">
+        <div role="alert" className="p-3 text-xs text-danger bg-danger-container rounded-lg border border-danger/40">
           {error}
         </div>
       )}
       {successMessage && (
-        <div role="status" className="p-3 text-sm text-green-800 bg-green-50 rounded-lg border border-green-200">
+        <div role="status" className="p-3 text-sm text-on-success-container bg-success-container rounded-lg border border-success/40">
           {successMessage}
         </div>
       )}
 
       <div>
-        <label htmlFor="profile-name" className="block text-sm font-medium text-gray-700 mb-1">Nome</label>
+        <label htmlFor="profile-name" className="block text-sm font-medium lg:font-semibold text-on-surface mb-1 lg:mb-1.5">Nome</label>
         <input
           id="profile-name"
           type="text"
@@ -58,11 +58,16 @@ export function ProfileForm({ name, email, photoUrl, isSaving = false, successMe
       </div>
 
       <div>
-        <span className="block text-sm font-medium text-gray-700 mb-1">E-mail</span>
-        <p className="w-full p-3 border border-gray-200 rounded-xl bg-gray-100 text-gray-500">{email}</p>
+        <span className="block text-sm font-medium lg:font-semibold text-on-surface mb-1 lg:mb-1.5">E-mail</span>
+        <p className="w-full p-3 lg:h-12 lg:px-3.5 lg:py-0 lg:flex lg:items-center border border-outline rounded-xl bg-surface-high text-on-surface-variant lg:text-[15px]">{email}</p>
       </div>
 
-      <LoginButton text="Salvar" type="submit" disabled={isSaving} />
+      <LoginButton
+        text="Salvar"
+        type="submit"
+        disabled={isSaving}
+        className="lg:h-12 lg:min-h-12 lg:py-0 lg:px-6 lg:rounded-full lg:text-[15px]"
+      />
     </form>
   );
 }

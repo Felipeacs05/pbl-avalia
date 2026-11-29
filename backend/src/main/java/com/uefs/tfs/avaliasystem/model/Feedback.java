@@ -39,7 +39,8 @@ public class Feedback {
     @JoinColumn(name = "session_id") // opcional
     private TutoringSession session;
 
-
+    @Column(name = "target_type", length = 20)
+    private String targetType;
 
     private Instant createdAt = Instant.now();
 }

@@ -23,30 +23,31 @@ export function EnterRoomModal({ name, email, initialCode = "", onClose, onEnter
 
   return (
     <div role="dialog" aria-modal="true" className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
-      <div className="bg-[#4354A0] w-full max-w-sm rounded-3xl p-6 text-white shadow-2xl relative">
+      <div className="bg-surface border border-outline w-full max-w-sm rounded-3xl p-6 text-on-surface shadow-2xl relative">
         <button
           onClick={onClose}
+          type="button"
           aria-label="Fechar"
-          className="absolute top-5 right-5 text-white/70 hover:text-white transition-colors"
+          className="absolute top-3 right-3 min-w-11 min-h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-high transition-colors cursor-pointer"
         >
           <X size={20} />
         </button>
 
-        <p className="text-xs text-white/80 mb-3">Você está entrando como</p>
+        <p className="text-xs text-on-surface-variant mb-3">Você está entrando como</p>
 
-        <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 rounded-full bg-[#CDD3EE] text-[#182860] font-bold flex items-center justify-center">
+        <div className="flex items-center gap-3 mb-4 pr-8">
+          <div className="w-12 h-12 rounded-full bg-primary-container text-on-primary-container font-bold flex items-center justify-center shrink-0">
             {name[0]}
           </div>
-          <div>
-            <h2 className="text-xl font-bold leading-tight">{name}</h2>
-            <span className="inline-block bg-white/20 text-xs px-1.5 py-0.5 rounded mt-1">{email}</span>
+          <div className="min-w-0">
+            <h2 className="text-xl font-bold leading-tight text-on-surface truncate">{name}</h2>
+            <span className="inline-block bg-surface-high text-on-surface-variant text-xs px-2 py-0.5 rounded-xl mt-1 truncate max-w-full">{email}</span>
           </div>
         </div>
 
-        <hr className="border-t border-white/20 mb-4" />
+        <hr className="border-t border-outline mb-4" />
 
-        <p className="text-[11px] text-center text-white/80 mb-4">
+        <p className="text-xs text-center text-on-surface-variant mb-4">
           Insira aqui o código da turma informado pelo professor.
         </p>
 
@@ -55,7 +56,7 @@ export function EnterRoomModal({ name, email, initialCode = "", onClose, onEnter
           value={code}
           onChange={(e) => setCode(e.target.value)}
           placeholder="Código da sala"
-          className="w-full bg-white text-gray-900 text-center rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#757DC3] mb-3"
+          className="w-full min-h-11 bg-surface-high border border-outline-strong text-on-surface placeholder:text-on-surface-variant text-center rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-accent mb-3"
         />
 
         <PrimaryButton onClick={handleConfirm}>Entrar em Sala PBL</PrimaryButton>

@@ -3,8 +3,10 @@ package com.uefs.tfs.avaliasystem.service;
 import com.uefs.tfs.avaliasystem.dto.EvaluationReleaseRequest;
 import com.uefs.tfs.avaliasystem.dto.EvaluationStatusResponse;
 import com.uefs.tfs.avaliasystem.model.Problem;
+import com.uefs.tfs.avaliasystem.repository.PerformanceTableRepository;
 import com.uefs.tfs.avaliasystem.repository.ProblemRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,6 +19,9 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class AssessmentReleaseService {
     private final ProblemRepository problemRepository;
+
+    @Autowired(required = false)
+    private PerformanceTableRepository performanceTableRepository;
 
     @Transactional(readOnly = true)
     public EvaluationStatusResponse getEvaluationStatus(UUID problemId) {
@@ -73,6 +78,7 @@ public class AssessmentReleaseService {
         }
 
         problemRepository.save(p);
+        syncPerformanceTableFlags(problemId, Boolean.TRUE.equals(p.getSelfAssessmentReleased()), Boolean.TRUE.equals(p.getPeerAssessmentReleased()));
         return getEvaluationStatus(problemId);
     }
 
@@ -84,7 +90,11 @@ public class AssessmentReleaseService {
         }
         boolean isCurrentlyReleased = Boolean.TRUE.equals(p.getSelfAssessmentReleased());
         p.setSelfAssessmentReleased(!isCurrentlyReleased);
-        return problemRepository.save(p);
+        Problem saved = problemRepository.save(p);
+        if (Boolean.TRUE.equals(saved.getSelfAssessmentReleased())) {
+            syncPerformanceTableFlags(problemId, true, null);
+        }
+        return saved;
     }
 
     @Transactional
@@ -95,6 +105,32 @@ public class AssessmentReleaseService {
         }
         boolean isCurrentlyReleased = Boolean.TRUE.equals(p.getPeerAssessmentReleased());
         p.setPeerAssessmentReleased(!isCurrentlyReleased);
-        return problemRepository.save(p);
+        Problem saved = problemRepository.save(p);
+        if (Boolean.TRUE.equals(saved.getPeerAssessmentReleased())) {
+            syncPerformanceTableFlags(problemId, null, true);
+        }
+        return saved;
+    }
+
+    /**
+     * Quando o tutor libera explicitamente autoavaliação ou pares no problema,
+     * mantém o pré-set da tabela de desempenho sincronizado para não contradizer a liberação manual.
+     */
+    private void syncPerformanceTableFlags(UUID problemId, Boolean selfReleased, Boolean peerReleased) {
+        if (performanceTableRepository == null) return;
+        performanceTableRepository.findFirstByProblemId(problemId).ifPresent(table -> {
+            boolean changed = false;
+            if (Boolean.TRUE.equals(selfReleased) && Boolean.FALSE.equals(table.getSelfAssessmentEnabled())) {
+                table.setSelfAssessmentEnabled(true);
+                changed = true;
+            }
+            if (Boolean.TRUE.equals(peerReleased) && Boolean.FALSE.equals(table.getPeerAssessmentEnabled())) {
+                table.setPeerAssessmentEnabled(true);
+                changed = true;
+            }
+            if (changed) {
+                performanceTableRepository.save(table);
+            }
+        });
     }
 }

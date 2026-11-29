@@ -7,6 +7,8 @@ import type {
 } from "../types/gradeAdjustment";
 import { gradeAdjustmentService } from "../services/gradeAdjustmentService";
 import { gradeAdjustmentMock } from "../mocks/gradeAdjustment.mock";
+import { sessionGradesService } from "../services/sessionGradesService";
+import { USE_REAL_API } from "../services/apiMode";
 
 export interface EvaluationToastState {
   message: string;
@@ -147,16 +149,31 @@ export function useEvaluations(sessionId: string) {
   const launchAllGrades = useCallback(async () => {
     setIsSubmitting(true);
     try {
-      await new Promise((resolve) => setTimeout(resolve, 350));
+      const submittedStudentIds = reviews
+        .filter((r) => r.status === "submitted" && Boolean(r.studentId))
+        .map((r) => r.studentId);
+
+      if (USE_REAL_API && submittedStudentIds.length > 0) {
+        await sessionGradesService.publishGrades(sessionId, submittedStudentIds);
+      } else {
+        await new Promise((resolve) => setTimeout(resolve, 250));
+      }
+
       setToast({
         message: "Notas de autoavaliação revisadas e lançadas com sucesso!",
         type: "success",
       });
       return true;
+    } catch {
+      setToast({
+        message: "Não foi possível lançar as notas. Tente novamente.",
+        type: "error",
+      });
+      return false;
     } finally {
       setIsSubmitting(false);
     }
-  }, []);
+  }, [reviews, sessionId]);
 
   return {
     reviews,

@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { useRooms } from "../../hooks/useRooms";
 import { useCopyLink } from "../../hooks/useCopyLink";
 import { RoomList } from "../../components/features/rooms/RoomList";
-import { RoomsHeader } from "../../components/features/rooms/RoomsHeader";
 import { BottomTabBar } from "../../components/features/navigation/BottomTabBar";
 import { CreateRoomModal } from "../../components/features/rooms/CreateRoomModal";
 import { EditRoomModal } from "../../components/features/rooms/EditRoomModal"; // ← ADICIONAR IMPORT
@@ -91,7 +90,7 @@ export default function Home() {
   // ← FIM DAS FUNÇÕES NOVAS
 
   return (
-    <main className="w-full min-h-screen bg-[#F5F5F5] font-sans relative flex flex-col">
+    <main className="w-full min-h-screen bg-bg text-on-surface font-sans relative flex flex-col lg:pl-[264px]">
       {activeToast && (
         <div className="absolute z-[70] w-full flex justify-center">
           <Toast
@@ -102,11 +101,13 @@ export default function Home() {
         </div>
       )}
 
-      <div className="flex-1 px-5 pt-12 pb-40 overflow-y-auto">
-        <RoomsHeader />
+      <div className="flex-1 px-5 sm:px-8 pt-10 pb-40 lg:px-10 lg:py-8 overflow-y-auto w-full max-w-6xl lg:max-w-[1200px] mx-auto">
+        <h1 className="text-2xl sm:text-3xl lg:text-[32px] lg:leading-[48px] font-bold text-center lg:text-left text-on-surface mb-8 lg:mb-7 tracking-tight lg:pr-56">
+          Avalia - Suas Salas
+        </h1>
 
         {isLoading ? (
-          <p className="mt-10 text-center text-sm text-gray-500 animate-pulse">
+          <p className="mt-10 text-center text-sm text-on-surface-variant animate-pulse">
             Carregando salas...
           </p>
         ) : (

@@ -21,14 +21,14 @@ export function PastSessionsList({
 }: PastSessionsListProps) {
   return (
     <section className="w-full">
-      <h2 className="text-lg font-bold text-gray-800 text-center md:text-left mb-4">
+      <h2 className="text-lg font-bold text-on-surface text-center md:text-left mb-4 lg:mb-3.5">
         Sessões Passadas
       </h2>
 
       {sessions.length === 0 ? (
         <div className="text-center py-12">
-          <Calendar size={40} className="mx-auto text-gray-300 mb-3" />
-          <p className="text-sm text-gray-400">
+          <Calendar size={40} className="mx-auto text-on-surface-variant mb-3" />
+          <p className="text-sm text-on-surface-variant">
             Nenhuma sessão registrada ainda.
           </p>
         </div>

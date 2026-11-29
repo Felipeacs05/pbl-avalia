@@ -23,24 +23,24 @@ export function ForgotPasswordForm({ successMessage, error = null, isSubmitting 
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4 w-full max-w-sm">
-      <p className="text-sm text-gray-600">
+      <p className="text-sm text-on-surface-variant">
         Informe o e-mail da sua conta. Se ele estiver cadastrado, enviaremos um link para redefinir a senha.
       </p>
 
       {error && (
-        <div role="alert" className="p-3 text-xs text-red-600 bg-red-100 rounded-lg border border-red-200">
+        <div role="alert" className="p-3 text-xs text-danger bg-danger-container rounded-lg border border-danger/40">
           {error}
         </div>
       )}
 
       {successMessage && (
-        <div role="status" className="p-3 text-xs text-green-800 bg-green-50 rounded-lg border border-green-200">
+        <div role="status" className="p-3 text-xs text-on-success-container bg-success-container rounded-lg border border-success/40">
           {successMessage}
         </div>
       )}
 
       <div>
-        <label htmlFor="recovery-email" className="block text-sm font-medium text-gray-700 mb-1">E-mail</label>
+        <label htmlFor="recovery-email" className="block text-sm font-medium text-on-surface mb-1">E-mail</label>
         <input
           id="recovery-email"
           type="email"
@@ -49,14 +49,14 @@ export function ForgotPasswordForm({ successMessage, error = null, isSubmitting 
           required
           placeholder="seu@email.com"
           disabled={isSubmitting}
-          className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#757DC3] text-black placeholder-gray-500 disabled:opacity-60"
+          className="w-full p-3 border border-outline-strong rounded-xl focus:outline-none focus:ring-2 focus:ring-accent text-on-surface placeholder:text-on-surface-variant disabled:opacity-60"
         />
       </div>
 
       <LoginButton text={isSubmitting ? "Enviando..." : "Enviar link"} type="submit" disabled={isSubmitting} />
 
       <div className="text-center pt-2">
-        <Link href="/" className="text-sm font-semibold text-[#182860] hover:text-[#757DC3] hover:underline">
+        <Link href="/" className="text-sm font-semibold text-accent hover:text-accent hover:underline">
           Voltar para o login
         </Link>
       </div>

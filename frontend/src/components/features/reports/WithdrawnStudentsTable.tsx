@@ -10,8 +10,8 @@ interface WithdrawnStudentsTableProps {
   students: WithdrawnStudentRow[];
 }
 
-const TH = "px-4 py-3 text-left text-xs font-bold uppercase tracking-wide text-gray-600 whitespace-nowrap";
-const TD = "px-4 py-3 text-sm text-gray-700 whitespace-nowrap";
+const TH = "px-4 py-3 text-left text-xs font-bold uppercase tracking-wide text-on-surface-variant whitespace-nowrap";
+const TD = "px-4 py-3 text-sm text-on-surface whitespace-nowrap";
 
 // Alunos que trancaram ou cancelaram o vínculo: à parte, com a média parcial devolvida pela API
 export function WithdrawnStudentsTable({ problems, students }: WithdrawnStudentsTableProps) {
@@ -19,10 +19,10 @@ export function WithdrawnStudentsTable({ problems, students }: WithdrawnStudents
 
   return (
     <section className="flex flex-col gap-2">
-      <h3 className="text-sm font-bold text-gray-700">Alunos com vínculo encerrado</h3>
-      <div className="w-full overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
-        <table aria-label="Alunos com vínculo encerrado" className="min-w-full divide-y divide-gray-200">
-          <thead className="bg-gray-50">
+      <h3 className="text-sm font-bold text-on-surface">Alunos com vínculo encerrado</h3>
+      <div className="w-full overflow-x-auto rounded-2xl border border-outline bg-surface shadow-sm">
+        <table aria-label="Alunos com vínculo encerrado" className="min-w-full divide-y divide-outline">
+          <thead className="bg-surface-high">
             <tr>
               <th scope="col" className={TH}>Aluno</th>
               {problems.map((problem) => (
@@ -31,7 +31,7 @@ export function WithdrawnStudentsTable({ problems, students }: WithdrawnStudents
               <th scope="col" className={TH}>Média parcial</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100">
+          <tbody className="divide-y divide-outline">
             {students.map((student) => (
               <tr key={student.studentId}>
                 <th scope="row" className={`${TD} font-semibold text-left`}>{student.studentName}</th>

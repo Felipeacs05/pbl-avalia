@@ -12,9 +12,12 @@ import com.uefs.tfs.avaliasystem.model.User;
 import com.uefs.tfs.avaliasystem.repository.BehaviorRecordRepository;
 import com.uefs.tfs.avaliasystem.repository.BehaviorTagRepository;
 import com.uefs.tfs.avaliasystem.repository.RoomMemberRepository;
+import com.uefs.tfs.avaliasystem.repository.RoomRepository;
 import com.uefs.tfs.avaliasystem.repository.TutoringSessionRepository;
 import com.uefs.tfs.avaliasystem.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -34,11 +37,64 @@ public class BehaviorRecordService {
     private final UserRepository userRepository;
     private final Clock clock;
 
-    @Transactional(readOnly = true)
+    @Autowired(required = false)
+    private RoomRepository roomRepository;
+
+    private static final List<String> DEFAULT_BEHAVIOR_TAGS = List.of(
+            "Uso de celular/notebook fora de contexto",
+            "Atraso",
+            "Não participação",
+            "Participativo",
+            "Boa argumentação",
+            "Liderança colaborativa"
+    );
+
+    @Transactional
     public List<BehaviorTagResponse> listBehaviorTags(UUID roomId) {
-        return behaviorTagRepository.findAllByRoomIdOrderByNameAsc(roomId).stream()
+        List<BehaviorTag> tags = behaviorTagRepository.findAllByRoomIdOrderByNameAsc(roomId);
+        if (tags.isEmpty() && roomRepository != null) {
+            roomRepository.findById(roomId).ifPresent(room -> {
+                List<BehaviorTag> defaults = DEFAULT_BEHAVIOR_TAGS.stream()
+                        .map(tagName -> {
+                            BehaviorTag bt = new BehaviorTag();
+                            bt.setRoom(room);
+                            bt.setName(tagName);
+                            return bt;
+                        })
+                        .toList();
+                behaviorTagRepository.saveAll(defaults);
+            });
+            tags = behaviorTagRepository.findAllByRoomIdOrderByNameAsc(roomId);
+        }
+        return tags.stream()
                 .map(tag -> new BehaviorTagResponse(tag.getId(), tag.getName()))
                 .toList();
+    }
+
+    @Transactional
+    public BehaviorTagResponse createBehaviorTag(UUID roomId, String name, UUID requesterId) {
+        String trimmed = name != null ? name.trim() : "";
+        if (trimmed.isEmpty()) {
+            throw new IllegalArgumentException("O nome da marcação não pode ser vazio.");
+        }
+        if (roomRepository == null) {
+            throw new IllegalStateException("RoomRepository não disponível.");
+        }
+        Room room = roomRepository.findById(roomId)
+                .orElseThrow(() -> new ResourceNotFoundException("Sala não encontrada."));
+        if (room.getTutor() == null || !room.getTutor().getId().equals(requesterId)) {
+            throw new AccessDeniedException("Apenas o tutor responsável pela sala pode criar marcações.");
+        }
+        for (BehaviorTag existing : behaviorTagRepository.findAllByRoomIdOrderByNameAsc(roomId)) {
+            if (existing.getName() != null && existing.getName().equalsIgnoreCase(trimmed)) {
+                return new BehaviorTagResponse(existing.getId(), existing.getName());
+            }
+        }
+        BehaviorTag tag = new BehaviorTag();
+        tag.setRoom(room);
+        tag.setName(trimmed);
+        BehaviorTag saved = behaviorTagRepository.save(tag);
+        return new BehaviorTagResponse(saved.getId(), saved.getName());
     }
 
     @Transactional(readOnly = true)

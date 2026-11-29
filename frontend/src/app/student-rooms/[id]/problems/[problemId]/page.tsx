@@ -4,6 +4,7 @@
 import React, { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { ProblemDetailsHeader } from "../../../../../components/features/problem-details/ProblemDetailsHeader";
+import { BottomTabBar } from "../../../../../components/features/navigation/BottomTabBar";
 import { BarChart3, UserCheck, Users } from "lucide-react";
 import { StudentSelfEvaluationModal } from "../../../../../components/features/evaluations/StudentSelfEvaluationModal";
 import { StudentPeerEvaluationModal } from "../../../../../components/features/evaluations/StudentPeerEvaluationModal";
@@ -13,9 +14,9 @@ import { useStudentRoomAccess } from "../../../../../hooks/useStudentRoomAccess"
 
 // Cores alternadas dos cards de sessão
 const SESSION_GRADIENTS = [
-  "from-[#3B4899] to-[#4354A0]",
-  "from-[#2D3A7C] to-[#4354A0]",
-  "from-[#1E285E] to-[#34438E]",
+  "from-primary to-primary-container",
+  "from-primary to-primary-container",
+  "from-primary to-primary-container",
 ];
 
 export default function StudentProblemSessionsPage() {
@@ -29,9 +30,13 @@ export default function StudentProblemSessionsPage() {
   const { room, isCheckingAccess, hasAccess } = useStudentRoomAccess(roomId);
   const { problem, isLoading } = useProblemDetails(problemId);
   const disciplineTag = room
-    ? `${room.code} - ${room.semester ?? ""}`
+    ? room.semester?.trim()
+      ? `${room.code} - ${room.semester.trim()}`
+      : room.code
     : problem
-      ? `${problem.disciplineCode} - ${problem.semester}`
+      ? problem.semester?.trim()
+        ? `${problem.disciplineCode} - ${problem.semester.trim()}`
+        : problem.disciplineCode
       : "...";
   const problemTitle = problem?.title ?? (isLoading ? "Carregando problema..." : "Problema não encontrado");
   const problemSubtitle = problem?.description ?? "";
@@ -54,17 +59,19 @@ export default function StudentProblemSessionsPage() {
 
   if (!hasAccess) {
     return isCheckingAccess ? (
-      <main className="w-full min-h-screen bg-[#F5F5F5] flex items-center justify-center">
-        <p className="text-sm text-gray-500">Carregando...</p>
+      <main className="w-full min-h-screen bg-bg flex items-center justify-center lg:pl-[264px]">
+        <p className="text-sm text-on-surface-variant">Carregando...</p>
+        <BottomTabBar activeTab="student" desktopOnly />
       </main>
     ) : null;
   }
 
   return (
-    <main className="w-full min-h-screen bg-[#F5F5F5] font-sans relative flex flex-col">
+    <main className="w-full min-h-screen bg-bg font-sans relative flex flex-col lg:pl-[264px]">
       {/* Header responsivo igual ao professor */}
       <ProblemDetailsHeader
         disciplineTag={disciplineTag}
+        desktopShell
         onBack={() => router.push(`/student-rooms/${roomId}`)}
         onShare={() => {
           if (navigator.clipboard) {
@@ -77,24 +84,42 @@ export default function StudentProblemSessionsPage() {
       <div className="flex-1 flex flex-col md:hidden">
         <div className="flex-1 px-5 pt-6 pb-8 overflow-y-auto space-y-6">
           {/* Card do Problema */}
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 w-full">
-            <h1 className="text-2xl font-bold text-gray-900 leading-tight mb-2">
+          <div className="bg-surface rounded-2xl shadow-sm border border-outline p-6 w-full">
+            <h1 className="text-2xl font-bold text-on-surface leading-tight mb-2">
               {problemTitle}
             </h1>
-            <div className="w-full h-px bg-gray-200 mb-3" />
-            <p className="text-sm text-gray-500 leading-relaxed">
+            <div className="w-full h-px bg-surface-high mb-3" />
+            <p className="text-sm text-on-surface-variant leading-relaxed mb-4">
               {problemSubtitle}
             </p>
+            <div className="grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onClick={() => setActiveModal("self")}
+                className="w-full min-h-11 bg-primary hover:bg-primary-hover active:scale-[0.98] text-on-primary py-2.5 px-3 rounded-xl font-semibold text-xs shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <UserCheck size={16} />
+                <span>Autoavaliação</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveModal("peer")}
+                className="w-full min-h-11 bg-primary hover:bg-primary-hover active:scale-[0.98] text-on-primary py-2.5 px-3 rounded-xl font-semibold text-xs shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <Users size={16} />
+                <span>Avaliação por pares</span>
+              </button>
+            </div>
           </div>
 
           {/* Sessões realizadas */}
           <div className="space-y-4">
-            <h2 className="text-lg font-bold text-gray-900 tracking-tight">
+            <h2 className="text-lg font-bold text-on-surface tracking-tight">
               Sessões realizadas
             </h2>
 
             {sessions.length === 0 && !isLoading && (
-              <p className="text-sm text-gray-400">Nenhuma sessão realizada ainda.</p>
+              <p className="text-sm text-on-surface-variant">Nenhuma sessão realizada ainda.</p>
             )}
             {sessions.map((session) => (
               <button
@@ -126,12 +151,12 @@ export default function StudentProblemSessionsPage() {
       <div className="hidden md:flex flex-1 max-w-6xl mx-auto w-full px-6 pt-8 pb-8 gap-8">
         {/* Coluna Esquerda: Card do Problema + Atalhos de Avaliação */}
         <div className="w-1/2 flex flex-col gap-5">
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 w-full">
-            <h1 className="text-2xl font-bold text-gray-900 leading-tight mb-2">
+          <div className="bg-surface rounded-2xl shadow-sm border border-outline p-6 w-full">
+            <h1 className="text-2xl font-bold text-on-surface leading-tight mb-2">
               {problemTitle}
             </h1>
-            <div className="w-full h-px bg-gray-200 mb-3" />
-            <p className="text-sm text-gray-500 leading-relaxed mb-5">
+            <div className="w-full h-px bg-surface-high mb-3" />
+            <p className="text-sm text-on-surface-variant leading-relaxed mb-5">
               {problemSubtitle}
             </p>
 
@@ -139,7 +164,7 @@ export default function StudentProblemSessionsPage() {
               <button
                 type="button"
                 onClick={() => setActiveModal("self")}
-                className="w-full bg-[#757DC3] hover:bg-[#636BAE] active:scale-[0.98] text-white py-3 px-4 rounded-xl font-semibold text-xs sm:text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full bg-primary hover:bg-primary-hover active:scale-[0.98] text-on-primary py-3 px-4 rounded-xl font-semibold text-xs sm:text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <UserCheck size={17} />
                 <span>Autoavaliação</span>
@@ -148,7 +173,7 @@ export default function StudentProblemSessionsPage() {
               <button
                 type="button"
                 onClick={() => setActiveModal("peer")}
-                className="w-full bg-[#4354A0] hover:bg-[#364485] active:scale-[0.98] text-white py-3 px-4 rounded-xl font-semibold text-xs sm:text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full bg-primary hover:bg-primary-hover active:scale-[0.98] text-on-primary py-3 px-4 rounded-xl font-semibold text-xs sm:text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Users size={17} />
                 <span>Avaliação por pares</span>
@@ -158,20 +183,20 @@ export default function StudentProblemSessionsPage() {
         </div>
 
         {/* Coluna Direita: Sessões realizadas */}
-        <div className="w-1/2 overflow-y-auto max-h-[calc(100vh-8rem)] space-y-4">
-          <h2 className="text-lg font-bold text-gray-900 tracking-tight">
+        <div className="w-1/2 min-w-0 space-y-4">
+          <h2 className="text-lg font-bold text-on-surface tracking-tight">
             Sessões realizadas
           </h2>
 
           {sessions.length === 0 && !isLoading && (
-            <p className="text-sm text-gray-400">Nenhuma sessão realizada ainda.</p>
+            <p className="text-sm text-on-surface-variant">Nenhuma sessão realizada ainda.</p>
           )}
           {sessions.map((session) => (
             <button
               key={session.id}
               type="button"
               onClick={() => handleOpenSession(session.id)}
-              className={`w-full text-left relative bg-gradient-to-br ${session.gradient} text-white rounded-2xl p-5 shadow-md overflow-hidden transition-all hover:shadow-lg hover:scale-[1.01] active:scale-[0.99] cursor-pointer group`}
+              className={`w-full text-left relative bg-gradient-to-br ${session.gradient} text-white rounded-2xl p-5 shadow-md overflow-hidden transition-all hover:shadow-lg hover:-translate-y-0.5 active:scale-[0.99] cursor-pointer group`}
             >
               <div className="absolute top-0 right-0 w-24 h-24 bg-white/5 rounded-full -translate-y-8 translate-x-8 group-hover:bg-white/10 transition-colors" />
               <p className="text-4xl font-bold tracking-tight text-center mb-3 drop-shadow-sm">
@@ -209,6 +234,8 @@ export default function StudentProblemSessionsPage() {
           onSubmitted={setToastMessage}
         />
       )}
+
+      <BottomTabBar activeTab="student" desktopOnly />
     </main>
   );
 }

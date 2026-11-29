@@ -30,4 +30,15 @@ public class SessionRoleAssignmentController {
         UUID tutorId = UUID.fromString(principal.getName());
         return sessionRoleAssignmentService.assignRole(sessionId, role, request, tutorId);
     }
+
+    @DeleteMapping("/{sessionId}/roles/{role}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void removeRole(
+            @PathVariable UUID sessionId,
+            @PathVariable SessionRole role,
+            Principal principal
+    ) {
+        UUID tutorId = UUID.fromString(principal.getName());
+        sessionRoleAssignmentService.removeRole(sessionId, role, tutorId);
+    }
 }

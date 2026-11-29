@@ -4,6 +4,7 @@ import React from 'react';
 import { TutorGroupsPanel } from '@/components/features/groups/TutorGroupsPanel';
 import { ArrowLeft, Share2 } from 'lucide-react';
 import { DisciplineTabBar } from '@/components/features/disciplines/DisciplineTabBar';
+import { BottomTabBar } from '@/components/features/navigation/BottomTabBar';
 import { useParams, useRouter } from 'next/navigation';
 import { useRooms } from '@/hooks/useRooms';
 
@@ -30,19 +31,19 @@ export default function GroupManagementPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F9FD] text-gray-800 flex flex-col justify-between">
+    <div className="min-h-screen bg-bg text-on-surface flex flex-col lg:pl-[264px]">
       {/* CABEÇALHO GLOBAL */}
-      <header className="w-full bg-white/70 backdrop-blur-md border-b border-gray-200/80 sticky top-0 z-40 px-4 md:px-8 py-3.5 flex items-center justify-between">
+      <header className="w-full bg-surface border-b border-outline sticky top-0 z-40 px-4 sm:px-6 lg:px-10 py-3 lg:py-0 lg:h-16 flex items-center justify-between lg:justify-start lg:gap-3">
         <button 
           onClick={handleBackToDashboard}
-          className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors"
+          className="min-w-11 min-h-11 w-11 h-11 rounded-full flex items-center justify-center hover:bg-surface-high transition-colors active:scale-95 cursor-pointer text-on-surface"
           aria-label="Voltar para salas"
         >
-          <ArrowLeft size={20} className="text-gray-700" />
+          <ArrowLeft size={20} className="text-accent lg:text-on-surface" />
         </button>
 
-        <div className="bg-[#C5CCE8] text-[#2E3A70] text-xs font-semibold px-5 py-1.5 rounded-full tracking-wide">
-          {isLoading ? "..." : room ? `${room.code} - ${room.semester ?? ""}` : "Sala"}
+        <div className="bg-primary-container text-on-primary-container border border-outline/60 text-xs sm:text-sm font-semibold px-3.5 sm:px-4 py-1.5 rounded-xl lg:rounded-lg tracking-wide">
+          {isLoading ? "..." : room ? `${room.code}${room.semester ? ` - ${room.semester}` : ""}` : "Sala"}
         </div>
 
         <button 
@@ -51,24 +52,27 @@ export default function GroupManagementPage() {
               navigator.clipboard.writeText(window.location.href);
             }
           }}
-          className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors"
+          className="min-w-11 min-h-11 w-11 h-11 rounded-full bg-surface-high lg:bg-primary-container border border-outline flex items-center justify-center hover:bg-primary-container transition-colors active:scale-95 cursor-pointer text-accent lg:text-on-primary-container lg:ml-auto"
           aria-label="Compartilhar sala"
         >
-          <Share2 size={18} className="text-gray-700" />
+          <Share2 size={18} />
         </button>
       </header>
 
-      {/* ÁREA DE CONTEÚDO PRINCIPAL */}
-      <main className="flex-1 w-full max-w-7xl mx-auto px-4 md:px-8 py-8 pb-32">
-        <TutorGroupsPanel roomId={roomId} />
-      </main>
-
-      {/* BARRA DE NAVEGAÇÃO FIXA INFERIOR */}
+      {/* ABAS (No desktop: barra superior abaixo do header; no mobile: barra fixa inferior) */}
       <DisciplineTabBar 
         activeTab="groups" 
         roomId={roomId}
         onTabChange={handleTabChange}
+        desktopMode="top-tabs"
       />
+
+      {/* ÁREA DE CONTEÚDO PRINCIPAL */}
+      <main className="flex-1 w-full max-w-5xl lg:max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10 py-8 pb-32 lg:pb-12">
+        <TutorGroupsPanel roomId={roomId} />
+      </main>
+
+      <BottomTabBar activeTab="teacher" desktopOnly />
     </div>
   );
 }

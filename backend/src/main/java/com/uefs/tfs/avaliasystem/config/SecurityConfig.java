@@ -54,8 +54,12 @@ public class SecurityConfig {
                                 "/api/v1/auth/login",
                                 "/api/v1/auth/password/recover",
                                 "/api/v1/auth/password/reset",
+                                "/api/auth/password/recover",
+                                "/api/auth/password/reset",
                                 "/api/v1/auth/email/verify",
-                                "/api/v1/auth/email/resend"
+                                "/api/v1/auth/email/resend",
+                                "/api/v1/auth/verify-email",
+                                "/api/v1/auth/resend-verification"
                         ).permitAll()
                         .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                         .anyRequest().authenticated()

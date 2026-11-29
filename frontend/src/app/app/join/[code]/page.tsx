@@ -3,6 +3,20 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { roomService } from "../../../../services/roomService";
+import type { Room } from "../../../../types/room";
+
+// Evita POST /rooms/join duplicado em montagens concorrentes (React StrictMode / duplo acesso ao link)
+const inFlightJoins = new Map<string, Promise<Room>>();
+
+function joinRoomOnce(code: string): Promise<Room> {
+  const existing = inFlightJoins.get(code);
+  if (existing) return existing;
+  const request = roomService.joinRoom(code).finally(() => {
+    inFlightJoins.delete(code);
+  });
+  inFlightJoins.set(code, request);
+  return request;
+}
 
 export default function JoinByLinkPage() {
   const params = useParams();
@@ -30,7 +44,7 @@ export default function JoinByLinkPage() {
 
     async function attemptJoin() {
       try {
-        const joinedRoom = await roomService.joinRoom(rawCode);
+        const joinedRoom = await joinRoomOnce(rawCode);
         if (isMounted) {
           setStatus("success");
           setTimeout(() => {
@@ -42,6 +56,17 @@ export default function JoinByLinkPage() {
         const errObj = err as { response?: { status?: number; data?: { message?: string } } };
         const status = errObj.response?.status;
         const msg = errObj.response?.data?.message || "";
+
+        if (status === 401) {
+          // Sessão expirada ou token inválido: limpa o token antigo, preserva o código e manda para login/cadastro
+          if (typeof window !== "undefined") {
+            localStorage.removeItem("token");
+            localStorage.removeItem("user");
+            localStorage.setItem("pendingJoinCode", rawCode);
+          }
+          push(`/?joinCode=${rawCode}`);
+          return;
+        }
 
         if (status === 400 && msg.includes("Tutor não pode")) {
           // O próprio tutor abriu o link: redireciona para a aba do professor
@@ -66,45 +91,45 @@ export default function JoinByLinkPage() {
   }, [rawCode, push]);
 
   return (
-    <div className="w-full min-h-screen bg-[#F8F9FA] flex flex-col items-center justify-center p-6 font-sans">
-      <div className="w-full max-w-sm bg-white rounded-3xl p-8 shadow-xl border border-gray-100 flex flex-col items-center text-center">
+    <div className="w-full min-h-screen bg-bg flex flex-col items-center justify-center p-6 font-sans">
+      <div className="w-full max-w-sm bg-surface rounded-3xl p-8 shadow-xl border border-outline flex flex-col items-center text-center">
         {status === "loading" && (
           <>
-            <div className="w-14 h-14 rounded-full bg-[#EAEFFD] text-[#182860] flex items-center justify-center mb-4 animate-pulse">
-              <div className="w-6 h-6 border-3 border-[#182860] border-t-transparent rounded-full animate-spin" />
+            <div className="w-14 h-14 rounded-full bg-primary text-accent flex items-center justify-center mb-4 animate-pulse">
+              <div className="w-6 h-6 border-3 border-outline-strong border-t-transparent rounded-full animate-spin" />
             </div>
-            <h2 className="text-lg font-bold text-gray-900 mb-2">Entrando na sala...</h2>
-            <p className="text-xs text-gray-500">
-              Validando o código <span className="font-semibold text-gray-800">“{rawCode}”</span> e vinculando sua conta.
+            <h2 className="text-lg font-bold text-on-surface mb-2">Entrando na sala...</h2>
+            <p className="text-xs text-on-surface-variant">
+              Validando o código <span className="font-semibold text-on-surface">“{rawCode}”</span> e vinculando sua conta.
             </p>
           </>
         )}
 
         {status === "success" && (
           <>
-            <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4">
+            <div className="w-14 h-14 rounded-full bg-success-container text-success flex items-center justify-center mb-4">
               <svg className="w-7 h-7 stroke-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
               </svg>
             </div>
-            <h2 className="text-lg font-bold text-gray-900 mb-2">Você entrou na sala!</h2>
-            <p className="text-xs text-gray-500 mb-2">Redirecionando você para a sala de aula...</p>
+            <h2 className="text-lg font-bold text-on-surface mb-2">Você entrou na sala!</h2>
+            <p className="text-xs text-on-surface-variant mb-2">Redirecionando você para a sala de aula...</p>
           </>
         )}
 
         {status === "error" && (
           <>
-            <div className="w-14 h-14 rounded-full bg-red-100 text-red-600 flex items-center justify-center mb-4">
+            <div className="w-14 h-14 rounded-full bg-danger-container text-danger flex items-center justify-center mb-4">
               <svg className="w-7 h-7 stroke-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
               </svg>
             </div>
-            <h2 className="text-lg font-bold text-gray-900 mb-2">Não foi possível entrar</h2>
-            <p className="text-xs text-gray-500 mb-6 leading-relaxed">{errorMessage}</p>
+            <h2 className="text-lg font-bold text-on-surface mb-2">Não foi possível entrar</h2>
+            <p className="text-xs text-on-surface-variant mb-6 leading-relaxed">{errorMessage}</p>
             <button
               type="button"
               onClick={() => push("/student-rooms")}
-              className="w-full py-3 text-xs font-semibold text-white bg-[#182860] hover:bg-[#121e48] rounded-xl transition-colors cursor-pointer"
+              className="w-full py-3 text-xs font-semibold text-on-primary bg-primary hover:bg-primary-hover rounded-xl transition-colors cursor-pointer"
             >
               Ir para Minhas Salas
             </button>

@@ -85,31 +85,31 @@ export function CriterionFormModal({ isOpen, criterion, existingNames, onClose, 
         onSubmit={handleSubmit}
         onClick={(e) => e.stopPropagation()}
         noValidate // a validação é nossa, para mostrar a mensagem em português
-        className="bg-white w-full max-w-md rounded-3xl p-6 shadow-2xl relative text-gray-800 flex flex-col gap-4"
+        className="bg-surface w-full max-w-md rounded-3xl p-6 shadow-2xl relative text-on-surface flex flex-col gap-4"
       >
         <button
           onClick={onClose}
           type="button"
           aria-label="Fechar modal"
-          className="absolute top-5 right-5 text-gray-400 hover:text-gray-700 transition-colors p-1 rounded-full hover:bg-gray-100"
+          className="absolute top-5 right-5 text-on-surface-variant hover:text-on-surface transition-colors p-1 rounded-full hover:bg-surface-high"
         >
           <X size={20} />
         </button>
 
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-[#EEEDF8] text-[#4354A0] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-2xl bg-primary-container text-accent flex items-center justify-center shrink-0">
             <ListChecks size={22} />
           </div>
           <div>
-            <h2 id="criterion-form-title" className="text-xl font-bold text-gray-900 leading-tight">
+            <h2 id="criterion-form-title" className="text-xl font-bold text-on-surface leading-tight">
               {isEditing ? "Editar Critério" : "Adicionar Critério"}
             </h2>
-            <p className="text-xs text-gray-500 font-medium">Critério usado na Tabela de Desempenho</p>
+            <p className="text-xs text-on-surface-variant font-medium">Critério usado na Tabela de Desempenho</p>
           </div>
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="criterion-name" className="text-sm font-semibold text-gray-700">
+          <label htmlFor="criterion-name" className="text-sm font-semibold text-on-surface">
             Nome do critério
           </label>
           <input
@@ -126,12 +126,12 @@ export function CriterionFormModal({ isOpen, criterion, existingNames, onClose, 
             autoFocus={!isNameLocked}
             aria-invalid={Boolean(error)}
             aria-describedby={error ? "criterion-name-error" : undefined}
-            className={`w-full px-3.5 py-2.5 rounded-xl border text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 read-only:bg-gray-100 read-only:text-gray-500 ${
-              error ? "border-red-400 focus:ring-red-300" : "border-gray-300 focus:ring-[#4354A0]"
+            className={`w-full px-3.5 py-2.5 rounded-xl border text-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 read-only:bg-surface-high read-only:text-on-surface-variant ${
+              error ? "border-red-400 focus:ring-red-300" : "border-outline-strong focus:ring-accent"
             }`}
           />
           {error && (
-            <p id="criterion-name-error" role="alert" className="text-xs font-semibold text-red-600">
+            <p id="criterion-name-error" role="alert" className="text-xs font-semibold text-danger">
               {error}
             </p>
           )}
@@ -139,7 +139,7 @@ export function CriterionFormModal({ isOpen, criterion, existingNames, onClose, 
 
         <div className="flex flex-col gap-1.5">
           <div className="flex items-center justify-between gap-3">
-            <label htmlFor="criterion-weight" className="text-sm font-semibold text-gray-700">
+            <label htmlFor="criterion-weight" className="text-sm font-semibold text-on-surface">
               Peso (%)
             </label>
             <input
@@ -157,14 +157,14 @@ export function CriterionFormModal({ isOpen, criterion, existingNames, onClose, 
               }}
               aria-invalid={Boolean(weightError)}
               aria-describedby={weightError ? "criterion-weight-error" : undefined}
-              className={`w-24 px-3 py-2 text-center rounded-xl border font-bold text-sm text-gray-800 focus:outline-none focus:ring-2 ${
-                weightError ? "border-red-400 focus:ring-red-300" : "border-gray-300 focus:ring-[#4354A0]"
+              className={`w-24 px-3 py-2 text-center rounded-xl border font-bold text-sm text-on-surface focus:outline-none focus:ring-2 ${
+                weightError ? "border-red-400 focus:ring-red-300" : "border-outline-strong focus:ring-accent"
               }`}
             />
           </div>
           {/* A validação do peso fica no envio (handleSubmit) */}
           {weightError && (
-            <p id="criterion-weight-error" role="alert" className="text-xs font-semibold text-red-600">
+            <p id="criterion-weight-error" role="alert" className="text-xs font-semibold text-danger">
               {weightError}
             </p>
           )}
@@ -174,13 +174,13 @@ export function CriterionFormModal({ isOpen, criterion, existingNames, onClose, 
           <button
             type="button"
             onClick={onClose}
-            className="py-3 rounded-2xl border border-gray-300 bg-white text-gray-700 font-bold text-sm hover:bg-gray-50 transition-colors"
+            className="py-3 rounded-2xl border border-outline-strong bg-surface text-on-surface font-bold text-sm hover:bg-surface-high transition-colors"
           >
             Cancelar
           </button>
           <button
             type="submit"
-            className="py-3 rounded-2xl bg-[#4354A0] hover:bg-[#384890] text-white font-bold text-sm transition-colors"
+            className="py-3 rounded-2xl bg-primary hover:bg-primary-hover text-on-primary font-bold text-sm transition-colors"
           >
             {isEditing ? "Salvar" : "Adicionar"}
           </button>

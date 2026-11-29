@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { ThemeProvider } from "@/components/ui/ThemeProvider";
+import { RouteAuthGuard } from "@/components/ui/RouteAuthGuard";
 import "./globals.css";
 
 // src/app/layout.tsx
@@ -27,9 +29,14 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col bg-bg text-on-surface">
+        <ThemeProvider />
+        <RouteAuthGuard />
+        {children}
+      </body>
     </html>
   );
 }

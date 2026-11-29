@@ -36,17 +36,17 @@ export function SelfAssessmentGrade({
 
   return (
     <div
-      className={`w-full bg-white rounded-[2rem] border border-gray-200 px-6 py-4 shadow-xs flex items-center justify-between gap-4 ${className}`}
+      className={`w-full bg-surface rounded-[2rem] border border-outline px-6 py-4 shadow-xs flex items-center justify-between gap-4 ${className}`}
       data-testid="self-assessment-grade"
     >
       <div className="flex flex-col items-start gap-1 min-w-0">
-        <p className="text-sm sm:text-base font-bold text-gray-900 uppercase tracking-tight">
+        <p className="text-sm sm:text-base font-bold text-on-surface uppercase tracking-tight">
           SUA NOTA DA SESSÃO
         </p>
 
         {!hasPublishedGrade ? (
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-500">
-            <Clock size={13} className="text-gray-400 shrink-0" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-on-surface-variant">
+            <Clock size={13} className="text-on-surface-variant shrink-0" aria-hidden="true" />
             <span>Nota pendente de publicação</span>
           </span>
         ) : isModified ? (
@@ -58,20 +58,20 @@ export function SelfAssessmentGrade({
                 ? `Nota Modificada pelo Tutor — Justificativa: ${justification}`
                 : "Nota Modificada pelo Tutor"
             }
-            className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 border border-amber-300 px-3 py-0.5 text-xs font-semibold text-amber-900"
+            className="inline-flex items-center gap-1.5 rounded-full bg-warning-container border border-warning/40 px-3 py-0.5 text-xs font-semibold text-on-warning-container"
           >
-            <AlertCircle size={14} className="text-amber-700 shrink-0" aria-hidden="true" />
+            <AlertCircle size={14} className="text-on-warning-container shrink-0" aria-hidden="true" />
             <span>Nota Modificada pelo Tutor</span>
           </span>
         ) : (
-          <span className="text-xs font-medium text-emerald-600 font-semibold">
+          <span className="text-xs font-medium text-success font-semibold">
             Nota liberada
           </span>
         )}
       </div>
 
       <div className="shrink-0 flex flex-col items-center">
-        <span className="text-2xl font-semibold text-gray-900 border-b border-gray-300 px-3 pb-0.5 leading-tight">
+        <span className="text-2xl font-semibold text-on-surface border-b border-outline-strong px-3 pb-0.5 leading-tight">
           {formattedScore}
         </span>
       </div>

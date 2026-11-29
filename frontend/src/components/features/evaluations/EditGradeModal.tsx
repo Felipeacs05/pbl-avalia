@@ -103,7 +103,7 @@ function EditGradeModalContent({
       aria-modal="true"
       aria-labelledby={titleId}
       data-testid="edit-grade-modal"
-      className="fixed inset-0 z-50 bg-[#F5F5F5] flex flex-col overflow-y-auto font-sans"
+      className="fixed inset-0 z-50 bg-bg flex flex-col overflow-y-auto font-sans"
     >
       {/* Top Header responsivo idêntico às demais telas */}
       <ProblemDetailsHeader
@@ -128,28 +128,28 @@ function EditGradeModalContent({
         <div className="w-full md:w-1/2 flex flex-col gap-5">
           {/* Título em cápsula no mobile / Card no desktop */}
           <div className="w-full flex justify-center md:hidden">
-            <div className="w-full max-w-[300px] bg-white border border-gray-200 rounded-full py-3 px-8 shadow-xs text-center">
+            <div className="w-full max-w-[300px] bg-surface border border-outline rounded-full py-3 px-8 shadow-xs text-center">
               <h2
                 id={titleId}
-                className="text-2xl font-bold text-gray-900 tracking-tight"
+                className="text-2xl font-bold text-on-surface tracking-tight"
               >
                 Revisão de notas
               </h2>
             </div>
           </div>
 
-          <div className="hidden md:block bg-white rounded-2xl shadow-sm border border-gray-100 p-6 w-full">
-            <h2 className="text-2xl font-bold text-gray-900 leading-tight mb-2">
+          <div className="hidden md:block bg-surface rounded-2xl shadow-sm border border-outline p-6 w-full">
+            <h2 className="text-2xl font-bold text-on-surface leading-tight mb-2">
               Revisão de notas
             </h2>
-            <div className="w-full h-px bg-gray-200 mb-3" />
-            <p className="text-sm text-gray-500 leading-relaxed">
+            <div className="w-full h-px bg-surface-high mb-3" />
+            <p className="text-sm text-on-surface-variant leading-relaxed">
               Altere a nota no campo ao lado do nome do aluno e descreva obrigatoriamente a justificativa da mudança para habilitar o salvamento.
             </p>
           </div>
 
           {/* Barra do aluno com input de nota editável à direita */}
-          <div className="w-full rounded-full bg-gradient-to-r from-[#313B72] to-[#4354A0] border-[3px] border-[#6473BC] p-2 pr-3 text-white shadow-md flex items-center justify-between gap-3">
+          <div className="w-full rounded-full bg-gradient-to-r from-primary to-primary-container border-[3px] border-outline-strong p-2 pr-3 text-white shadow-md flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <Avatar
                 src={student.avatarUrl}
@@ -179,7 +179,7 @@ function EditGradeModalContent({
                   if (localError) setLocalError(null);
                 }}
                 disabled={isSubmitting}
-                className="w-[82px] py-1.5 px-3 rounded-full bg-[#364385] border-2 border-[#7585CC] text-center font-bold text-white text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-white shadow-inner"
+                className="w-[82px] py-1.5 px-3 rounded-full bg-primary border-2 border-outline-strong text-center font-bold text-on-primary text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-white shadow-inner"
               />
             </div>
           </div>
@@ -191,7 +191,7 @@ function EditGradeModalContent({
               disabled={!canSave}
               aria-label="Salvar Nota"
               data-testid="save-adjusted-grade-btn"
-              className="w-full bg-[#757DC3] hover:bg-[#636BAE] active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full bg-primary hover:bg-primary-hover active:scale-[0.99] text-on-primary py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Plus size={18} strokeWidth={2.5} aria-hidden="true" />
               <span>{isSubmitting ? "Salvando..." : "Salvar Nota"}</span>
@@ -203,7 +203,7 @@ function EditGradeModalContent({
         <div className="w-full md:w-1/2 flex flex-col gap-3 flex-1">
           <label
             htmlFor={justificationId}
-            className="text-xl sm:text-2xl md:text-lg font-bold text-gray-900 text-center md:text-left tracking-tight"
+            className="text-xl sm:text-2xl md:text-lg font-bold text-on-surface text-center md:text-left tracking-tight"
           >
             Justificativa da mudança
           </label>
@@ -220,21 +220,21 @@ function EditGradeModalContent({
             }}
             disabled={isSubmitting}
             placeholder="Descreva obrigatoriamente o motivo pedagógico para a alteração da nota..."
-            className="w-full rounded-[1.5rem] border border-gray-300 bg-white p-4 text-sm sm:text-base text-gray-900 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#4354A0] resize-none min-h-[185px]"
+            className="w-full rounded-[1.5rem] border border-outline-strong bg-surface p-4 text-sm sm:text-base text-on-surface shadow-xs focus:outline-none focus:ring-2 focus:ring-accent resize-none min-h-[185px]"
           />
 
           {!isGradeChanged && isValidNumber && (
-            <p className="text-xs text-gray-500 text-center md:text-left">
+            <p className="text-xs text-on-surface-variant text-center md:text-left">
               Clique na nota ao lado do nome do aluno para alterá-la e preencha a justificativa para habilitar o salvamento.
             </p>
           )}
           {isGradeChanged && !hasJustification && (
-            <p className="text-xs text-amber-700 font-medium text-center md:text-left">
+            <p className="text-xs text-on-warning-container font-medium text-center md:text-left">
               * A justificativa da mudança é obrigatória quando a nota é alterada.
             </p>
           )}
           {!isValidNumber && gradeText.trim() !== "" && (
-            <p role="alert" className="text-xs text-red-600 font-semibold text-center md:text-left">
+            <p role="alert" className="text-xs text-danger font-semibold text-center md:text-left">
               Informe uma nota válida entre 0 e 10.
             </p>
           )}
@@ -242,7 +242,7 @@ function EditGradeModalContent({
           {displayError && (
             <div
               role="alert"
-              className="w-full rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-xs sm:text-sm font-semibold text-red-700 text-center"
+              className="w-full rounded-2xl border border-danger/40 bg-danger-container px-4 py-3 text-xs sm:text-sm font-semibold text-on-danger-container text-center"
             >
               {displayError}
             </div>
@@ -254,7 +254,7 @@ function EditGradeModalContent({
               type="submit"
               disabled={!canSave}
               aria-label="Salvar Nota"
-              className="w-full bg-[#757DC3] hover:bg-[#636BAE] active:scale-[0.99] text-white py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full bg-primary hover:bg-primary-hover active:scale-[0.99] text-on-primary py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Plus size={18} strokeWidth={2.5} aria-hidden="true" />
               <span>{isSubmitting ? "Salvando..." : "Salvar Nota"}</span>

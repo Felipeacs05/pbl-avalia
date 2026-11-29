@@ -89,6 +89,20 @@ public class SessionRoleAssignmentService {
         );
     }
 
+    @Transactional
+    public void removeRole(UUID sessionId, SessionRole role, UUID requesterId) {
+        TutoringSession session = tutoringSessionRepository.findById(sessionId)
+                .orElseThrow(() -> new IllegalArgumentException("Sessão não encontrada com id: " + sessionId));
+
+        UUID roomTutorId = session.getProblem().getRoom().getTutor().getId();
+        if (!roomTutorId.equals(requesterId)) {
+            throw new SecurityException(NOT_TUTOR_MESSAGE);
+        }
+
+        sessionRoleAssignmentRepository.findBySessionIdAndRole(sessionId, role)
+                .ifPresent(sessionRoleAssignmentRepository::delete);
+    }
+
     public double calculateSessionGrade(
             UUID sessionId,
             UUID studentId,

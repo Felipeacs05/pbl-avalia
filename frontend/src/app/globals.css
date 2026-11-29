@@ -1,28 +1,137 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --avalia-bg: #1C1814;
+  --avalia-surface: #26211B;
+  --avalia-surface-high: #2E2821;
+  --avalia-surface-highest: #3A3229;
+  --avalia-primary: #864633;
+  --avalia-primary-hover: #9A543E;
+  --avalia-on-primary: #F6EDDD;
+  --avalia-on-primary-subtle: #F0DCCB;
+  --avalia-primary-container: #3A2F27;
+  --avalia-on-primary-container: #F0C9A8;
+  --avalia-on-surface: #E8DFD0;
+  --avalia-on-surface-variant: #B3A793;
+  --avalia-outline: #38312A;
+  --avalia-outline-strong: #7A6A58;
+  --avalia-accent: #E0A66B;
+  --avalia-on-accent: #2A1D10;
+  --avalia-error: #E58B7E;
+  --avalia-danger-outline: #9E5B52;
+  --avalia-error-container: #442622;
+  --avalia-on-error-container: #F6C8C1;
+  --avalia-success: #86B892;
+  --avalia-success-container: #233528;
+  --avalia-on-success-container: #CBE6D1;
+  --avalia-warning: #E0B46B;
+  --avalia-warning-container: #3D301C;
+  --avalia-on-warning-container: #F4DCB0;
+
+  /* 8 matizes determinísticos de salas (todos >= 5.4:1 com --avalia-on-primary) */
+  --avalia-room-0: #864633;
+  --avalia-room-1: #7A5A22;
+  --avalia-room-2: #55612E;
+  --avalia-room-3: #3F6650;
+  --avalia-room-4: #2F626A;
+  --avalia-room-5: #46598A;
+  --avalia-room-6: #6E4569;
+  --avalia-room-7: #8A4452;
+
+  scrollbar-color: var(--avalia-outline-strong) var(--avalia-bg);
+  accent-color: var(--avalia-accent);
+}
+
+/* Modo claro clássico do Avalia (branco/cinza claro + azul índigo original) */
+[data-theme="light"] {
+  color-scheme: light;
+  --avalia-bg: #F3F4F6;
+  --avalia-surface: #FFFFFF;
+  --avalia-surface-high: #EEF0F6;
+  --avalia-surface-highest: #E2E6F0;
+  --avalia-primary: #3B4C9B;
+  --avalia-primary-hover: #2C3A7D;
+  --avalia-on-primary: #FFFFFF;
+  --avalia-on-primary-subtle: #F5F7FC;
+  --avalia-primary-container: #E8EBF7;
+  --avalia-on-primary-container: #182860;
+  --avalia-on-surface: #111827;
+  --avalia-on-surface-variant: #4B5563;
+  --avalia-outline: #E5E7EB;
+  --avalia-outline-strong: #6B7280;
+  --avalia-accent: #182860;
+  --avalia-on-accent: #FFFFFF;
+  --avalia-error: #C81E1E;
+  --avalia-danger-outline: #C81E1E;
+  --avalia-error-container: #FDE8E8;
+  --avalia-on-error-container: #9B1C1C;
+  --avalia-success: #15803D;
+  --avalia-success-container: #DCFCE7;
+  --avalia-on-success-container: #14532D;
+  --avalia-warning: #B45309;
+  --avalia-warning-container: #FEF3C7;
+  --avalia-on-warning-container: #78350F;
+
+  /* 8 matizes determinísticos clássicos (todos >= 4.5:1 com branco) */
+  --avalia-room-0: #3F4A9A;
+  --avalia-room-1: #2563EB;
+  --avalia-room-2: #0F766E;
+  --avalia-room-3: #15803D;
+  --avalia-room-4: #4F46E5;
+  --avalia-room-5: #6D28D9;
+  --avalia-room-6: #B45309;
+  --avalia-room-7: #BE123C;
+
+  scrollbar-color: var(--avalia-outline-strong) var(--avalia-bg);
+  accent-color: var(--avalia-accent);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-bg: var(--avalia-bg);
+  --color-surface: var(--avalia-surface);
+  --color-surface-high: var(--avalia-surface-high);
+  --color-surface-highest: var(--avalia-surface-highest);
+  --color-primary: var(--avalia-primary);
+  --color-primary-hover: var(--avalia-primary-hover);
+  --color-on-primary: var(--avalia-on-primary);
+  --color-on-primary-subtle: var(--avalia-on-primary-subtle);
+  --color-primary-container: var(--avalia-primary-container);
+  --color-on-primary-container: var(--avalia-on-primary-container);
+  --color-on-surface: var(--avalia-on-surface);
+  --color-on-surface-variant: var(--avalia-on-surface-variant);
+  --color-outline: var(--avalia-outline);
+  --color-outline-strong: var(--avalia-outline-strong);
+  --color-accent: var(--avalia-accent);
+  --color-on-accent: var(--avalia-on-accent);
+  --color-danger: var(--avalia-error);
+  --color-danger-outline: var(--avalia-danger-outline);
+  --color-danger-container: var(--avalia-error-container);
+  --color-on-danger-container: var(--avalia-on-error-container);
+  --color-success: var(--avalia-success);
+  --color-success-container: var(--avalia-success-container);
+  --color-on-success-container: var(--avalia-on-success-container);
+  --color-warning: var(--avalia-warning);
+  --color-warning-container: var(--avalia-warning-container);
+  --color-on-warning-container: var(--avalia-on-warning-container);
+  --color-room-0: var(--avalia-room-0);
+  --color-room-1: var(--avalia-room-1);
+  --color-room-2: var(--avalia-room-2);
+  --color-room-3: var(--avalia-room-3);
+  --color-room-4: var(--avalia-room-4);
+  --color-room-5: var(--avalia-room-5);
+  --color-room-6: var(--avalia-room-6);
+  --color-room-7: var(--avalia-room-7);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--avalia-bg);
+  color: var(--avalia-on-surface);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  line-height: 1.5;
 }
 
 dialog:modal {
@@ -32,6 +141,6 @@ dialog:modal {
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background: rgb(0 0 0 / 0.6);
+  background: rgb(16 12 9 / 0.72);
   backdrop-filter: blur(4px);
 }

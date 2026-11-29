@@ -36,10 +36,10 @@ export function ResetPasswordForm({ token, successMessage, error, isSubmitting =
   if (successMessage) {
     return (
       <div className="space-y-4 w-full max-w-sm text-center">
-        <div role="status" className="p-3 text-sm text-green-800 bg-green-50 rounded-lg border border-green-200">
+        <div role="status" className="p-3 text-sm text-on-success-container bg-success-container rounded-lg border border-success/40">
           {successMessage}
         </div>
-        <Link href="/" className="inline-block text-sm font-semibold text-[#182860] hover:text-[#757DC3] hover:underline">
+        <Link href="/" className="inline-block text-sm font-semibold text-accent hover:text-accent hover:underline">
           Ir para o login
         </Link>
       </div>
@@ -49,13 +49,13 @@ export function ResetPasswordForm({ token, successMessage, error, isSubmitting =
   return (
     <form onSubmit={handleSubmit} className="space-y-4 w-full max-w-sm">
       {shownError && (
-        <div role="alert" className="p-3 text-xs text-red-600 bg-red-100 rounded-lg border border-red-200">
+        <div role="alert" className="p-3 text-xs text-danger bg-danger-container rounded-lg border border-danger/40">
           {shownError}
         </div>
       )}
 
       <div>
-        <label htmlFor="new-password" className="block text-sm font-medium text-gray-700 mb-1">Nova senha</label>
+        <label htmlFor="new-password" className="block text-sm font-medium text-on-surface mb-1">Nova senha</label>
         <input
           id="new-password"
           type="password"
@@ -64,12 +64,12 @@ export function ResetPasswordForm({ token, successMessage, error, isSubmitting =
           required
           placeholder="••••••••"
           disabled={isSubmitting}
-          className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#757DC3] text-black placeholder-gray-500 disabled:opacity-60"
+          className="w-full p-3 border border-outline-strong rounded-xl focus:outline-none focus:ring-2 focus:ring-accent text-on-surface placeholder:text-on-surface-variant disabled:opacity-60"
         />
       </div>
 
       <div>
-        <label htmlFor="confirm-password" className="block text-sm font-medium text-gray-700 mb-1">Confirmar senha</label>
+        <label htmlFor="confirm-password" className="block text-sm font-medium text-on-surface mb-1">Confirmar senha</label>
         <input
           id="confirm-password"
           type="password"
@@ -78,7 +78,7 @@ export function ResetPasswordForm({ token, successMessage, error, isSubmitting =
           required
           placeholder="••••••••"
           disabled={isSubmitting}
-          className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#757DC3] text-black placeholder-gray-500 disabled:opacity-60"
+          className="w-full p-3 border border-outline-strong rounded-xl focus:outline-none focus:ring-2 focus:ring-accent text-on-surface placeholder:text-on-surface-variant disabled:opacity-60"
         />
       </div>
 

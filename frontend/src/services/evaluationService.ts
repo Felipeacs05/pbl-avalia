@@ -1,6 +1,7 @@
 // src/services/evaluationService.ts
-import type { EvaluationStatus, EvaluationType, SelfEvaluationSubmission } from "../types/evaluation";
+import type { EvaluationStatus, EvaluationType, PeerEvaluationSubmission, SelfEvaluationSubmission } from "../types/evaluation";
 import { evaluationMock } from "../mocks/evaluationMock";
+import { peerEvaluationMock } from "../mocks/peerEvaluation.mock";
 import { selfEvaluationMock } from "../mocks/selfEvaluation.mock";
 import { USE_REAL_API } from "./apiMode";
 import { authFetch } from "./authFetch";
@@ -136,6 +137,48 @@ export const evaluationService = {
       } catch (peerErr) {
         console.warn("Peer assessment submit warning:", peerErr);
       }
+    }
+  },
+
+  /**
+   * Submete as avaliações entre pares individuais dos colegas de grupo para um problema.
+   */
+  async submitPeerEvaluation(
+    problemId: string,
+    data: PeerEvaluationSubmission
+  ): Promise<void> {
+    if (!USE_REAL_API) {
+      await peerEvaluationMock.submit(problemId, data);
+      return;
+    }
+
+    const payload = data.evaluations.map((item) => {
+      const avg =
+        (Number(item.scores.content ?? 0) +
+          Number(item.scores.participation ?? 0) +
+          Number(item.scores.behavior ?? 0)) /
+        3;
+      const finalScore = Math.min(10, Math.max(0, Math.round(avg * 10) / 10));
+      return {
+        targetId: item.studentId,
+        score: finalScore,
+        comment: item.comment?.trim() || "Avaliação de pares",
+      };
+    });
+
+    const response = await authFetch(`${BASE_URL}/${problemId}/peer-assessments`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      const errBody = await response.json().catch(() => null);
+      throw {
+        status: response.status,
+        response: { status: response.status },
+        message: errBody?.message || "Não foi possível enviar a avaliação entre pares.",
+      };
     }
   },
 };

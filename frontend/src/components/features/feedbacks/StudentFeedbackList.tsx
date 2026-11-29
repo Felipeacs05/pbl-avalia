@@ -39,7 +39,7 @@ export function StudentFeedbackList({
     return (
       <div
         role="status"
-        className="w-full rounded-2xl bg-white/10 p-6 text-center text-sm font-medium text-gray-600"
+        className="w-full rounded-2xl bg-white/10 p-6 text-center text-sm font-medium text-on-surface-variant"
       >
         Carregando feedbacks...
       </div>
@@ -50,7 +50,7 @@ export function StudentFeedbackList({
     return (
       <div
         role="alert"
-        className="w-full rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700"
+        className="w-full rounded-2xl border border-danger/40 bg-danger-container px-4 py-3 text-sm font-semibold text-on-danger-container"
       >
         {error}
       </div>
@@ -59,7 +59,7 @@ export function StudentFeedbackList({
 
   if (feedbacks.length === 0) {
     return (
-      <p className="w-full py-8 text-center text-sm text-gray-500">
+      <p className="w-full py-8 text-center text-sm text-on-surface-variant">
         Você ainda não recebeu feedbacks.
       </p>
     );
@@ -79,29 +79,29 @@ export function StudentFeedbackList({
           <li
             key={`${safeProblemTitle}-${item.createdAt}-${index}`}
             role="listitem"
-            className="rounded-2xl bg-[#090F2C] border border-white/25 p-4 text-white shadow-sm"
+            className="rounded-2xl bg-surface-high border border-outline border-l-4 border-l-primary p-4 text-on-surface shadow-sm"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-white/15">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-outline">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#1A2352] border border-[#4A5699] text-white">
-                  Privado
+                <span className="text-xs font-semibold px-3 py-1 rounded-lg bg-primary-container border border-outline-strong text-on-primary-container">
+                  {item.targetType === "CLASS" ? "Geral" : "Privado"}
                 </span>
-                <span className="text-xs font-bold text-white/90">
+                <span className="text-xs font-bold text-on-surface">
                   {safeTutorName}
                 </span>
               </div>
-              <div className="flex items-center gap-2 text-xs font-semibold text-white/80">
+              <div className="flex items-center gap-2 text-xs font-semibold text-on-surface-variant">
                 <span>{safeDate}</span>
                 <span>-</span>
                 <span>{safeProblemTitle}</span>
               </div>
             </div>
 
-            <p className="text-sm text-white/95 leading-relaxed font-medium">
+            <p className="text-sm text-on-surface leading-relaxed font-medium">
               {safeText}
             </p>
 
-            <div className="mt-3 pt-2 flex items-center justify-end text-xs font-bold text-emerald-400">
+            <div className="mt-3 pt-2 flex items-center justify-end text-xs font-bold text-success">
               <span>Nota: {safeGrade}</span>
             </div>
           </li>

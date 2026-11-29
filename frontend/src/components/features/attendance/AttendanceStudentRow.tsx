@@ -25,6 +25,7 @@ export interface StudentRoleState {
 }
 
 interface AttendanceStudentRowProps {
+  roomId?: string;
   student: AttendanceRow;
   roleState?: StudentRoleState;
   occupiedRoles?: Partial<Record<SessionRole, OccupiedRoleInfo>>;
@@ -50,6 +51,7 @@ function formatRecordedTime(recordedAt: string): string {
 }
 
 export function AttendanceStudentRow({
+  roomId,
   student,
   roleState,
   occupiedRoles = {},
@@ -68,8 +70,8 @@ export function AttendanceStudentRow({
   const role = roleState?.role ?? null;
   const roleBorder = role ? SESSION_ROLE_STYLES[role].border : null;
   const rowTone = isPresentLike
-    ? `bg-[#3B4C9B] ${roleBorder ?? "border-[#4F5FB5]"} text-white`
-    : `bg-[#71717A] ${roleBorder ?? "border-[#27272A]"} text-white`;
+    ? `bg-surface ${roleBorder ?? "border-outline"} text-on-surface`
+    : `bg-surface/65 ${roleBorder ?? "border-outline/70"} text-on-surface-variant`;
   const isSaving = student.isSaving || Boolean(roleState?.isSaving);
   // só presentes/atrasados recebem papel
   const canOpenRoleModal = isPresentLike || role !== null;
@@ -81,8 +83,8 @@ export function AttendanceStudentRow({
   };
 
   const actionButtonTone = isPresentLike
-    ? "bg-white/15 text-white hover:bg-white/25 active:bg-white/30"
-    : "bg-black/30 text-white hover:bg-black/40 active:bg-black/50";
+    ? "bg-surface-high text-on-surface hover:bg-primary-container hover:text-accent active:scale-95"
+    : "bg-surface-high/70 text-on-surface-variant hover:bg-surface-highest hover:text-on-surface active:scale-95";
 
   const displayRole = role ? SESSION_ROLE_LABELS[role] : "Membro";
   const effectiveTags = student.tags || localTags;
@@ -91,7 +93,7 @@ export function AttendanceStudentRow({
     <>
       <li
         aria-busy={isSaving}
-        className={`w-full rounded-full border-2 p-1.5 pr-3 sm:p-2 sm:pr-4 flex items-center gap-2 sm:gap-3.5 shadow-sm transition-colors duration-200 ${rowTone}`}
+        className={`w-full rounded-2xl border-2 p-2 sm:p-2.5 pr-2.5 sm:pr-3.5 flex items-center gap-2.5 sm:gap-3.5 shadow-sm transition-colors duration-200 ${rowTone}`}
       >
         <Avatar
           src={student.avatarUrl}
@@ -109,7 +111,7 @@ export function AttendanceStudentRow({
             {role ? (
               <span
                 title={SESSION_ROLE_LABELS[role]}
-                className={`min-w-0 truncate rounded-full px-2 py-0.5 font-bold leading-4 ${SESSION_ROLE_STYLES[role].badge}`}
+                className={`min-w-0 truncate rounded-lg px-2 py-0.5 font-bold leading-4 ${SESSION_ROLE_STYLES[role].badge}`}
               >
                 {ROLE_SHORT_LABELS[role]}
               </span>
@@ -169,8 +171,8 @@ export function AttendanceStudentRow({
             aria-label={`Presença de ${student.name}: ${statusOption?.label ?? "não registrada"}`}
             aria-haspopup="dialog"
             title={statusOption ? `Presença: ${statusOption.label}` : "Registrar presença"}
-            className={`min-h-11 min-w-11 w-11 h-11 rounded-full flex items-center justify-center transition-all active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-white ${
-              statusOption ? "bg-white text-[#3B4C9B]" : actionButtonTone
+            className={`min-h-11 min-w-11 w-11 h-11 rounded-full flex items-center justify-center transition-all active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-accent ${
+              statusOption ? "bg-primary-container text-accent border border-outline-strong" : actionButtonTone
             }`}
           >
             {statusOption ? statusOption.icon : <ClipboardCheck size={20} aria-hidden="true" />}
@@ -205,6 +207,7 @@ export function AttendanceStudentRow({
       {/* Modal de Inserção de Tags */}
       <StudentTagsModal
         isOpen={isTagsModalOpen}
+        roomId={roomId}
         studentName={student.name}
         initialTags={effectiveTags}
         onClose={() => setIsTagsModalOpen(false)}

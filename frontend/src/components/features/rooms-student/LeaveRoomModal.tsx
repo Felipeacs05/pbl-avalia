@@ -56,7 +56,7 @@ export function LeaveRoomModal({
       aria-labelledby={titleId}
       aria-describedby={descriptionId}
       onCancel={handleCancel}
-      className="m-auto w-full max-w-md rounded-3xl border-0 bg-white p-0 text-gray-800 shadow-2xl"
+      className="m-auto w-full max-w-md rounded-3xl border border-outline bg-surface p-0 text-on-surface shadow-2xl"
     >
       <div className="relative flex flex-col gap-4 p-6">
         <button
@@ -64,23 +64,23 @@ export function LeaveRoomModal({
           onClick={onClose}
           disabled={isLeaving}
           aria-label="Fechar"
-          className="absolute top-5 right-5 rounded-full p-1 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700 disabled:opacity-50"
+          className="absolute top-3 right-3 min-w-11 min-h-11 flex items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-surface-high hover:text-on-surface disabled:opacity-50 cursor-pointer"
         >
           <X size={20} aria-hidden="true" />
         </button>
 
-        <div className="flex items-center gap-3 pr-8">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-red-100 text-red-600">
+        <div className="flex items-center gap-3 pr-10">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-danger-container text-on-danger-container">
             <AlertTriangle size={20} aria-hidden="true" />
           </div>
-          <h2 id={titleId} className="text-lg font-bold leading-tight text-gray-900">
+          <h2 id={titleId} className="text-lg font-bold leading-tight text-on-surface">
             Sair de {roomName}?
           </h2>
         </div>
 
-        <div id={descriptionId} className="space-y-2 text-sm leading-relaxed text-gray-600">
+        <div id={descriptionId} className="space-y-2 text-sm leading-relaxed text-on-surface-variant">
           <p>
-            Ao confirmar a saída da sala <strong className="font-semibold text-gray-900">{roomName}</strong>:
+            Ao confirmar a saída da sala <strong className="font-semibold text-on-surface">{roomName}</strong>:
           </p>
           <ul className="list-disc space-y-1 pl-5">
             <li>Seus dados, notas e histórico serão mantidos no sistema.</li>
@@ -92,7 +92,7 @@ export function LeaveRoomModal({
         {error && (
           <p
             role="alert"
-            className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700"
+            className="rounded-xl border border-danger/40 bg-danger-container px-3 py-2 text-xs font-semibold text-on-danger-container"
           >
             {error}
           </p>
@@ -104,7 +104,7 @@ export function LeaveRoomModal({
             onClick={onClose}
             disabled={isLeaving}
             autoFocus
-            className="cursor-pointer rounded-2xl border border-gray-300 bg-white py-3 text-sm font-bold text-gray-700 transition-colors hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60"
+            className="min-h-11 cursor-pointer rounded-2xl border border-outline-strong bg-surface-high py-3 text-sm font-bold text-on-surface transition-colors hover:bg-primary-container disabled:cursor-not-allowed disabled:opacity-60"
           >
             Cancelar
           </button>
@@ -112,7 +112,7 @@ export function LeaveRoomModal({
             type="button"
             onClick={() => void onConfirm()}
             disabled={isLeaving}
-            className="flex cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#FF2957] py-3 text-sm font-bold text-white transition-colors hover:bg-[#E01E48] disabled:cursor-not-allowed disabled:opacity-70"
+            className="min-h-11 flex cursor-pointer items-center justify-center gap-2 rounded-2xl bg-danger-container border border-danger/50 py-3 text-sm font-bold text-on-danger-container transition-all hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-70"
           >
             {isLeaving && <Loader2 size={16} className="animate-spin" aria-hidden="true" />}
             <span>Sair da sala</span>

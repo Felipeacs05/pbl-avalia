@@ -33,9 +33,9 @@ export function GroupList({
         />
       ))}
       {groups.length === 0 && (
-        <div className="col-span-full py-16 text-center bg-white rounded-[1.5rem] border border-gray-200/80 shadow-xs">
-          <p className="text-gray-500 font-medium text-sm">Nenhum grupo criado ainda.</p>
-          <p className="text-gray-400 text-xs mt-1">Clique no botão acima para criar o primeiro grupo desta matéria.</p>
+        <div className="col-span-full py-16 text-center bg-surface rounded-[1.5rem] border border-outline/80 shadow-xs">
+          <p className="text-on-surface-variant font-medium text-sm">Nenhum grupo criado ainda.</p>
+          <p className="text-on-surface-variant text-xs mt-1">Clique no botão acima para criar o primeiro grupo desta matéria.</p>
         </div>
       )}
     </div>

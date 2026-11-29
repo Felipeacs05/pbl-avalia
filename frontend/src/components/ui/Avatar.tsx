@@ -49,7 +49,7 @@ export function Avatar({
 
   return (
     <div
-      className={`${sizeClassName} relative shrink-0 overflow-hidden rounded-full border-2 border-white/40 bg-[#2D3A74] flex items-center justify-center`}
+      className={`${sizeClassName} relative shrink-0 overflow-hidden rounded-full border-2 border-outline-strong/70 bg-primary-container flex items-center justify-center`}
     >
       {showImage ? (
         // eslint-disable-next-line @next/next/no-img-element
@@ -63,11 +63,11 @@ export function Avatar({
           onError={() => setFailedSrc(src ?? null)}
         />
       ) : displayInitials ? (
-        <span className="text-white/90 text-sm font-bold select-none" aria-hidden="true">
+        <span className="text-on-primary-container text-sm font-bold select-none" aria-hidden="true">
           {displayInitials}
         </span>
       ) : (
-        <User className="text-white/80" size={22} aria-hidden="true" />
+        <User className="text-on-primary-container" size={22} aria-hidden="true" />
       )}
     </div>
   );

@@ -59,49 +59,49 @@ export function PhotoRosterList({ roomId }: PhotoRosterListProps) {
   };
 
   return (
-    <div className="w-full max-w-5xl mx-auto flex flex-col items-center">
-      {/* 1. Destaque Central: Título "Carômetro" */}
-      <div className="w-full max-w-sm sm:max-w-md bg-white rounded-[2rem] py-4 sm:py-4.5 px-8 shadow-sm border border-gray-100/80 mb-6 sm:mb-8 text-center">
-        <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
+    <div className="w-full max-w-5xl lg:max-w-none mx-auto flex flex-col items-center lg:items-start">
+      {/* 1. Destaque Central: Título "Carômetro" (informativo, sem formato de pílula/botão) */}
+      <div className="w-full mb-6 sm:mb-8 lg:mb-6 text-center lg:text-left">
+        <h2 className="text-2xl sm:text-3xl lg:text-[32px] lg:leading-[1.15] font-bold text-on-surface tracking-tight">
           Carômetro
         </h2>
       </div>
 
       {/* 2. Conteúdo / Lista de Alunos */}
       {isLoading ? (
-        <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+        <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-3.5 sm:gap-4 lg:gap-5">
           {[1, 2, 3].map((n) => (
             <div
               key={n}
-              className="w-full h-16 bg-gray-200/80 rounded-full animate-pulse"
+              className="w-full h-16 lg:h-44 bg-surface-high/80 rounded-full lg:rounded-[20px] animate-pulse"
             />
           ))}
         </div>
       ) : error ? (
-        <div className="w-full max-w-md bg-red-50 border border-red-200 rounded-2xl p-5 text-center flex flex-col items-center gap-3">
+        <div className="w-full max-w-md bg-danger-container border border-danger/40 rounded-2xl p-5 text-center flex flex-col items-center gap-3">
           <AlertCircle className="text-red-500" size={32} />
-          <p className="text-sm text-red-700 font-medium">{error}</p>
+          <p className="text-sm text-on-danger-container font-medium">{error}</p>
           <button
             onClick={() => refreshStudents()}
-            className="flex items-center gap-2 text-xs font-semibold text-red-800 bg-red-100 hover:bg-red-200 px-4 py-2 rounded-xl transition-colors cursor-pointer"
+            className="flex items-center gap-2 text-xs font-semibold text-on-danger-container bg-danger-container hover:bg-danger-container px-4 py-2 rounded-xl transition-colors cursor-pointer"
           >
             <RefreshCw size={14} />
             Tentar novamente
           </button>
         </div>
       ) : students.length === 0 ? (
-        <div className="w-full max-w-md text-center py-12 px-4 bg-white/60 border border-gray-100 rounded-3xl">
-          <Users size={44} className="mx-auto text-gray-300 mb-3" />
-          <p className="text-base font-semibold text-gray-700">
+        <div className="w-full max-w-md text-center py-12 px-4 bg-surface/60 border border-outline rounded-3xl">
+          <Users size={44} className="mx-auto text-on-surface-variant mb-3" />
+          <p className="text-base font-semibold text-on-surface">
             Nenhum aluno cadastrado
           </p>
-          <p className="text-xs text-gray-400 mt-1">
+          <p className="text-xs text-on-surface-variant mt-1">
             Os alunos matriculados nesta sala aparecerão aqui.
           </p>
         </div>
       ) : (
-        /* Responsividade: Mobile 1 coluna | Desktop Grid 2 a 3 colunas */
-        <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+        /* Responsividade: Mobile 1 coluna | Tablet 2 colunas | Desktop auto-fill 220px */
+        <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-3.5 sm:gap-4 lg:gap-5">
           {students.map((student) => (
             <StudentCard
               key={student.id}

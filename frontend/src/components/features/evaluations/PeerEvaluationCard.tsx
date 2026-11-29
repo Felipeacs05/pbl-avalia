@@ -59,7 +59,7 @@ export function PeerEvaluationCard({
   const contentId = `peer-card-content-${peer.id}`;
 
   return (
-    <div className={`rounded-2xl border transition-colors ${isComplete ? "border-[#4354A0]/40" : "border-gray-200"}`}>
+    <div className={`rounded-2xl border transition-colors ${isComplete ? "border-outline-strong/40" : "border-outline"}`}>
       {/* Cabeçalho clicável: abre/fecha as notas do colega.
           aria-expanded e aria-controls fazem o leitor de tela anunciar se está aberto. */}
       <button
@@ -69,7 +69,7 @@ export function PeerEvaluationCard({
         aria-controls={contentId}
         className="w-full flex items-center gap-3 px-4 py-3 text-left"
       >
-        <div className="w-10 h-10 shrink-0 rounded-full overflow-hidden bg-[#EEEDF8] text-[#4354A0] text-xs font-bold flex items-center justify-center">
+        <div className="w-10 h-10 shrink-0 rounded-full overflow-hidden bg-primary-container text-accent text-xs font-bold flex items-center justify-center">
           {peer.avatarUrl && !imageError ? (
             // eslint-disable-next-line @next/next/no-img-element -- avatar de URL externa arbitrária (mesmo padrão do ui/Avatar)
             <img src={peer.avatarUrl} alt="" className="w-full h-full object-cover" onError={() => setImageError(true)} />
@@ -78,19 +78,19 @@ export function PeerEvaluationCard({
           )}
         </div>
 
-        <span className="flex-1 min-w-0 text-sm font-semibold text-gray-900 truncate">{peer.name}</span>
+        <span className="flex-1 min-w-0 text-sm font-semibold text-on-surface truncate">{peer.name}</span>
 
         {/* Progresso: "1/3" enquanto falta nota, check verde quando completo */}
         {isComplete ? (
           <CheckCircle2 size={18} className="text-emerald-500 shrink-0" aria-label="Notas completas" />
         ) : (
-          <span className="text-[11px] font-semibold text-gray-400 shrink-0">
+          <span className="text-[11px] font-semibold text-on-surface-variant shrink-0">
             {filledCount}/{PEER_CRITERIA.length}
           </span>
         )}
 
         {/* Seta do Figma: gira para cima quando o card está aberto */}
-        <span className="w-7 h-7 shrink-0 rounded-full bg-[#EEEDF8] text-[#4354A0] flex items-center justify-center">
+        <span className="w-7 h-7 shrink-0 rounded-full bg-primary-container text-accent flex items-center justify-center">
           <ChevronDown size={16} className={`transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}`} />
         </span>
       </button>
@@ -101,8 +101,8 @@ export function PeerEvaluationCard({
           {PEER_CRITERIA.map(({ key, label }) => {
             const inputId = `peer-${peer.id}-${key}`;
             return (
-              <div key={key} className="flex items-center justify-between gap-3 rounded-xl border border-gray-200 px-3 py-2">
-                <label htmlFor={inputId} className="text-sm font-semibold text-gray-700">
+              <div key={key} className="flex items-center justify-between gap-3 rounded-xl border border-outline px-3 py-2">
+                <label htmlFor={inputId} className="text-sm font-semibold text-on-surface">
                   {label}
                 </label>
                 {/* Input numérico restrito: min/max/step limitam as setas do teclado, e o parseScore corrige o que for digitado fora da faixa. */}
@@ -118,7 +118,7 @@ export function PeerEvaluationCard({
                   onChange={(e) => onScoreChange(key, parseScore(e.target.value))}
                   disabled={disabled}
                   aria-required="true"
-                  className="w-20 text-center border border-gray-300 rounded-lg py-1.5 text-sm font-semibold text-gray-900 placeholder:text-gray-400 outline-none focus:border-[#4354A0] focus:ring-2 focus:ring-[#4354A0]/15 disabled:bg-gray-50"
+                  className="w-20 text-center border border-outline-strong rounded-lg py-1.5 text-sm font-semibold text-on-surface placeholder:text-on-surface-variant outline-none focus:border-outline-strong focus:ring-2 focus:ring-accent/15 disabled:bg-surface-high"
                 />
               </div>
             );
@@ -131,7 +131,7 @@ export function PeerEvaluationCard({
             aria-label={`Comentário sobre ${peer.name}`}
             placeholder="Comentário (opcional)"
             rows={2}
-            className="w-full mt-1 border border-gray-200 rounded-xl px-3 py-2 text-xs placeholder:text-gray-400 outline-none focus:border-[#4354A0] resize-none"
+            className="w-full mt-1 border border-outline rounded-xl px-3 py-2 text-xs placeholder:text-on-surface-variant outline-none focus:border-outline-strong resize-none"
           />
         </div>
       )}

@@ -23,19 +23,19 @@ export function StudentFeedbacksModal({
       data-testid="student-feedbacks-backdrop"
     >
       <div
-        className="bg-[#1B2559] w-full max-w-md md:max-w-lg rounded-[2rem] p-5 text-white shadow-2xl relative max-h-[85vh] flex flex-col border border-white/10"
+        className="bg-surface border border-outline w-full max-w-md md:max-w-lg rounded-3xl p-5 text-on-surface shadow-2xl relative max-h-[85vh] flex flex-col"
         role="dialog"
         aria-modal="true"
         aria-labelledby="student-feedbacks-title"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Cabeçalho escuro conforme Figma */}
-        <div className="bg-[#0B1131] rounded-2xl p-4 mb-4 flex items-center justify-between">
+        {/* Cabeçalho elevado */}
+        <div className="bg-surface-high border border-outline rounded-2xl p-4 mb-4 flex items-center justify-between">
           <div>
-            <h2 id="student-feedbacks-title" className="text-lg font-bold">
+            <h2 id="student-feedbacks-title" className="text-lg font-bold text-on-surface">
               Meus Feedbacks
             </h2>
-            <p className="text-xs text-white/70">
+            <p className="text-xs text-on-surface-variant">
               Mensagens recebidas do tutor
             </p>
           </div>
@@ -43,14 +43,14 @@ export function StudentFeedbacksModal({
             type="button"
             onClick={onClose}
             aria-label="Fechar"
-            className="text-white/80 hover:text-white p-1.5 rounded-full hover:bg-white/10 transition-colors cursor-pointer"
+            className="min-w-11 min-h-11 w-11 h-11 flex items-center justify-center text-on-surface-variant hover:text-on-surface rounded-full hover:bg-surface-highest transition-colors cursor-pointer"
           >
             <X size={22} />
           </button>
         </div>
 
         {/* Lista de Feedbacks com scrollbar discreta e elegante */}
-        <div className="space-y-3 overflow-y-auto pr-1.5 flex-1 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-white/25 [&::-webkit-scrollbar-thumb]:rounded-full">
+        <div className="space-y-3 overflow-y-auto pr-1.5 flex-1">
           {feedbacks.map((item) => {
             const isClass = item.targetType === "CLASS";
             const hasGradeAdjustment =
@@ -66,27 +66,27 @@ export function StudentFeedbacksModal({
                 data-testid={`feedback-item-${item.id}`}
                 className={`rounded-2xl p-4 border transition-all ${
                   isClass
-                    ? "bg-[#3B498B] border-white/15"
-                    : "bg-[#090F2C] border-white/25"
+                    ? "bg-surface-high border-outline"
+                    : "bg-surface-high border-l-4 border-outline border-l-primary"
                 }`}
               >
-                <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-white/15">
+                <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-outline">
                   <span
-                    className={`text-xs font-semibold px-4 py-1 rounded-full border ${
+                    className={`text-xs font-semibold px-3 py-1 rounded-lg border ${
                       isClass
-                        ? "bg-[#6C78B8] border-white/20 text-white"
-                        : "bg-[#1A2352] border-[#4A5699] text-white"
+                        ? "bg-surface border-outline-strong text-on-surface-variant"
+                        : "bg-primary-container border-outline-strong text-on-primary-container"
                     }`}
                   >
                     {isClass ? "Geral" : "Privado"}
                   </span>
 
-                  <span className="text-xs font-semibold text-white/80">
+                  <span className="text-xs font-semibold text-on-surface-variant">
                     {item.dateLabel}
                   </span>
                 </div>
 
-                <p className="text-sm text-white/95 leading-relaxed font-medium">
+                <p className="text-sm text-on-surface leading-relaxed font-medium">
                   {item.message}
                 </p>
 
@@ -97,15 +97,15 @@ export function StudentFeedbacksModal({
                   >
                     <span
                       className={
-                        isGradeIncreased ? "text-red-400" : "text-emerald-400"
+                        isGradeIncreased ? "text-danger" : "text-success"
                       }
                     >
                       {item.previousGrade?.toFixed(1)}
                     </span>
-                    <span className="mx-1.5 text-white/70">→</span>
+                    <span className="mx-1.5 text-on-surface-variant">→</span>
                     <span
                       className={
-                        isGradeIncreased ? "text-emerald-400" : "text-red-400"
+                        isGradeIncreased ? "text-success" : "text-danger"
                       }
                     >
                       {item.newGrade?.toFixed(1)}
@@ -117,7 +117,7 @@ export function StudentFeedbacksModal({
           })}
 
           {feedbacks.length === 0 && (
-            <div className="text-center py-10 text-sm text-white/60">
+            <div className="text-center py-10 text-sm text-on-surface-variant">
               Nenhum feedback registrado até o momento.
             </div>
           )}

@@ -22,7 +22,7 @@ export function EvaluationStudentList({
 }: EvaluationStudentListProps) {
   if (students.length === 0) {
     return (
-      <p className="py-10 text-center text-sm text-gray-500">
+      <p className="py-10 text-center text-sm text-on-surface-variant">
         Nenhum aluno nesta sessão para avaliar.
       </p>
     );

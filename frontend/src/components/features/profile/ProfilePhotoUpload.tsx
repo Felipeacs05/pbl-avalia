@@ -52,13 +52,13 @@ export function ProfilePhotoUpload({ name, photoUrl, isUploading = false, onChan
   const shownUrl = previewUrl ?? photoUrl ?? null;
 
   return (
-    <div className="flex flex-col items-center gap-2">
-      <div className="relative w-28 h-28 rounded-full overflow-hidden bg-[#2D3A74] flex items-center justify-center">
+    <div className="flex flex-col items-center gap-2 lg:grid lg:grid-cols-[96px_1fr] lg:items-center lg:justify-items-start lg:gap-x-5 lg:gap-y-2 lg:mb-2">
+      <div className="relative w-28 h-28 lg:w-24 lg:h-24 lg:row-span-2 rounded-full overflow-hidden bg-primary flex items-center justify-center shrink-0">
         {shownUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={shownUrl} alt="Foto de perfil" className="w-full h-full object-cover" />
         ) : (
-          <span className="text-3xl font-bold text-white">{getInitials(name)}</span>
+          <span className="text-3xl lg:text-[32px] font-bold text-white lg:text-on-primary">{getInitials(name)}</span>
         )}
         {isUploading && (
           <div
@@ -73,11 +73,13 @@ export function ProfilePhotoUpload({ name, photoUrl, isUploading = false, onChan
 
       <label
         htmlFor="profile-photo"
-        className={`flex items-center gap-1 text-sm font-semibold text-[#182860] ${
-          isUploading ? "opacity-60 cursor-not-allowed" : "cursor-pointer hover:text-[#757DC3] hover:underline"
+        className={`flex items-center gap-1 lg:gap-2 text-sm font-semibold text-accent lg:self-end lg:min-h-11 lg:px-5 lg:rounded-full lg:bg-primary-container lg:text-on-primary-container ${
+          isUploading
+            ? "opacity-60 cursor-not-allowed"
+            : "cursor-pointer hover:text-accent hover:underline lg:hover:no-underline lg:hover:text-on-primary-container lg:hover:brightness-110"
         }`}
       >
-        <Camera size={16} />
+        <Camera size={16} aria-hidden="true" />
         Alterar foto de perfil
       </label>
       <input
@@ -88,10 +90,10 @@ export function ProfilePhotoUpload({ name, photoUrl, isUploading = false, onChan
         disabled={isUploading}
         className="sr-only"
       />
-      <p className="text-xs text-gray-500">JPG ou PNG, até 5MB</p>
+      <p className="text-xs text-on-surface-variant lg:self-start">JPG ou PNG, até 5MB</p>
 
       {error && (
-        <div role="alert" className="p-3 text-xs text-red-600 bg-red-100 rounded-lg border border-red-200">
+        <div role="alert" className="p-3 text-xs text-danger bg-danger-container rounded-lg border border-danger/40 lg:col-span-2 lg:w-full">
           {error}
         </div>
       )}

@@ -10,7 +10,9 @@ import { ProblemDetailsHeader } from "../../../../../components/features/problem
 import { ProblemInfoCard } from "../../../../../components/features/problem-details/ProblemInfoCard";
 import { PastSessionsList } from "../../../../../components/features/problem-details/PastSessionsList";
 import { ReleaseEvaluationButton } from "../../../../../components/features/problem-details/ReleaseEvaluationButton";
+import { BottomTabBar } from "../../../../../components/features/navigation/BottomTabBar";
 import { ReleaseEvaluationModal } from "../../../../../components/features/evaluations/ReleaseEvaluationModal";
+import { getRoomHueLgBgClass } from "../../../../../utils/roomColor";
 import { FeedbackFormModal } from "../../../../../components/features/feedback/FeedbackFormModal";
 import { ReportExportModal } from "../../../../../components/features/reports/ReportExportModal";
 import { useFeedback } from "../../../../../hooks/useFeedback";
@@ -28,6 +30,8 @@ import {
   CheckCircle2,
   MessageSquarePlus,
   BarChart3,
+  SlidersHorizontal,
+  Play,
 } from "lucide-react";
 
 export default function ProblemDetailsPage() {
@@ -91,9 +95,13 @@ export default function ProblemDetailsPage() {
   const isLoading = isLoadingRooms || isLoadingProblem;
 
   const disciplineTag = room
-    ? `${room.code} - ${room.semester ?? ""}`
+    ? room.semester?.trim()
+      ? `${room.code} - ${room.semester.trim()}`
+      : room.code
     : problem
-      ? `${problem.disciplineCode} - ${problem.semester}`
+      ? problem.semester?.trim()
+        ? `${problem.disciplineCode} - ${problem.semester.trim()}`
+        : problem.disciplineCode
       : "...";
 
   const handleStartSession = async () => {
@@ -161,8 +169,12 @@ export default function ProblemDetailsPage() {
     }
   };
 
+  const bannerLgBgClass = getRoomHueLgBgClass(room?.code || problem?.disciplineCode || roomId);
+
   return (
-    <main className="w-full min-h-screen bg-[#F5F5F5] font-sans relative flex flex-col">
+    <main className="w-full min-h-screen bg-bg font-sans relative flex flex-col lg:pl-[264px]">
+      <BottomTabBar activeTab="teacher" desktopOnly />
+
       {/* Toast Notification */}
       {toastMessage && (
         <Toast
@@ -174,6 +186,7 @@ export default function ProblemDetailsPage() {
 
       {/* Sticky header with navigation */}
       <ProblemDetailsHeader
+        desktopShell
         disciplineTag={disciplineTag}
         // volta sempre para as disciplinas da sala; o back() causava o loop com a sessão
         onBack={() => router.push(`/teacher-rooms/${roomId}/disciplines`)}
@@ -193,8 +206,8 @@ export default function ProblemDetailsPage() {
       {isLoading ? (
         <div className="flex-1 flex items-center justify-center">
           <div className="text-center">
-            <div className="w-8 h-8 border-3 border-[#4354A0] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
-            <p className="text-sm text-gray-400 animate-pulse">
+            <div className="w-8 h-8 border-3 border-outline-strong border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+            <p className="text-sm text-on-surface-variant animate-pulse">
               Carregando problema...
             </p>
           </div>
@@ -202,8 +215,8 @@ export default function ProblemDetailsPage() {
       ) : !problem ? (
         <div className="flex-1 flex items-center justify-center">
           <div className="text-center">
-            <FileQuestion size={48} className="mx-auto text-gray-300 mb-3" />
-            <p className="text-sm text-gray-500">Problema não encontrado.</p>
+            <FileQuestion size={48} className="mx-auto text-on-surface-variant mb-3" />
+            <p className="text-sm text-on-surface-variant">Problema não encontrado.</p>
           </div>
         </div>
       ) : (
@@ -221,24 +234,24 @@ export default function ProblemDetailsPage() {
 
               {/* Status Badge when an evaluation is released */}
               {evaluationStatus.isReleased && (
-                <div className="bg-[#EEEDF8] border border-[#757DC3]/30 rounded-2xl p-4 flex items-center justify-between shadow-sm">
+                <div className="bg-primary-container border border-outline-strong/30 rounded-2xl p-4 flex items-center justify-between shadow-sm">
                   <div className="flex items-center gap-3">
-                    <CheckCircle2 className="text-[#4354A0]" size={20} />
+                    <CheckCircle2 className="text-accent" size={20} />
                     <div>
-                      <p className="text-xs text-gray-500 font-medium">
+                      <p className="text-xs text-on-surface-variant font-medium">
                         Status da Avaliação
                       </p>
-                      <p className="text-[11px] font-bold uppercase tracking-wide text-emerald-700">
+                      <p className="text-[11px] font-bold uppercase tracking-wide text-on-success-container">
                         Avaliações Abertas
                       </p>
-                      <p className="text-sm font-semibold text-[#4354A0]">
+                      <p className="text-sm font-semibold text-accent">
                         {releasedLabel}
                       </p>
                     </div>
                   </div>
                   <button
                     onClick={openModal}
-                    className="text-xs font-semibold text-[#4354A0] hover:text-[#334195] underline cursor-pointer"
+                    className="text-xs font-semibold text-accent hover:text-accent underline cursor-pointer"
                   >
                     Alterar
                   </button>
@@ -255,7 +268,7 @@ export default function ProblemDetailsPage() {
             </div>
 
             {/* Fixed-bottom footer action */}
-            <div className="sticky bottom-0 bg-[#F5F5F5] border-t border-gray-200/60 px-5 py-4 space-y-3">
+            <div className="sticky bottom-0 bg-surface/95 backdrop-blur-md border-t border-outline px-4 py-4 space-y-2.5">
               <ReleaseEvaluationButton
                 onClick={openModal}
                 isLoading={isLoadingEvaluation}
@@ -263,95 +276,139 @@ export default function ProblemDetailsPage() {
                 activeType={evaluationStatus.activeType}
                 activeTypes={releasedTypes}
               />
+              <div className="grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setIsFeedbackModalOpen(true)}
+                  data-testid="open-feedback-modal-btn-mobile"
+                  className="w-full min-h-11 py-3 px-3 rounded-2xl font-semibold text-xs sm:text-sm shadow-sm transition-all flex items-center justify-center gap-2 bg-surface-high border border-outline-strong text-on-surface hover:bg-primary-container hover:text-on-primary-container active:scale-[0.98] cursor-pointer"
+                >
+                  <MessageSquarePlus size={16} aria-hidden="true" />
+                  <span>Enviar Feedback</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleOpenProblemExport}
+                  data-testid="open-problem-export-modal-btn-mobile"
+                  className="w-full min-h-11 py-3 px-3 rounded-2xl font-semibold text-xs sm:text-sm shadow-sm transition-all flex items-center justify-center gap-2 bg-surface-high border border-outline-strong text-on-surface hover:bg-primary-container hover:text-on-primary-container active:scale-[0.98] cursor-pointer"
+                >
+                  <BarChart3 size={16} aria-hidden="true" />
+                  <span>Extrair Relatório do Problema</span>
+                </button>
+              </div>
               <button
                 type="button"
-                onClick={() => setIsFeedbackModalOpen(true)}
-                data-testid="open-feedback-modal-btn-mobile"
-                className="w-full py-3.5 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 bg-[#4354A0] hover:bg-[#364485] text-white active:scale-[0.98] cursor-pointer"
+                onClick={() => router.push(`/teacher-rooms/${roomId}/problems/${problemId}/preset`)}
+                data-testid="open-preset-btn-mobile"
+                className="w-full min-h-11 py-2.5 px-3 rounded-2xl font-semibold text-xs sm:text-sm shadow-sm transition-all flex items-center justify-center gap-2 bg-surface-high border border-outline-strong text-on-surface hover:bg-primary-container hover:text-on-primary-container active:scale-[0.98] cursor-pointer"
               >
-                <MessageSquarePlus size={18} aria-hidden="true" />
-                <span>Enviar Feedback</span>
-              </button>
-              <button
-                type="button"
-                onClick={handleOpenProblemExport}
-                data-testid="open-problem-export-modal-btn-mobile"
-                className="w-full py-3.5 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 bg-[#757DC3] hover:bg-[#6870B5] text-white active:scale-[0.98] cursor-pointer"
-              >
-                <BarChart3 size={18} aria-hidden="true" />
-                <span>Extrair Relatório do Problema</span>
+                <SlidersHorizontal size={16} aria-hidden="true" />
+                <span>Critérios e Pesos</span>
               </button>
             </div>
           </div>
 
           {/* ===== DESKTOP LAYOUT (>= md) ===== */}
-          <div className="hidden md:flex flex-1 max-w-6xl mx-auto w-full px-6 pt-8 pb-8 gap-8">
-            {/* Left column: Problem details + actions */}
-            <div className="w-1/2 flex flex-col gap-5">
-              <ProblemInfoCard
-                title={problem.title}
-                description={problem.description}
-                onStartSession={handleStartSession}
-                isStartingSession={isStartingSession}
-              />
+          <div className="hidden md:flex lg:grid lg:grid-cols-1 xl:grid-cols-[minmax(0,1fr)_340px] lg:content-start flex-1 max-w-6xl lg:max-w-[1200px] mx-auto w-full px-6 pt-8 pb-8 lg:px-10 lg:py-8 gap-8 lg:gap-6 lg:items-start">
+            {/* Tablet (md) left column; on desktop (lg:) splits via lg:contents into full-width banner + right actions panel */}
+            <div className="w-1/2 flex flex-col gap-5 lg:contents">
+              <div className="bg-surface rounded-3xl shadow-sm border border-outline p-6 w-full lg:contents">
+                <div
+                  className={`lg:col-span-full lg:row-start-1 lg:rounded-3xl lg:border-0 lg:px-8 lg:py-7 lg:min-h-[148px] lg:flex lg:flex-col lg:justify-end ${bannerLgBgClass}`}
+                >
+                  <h1 className="text-xl lg:text-[32px] font-bold text-on-surface lg:text-on-primary leading-tight lg:leading-[1.15] mb-2 lg:mb-1.5">
+                    {problem.title}
+                  </h1>
+                  <div className="w-full h-px bg-outline mb-3 lg:hidden" />
+                  <p className="text-sm lg:text-[15px] text-on-surface-variant lg:text-on-primary-subtle leading-relaxed mb-5 lg:mb-0">
+                    {problem.description}
+                  </p>
+                </div>
 
-              {/* Status Badge when an evaluation is released */}
-              {evaluationStatus.isReleased && (
-                <div className="bg-[#EEEDF8] border border-[#757DC3]/30 rounded-2xl p-4 flex items-center justify-between shadow-sm">
-                  <div className="flex items-center gap-3">
-                    <CheckCircle2 className="text-[#4354A0]" size={20} />
-                    <div>
-                      <p className="text-xs text-gray-500 font-medium">
-                        Status da Avaliação
-                      </p>
-                      <p className="text-[11px] font-bold uppercase tracking-wide text-emerald-700">
-                        Avaliações Abertas
-                      </p>
-                      <p className="text-sm font-semibold text-[#4354A0]">
-                        {releasedLabel}
-                      </p>
-                    </div>
-                  </div>
+                <div className="xl:col-start-2 xl:row-start-2 lg:bg-surface lg:border-x lg:border-t lg:border-outline lg:rounded-t-[20px] lg:px-5 lg:pt-5 lg:pb-3">
                   <button
-                    onClick={openModal}
-                    className="text-xs font-semibold text-[#4354A0] hover:text-[#334195] underline cursor-pointer"
+                    onClick={handleStartSession}
+                    disabled={isStartingSession}
+                    className="w-full min-h-11 lg:h-12 lg:min-h-12 bg-primary hover:brightness-110 active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed text-on-primary py-3.5 lg:py-0 lg:px-6 rounded-2xl lg:rounded-full font-semibold text-sm lg:text-[15px] shadow-sm lg:shadow-none transition-all flex items-center justify-center gap-3 group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
-                    Alterar
+                    <span className="w-8 h-8 rounded-full bg-on-primary/15 flex items-center justify-center group-hover:bg-on-primary/25 transition-colors lg:hidden">
+                      <Play size={16} className="text-on-primary fill-on-primary ml-0.5" aria-hidden="true" />
+                    </span>
+                    {isStartingSession ? "Iniciando..." : "Iniciar Sessão"}
                   </button>
                 </div>
-              )}
+              </div>
 
-              <ReleaseEvaluationButton
-                onClick={openModal}
-                isLoading={isLoadingEvaluation}
-                isReleased={evaluationStatus.isReleased}
-                activeType={evaluationStatus.activeType}
-                activeTypes={releasedTypes}
-              />
+              <div className="flex flex-col gap-5 lg:gap-3 xl:col-start-2 xl:row-start-3 lg:bg-surface lg:border-x lg:border-b lg:border-outline lg:rounded-b-[20px] lg:px-5 lg:pb-5 lg:-mt-6">
+                {/* Status Badge when an evaluation is released */}
+                {evaluationStatus.isReleased && (
+                  <div className="bg-primary-container border border-outline-strong/30 rounded-2xl p-4 flex items-center justify-between shadow-sm">
+                    <div className="flex items-center gap-3">
+                      <CheckCircle2 className="text-accent" size={20} />
+                      <div>
+                        <p className="text-xs text-on-surface-variant font-medium">
+                          Status da Avaliação
+                        </p>
+                        <p className="text-[11px] font-bold uppercase tracking-wide text-on-success-container">
+                          Avaliações Abertas
+                        </p>
+                        <p className="text-sm font-semibold text-accent">
+                          {releasedLabel}
+                        </p>
+                      </div>
+                    </div>
+                    <button
+                      onClick={openModal}
+                      className="text-xs font-semibold text-accent hover:text-accent underline cursor-pointer"
+                    >
+                      Alterar
+                    </button>
+                  </div>
+                )}
 
-              <button
-                type="button"
-                onClick={() => setIsFeedbackModalOpen(true)}
-                data-testid="open-feedback-modal-btn"
-                className="w-full py-3.5 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 bg-[#4354A0] hover:bg-[#364485] text-white active:scale-[0.98] cursor-pointer"
-              >
-                <MessageSquarePlus size={18} aria-hidden="true" />
-                <span>Enviar Feedback</span>
-              </button>
+                <ReleaseEvaluationButton
+                  desktopOutline
+                  onClick={openModal}
+                  isLoading={isLoadingEvaluation}
+                  isReleased={evaluationStatus.isReleased}
+                  activeType={evaluationStatus.activeType}
+                  activeTypes={releasedTypes}
+                />
 
-              <button
-                type="button"
-                onClick={handleOpenProblemExport}
-                data-testid="open-problem-export-modal-btn"
-                className="w-full py-3.5 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 bg-[#757DC3] hover:bg-[#6870B5] text-white active:scale-[0.98] cursor-pointer"
-              >
-                <BarChart3 size={18} aria-hidden="true" />
-                <span>Extrair Relatório do Problema</span>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setIsFeedbackModalOpen(true)}
+                  data-testid="open-feedback-modal-btn"
+                  className="w-full min-h-11 lg:h-12 lg:min-h-12 py-3.5 lg:py-0 px-5 lg:px-6 rounded-2xl lg:rounded-full font-semibold text-sm lg:text-[15px] shadow-sm lg:shadow-none transition-all flex items-center justify-center gap-2 bg-surface lg:bg-transparent border border-outline-strong text-on-surface hover:bg-primary-container hover:text-on-primary-container lg:hover:bg-surface-high lg:hover:text-on-surface active:scale-[0.98] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  <MessageSquarePlus size={18} className="lg:hidden" aria-hidden="true" />
+                  <span>Enviar Feedback</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleOpenProblemExport}
+                  data-testid="open-problem-export-modal-btn"
+                  className="w-full min-h-11 lg:h-12 lg:min-h-12 py-3.5 lg:py-0 px-5 lg:px-6 rounded-2xl lg:rounded-full font-semibold text-sm lg:text-[15px] shadow-sm lg:shadow-none transition-all flex items-center justify-center gap-2 bg-surface lg:bg-transparent border border-outline-strong text-on-surface hover:bg-primary-container hover:text-on-primary-container lg:hover:bg-surface-high lg:hover:text-on-surface active:scale-[0.98] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  <BarChart3 size={18} className="lg:hidden" aria-hidden="true" />
+                  <span>Extrair Relatório do Problema</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => router.push(`/teacher-rooms/${roomId}/problems/${problemId}/preset`)}
+                  data-testid="open-preset-btn"
+                  className="w-full min-h-11 lg:h-12 lg:min-h-12 py-3.5 lg:py-0 px-5 lg:px-6 rounded-2xl lg:rounded-full font-semibold text-sm lg:text-[15px] shadow-sm lg:shadow-none transition-all flex items-center justify-center gap-2 bg-surface lg:bg-transparent border border-outline-strong text-on-surface hover:bg-primary-container hover:text-on-primary-container lg:hover:bg-surface-high lg:hover:text-on-surface active:scale-[0.98] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  <SlidersHorizontal size={18} className="lg:hidden" aria-hidden="true" />
+                  <span>Critérios e Pesos</span>
+                </button>
+              </div>
             </div>
 
-            {/* Right column: Session history */}
-            <div className="w-1/2 overflow-y-auto max-h-[calc(100vh-8rem)]">
+            {/* Session history (right column on md tablet, left column on xl: desktop) */}
+            <div className="w-1/2 lg:w-full overflow-y-auto lg:overflow-visible max-h-[calc(100vh-8rem)] lg:max-h-none xl:col-start-1 xl:row-start-2 xl:row-span-2">
               <PastSessionsList
                 sessions={problem.sessions}
                 onSelectSession={handleSelectPastSession}

@@ -3,6 +3,12 @@ import { roomsMock } from "../mocks/rooms.mock";
 import { USE_REAL_API } from "./apiMode";
 import { authFetch } from "./authFetch";
 
+function notifyRoomsChanged() {
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new Event("avalia:rooms-changed"));
+  }
+}
+
 export const roomService = {
   fetchRooms: async (): Promise<Room[]> => {
     if (!USE_REAL_API) return [...roomsMock];
@@ -32,7 +38,9 @@ export const roomService = {
     if (!response.ok) {
       throw new Error("Falha ao criar a sala.");
     }
-    return response.json();
+    const created = await response.json();
+    notifyRoomsChanged();
+    return created;
   },
 
   updateRoom: async (roomId: string, name: string): Promise<void> => {
@@ -49,6 +57,7 @@ export const roomService = {
     if (!response.ok) {
       throw new Error("Falha ao atualizar a sala.");
     }
+    notifyRoomsChanged();
   },
 
   deleteRoom: async (roomId: string): Promise<void> => {
@@ -63,6 +72,7 @@ export const roomService = {
     if (!response.ok) {
       throw new Error("Falha ao excluir a sala.");
     }
+    notifyRoomsChanged();
   },
 
   joinRoom: async (accessCode: string): Promise<Room> => {
@@ -75,7 +85,9 @@ export const roomService = {
       const errorData = await response.json().catch(() => ({}));
       throw { response: { status: response.status, data: errorData } };
     }
-    return response.json();
+    const joined = await response.json();
+    notifyRoomsChanged();
+    return joined;
   },
 
   leaveRoom: async (roomId: string): Promise<void> => {
@@ -106,5 +118,6 @@ export const roomService = {
           : fallback;
       throw { status: response.status, message };
     }
+    notifyRoomsChanged();
   },
 };

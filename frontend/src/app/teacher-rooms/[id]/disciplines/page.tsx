@@ -8,6 +8,7 @@ import { useDisciplines } from "../../../../hooks/useDiscipline";
 import { DisciplineHeader } from "../../../../components/features/disciplines/DisciplineHeader";
 import { ProblemCard } from "../../../../components/features/disciplines/ProblemCard";
 import { DisciplineTabBar } from "../../../../components/features/disciplines/DisciplineTabBar";
+import { BottomTabBar } from "../../../../components/features/navigation/BottomTabBar";
 import { PhotoRosterList } from "../../../../components/PhotoRoster/PhotoRosterList";
 import { ArrowLeft, Share2, BookOpen, Table2 } from "lucide-react";
 import { CreateProblemModal } from "../../../../components/features/disciplines/CreateProblemModal";
@@ -16,6 +17,7 @@ import { ReportExportModal } from "../../../../components/features/reports/Repor
 import { problemService } from "../../../../services/problemService";
 import { ConfirmModal } from "../../../../components/ui/ConfirmModal";
 import { Toast } from "../../../../components/ui/Toast";
+import { getRoomHueLgBgClass } from "../../../../utils/roomColor";
 import type { Problem } from "../../../../types/discipline";
 
 // Ação dos botões do card de problema que está esperando confirmação
@@ -118,22 +120,27 @@ function DisciplinesContent() {
     }
   };
 
+  const showNewProblemAction = activeTab === "subject" && Boolean(discipline);
+  const bannerLgBgClass = getRoomHueLgBgClass(room?.code || roomId);
+
   return (
-    <main className="w-full min-h-screen bg-[#F5F5F5] font-sans relative flex flex-col">
-      <div className="bg-white border-b border-gray-100 px-5 py-3 sticky top-0 z-40 flex items-center justify-between w-full">
+    <main className="w-full min-h-screen bg-bg font-sans relative flex flex-col lg:pl-[264px]">
+      <BottomTabBar activeTab="teacher" desktopOnly />
+
+      <div className="bg-surface border-b border-outline px-4 sm:px-6 py-3 lg:h-16 lg:px-6 lg:py-0 sticky top-0 z-40 flex items-center justify-between w-full">
         <div className="flex items-center gap-3">
           <button
             onClick={() => router.push("/teacher-rooms")}
-            className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-gray-100 transition-colors active:scale-95 cursor-pointer"
+            className="min-w-11 min-h-11 w-11 h-11 rounded-full flex items-center justify-center hover:bg-surface-high transition-colors active:scale-95 cursor-pointer text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             aria-label="Voltar"
           >
-            <ArrowLeft size={20} className="text-[#182860]" />
+            <ArrowLeft size={20} className="text-accent lg:text-on-surface" aria-hidden="true" />
           </button>
-          <span className="text-xs sm:text-sm font-semibold text-[#2E3A70] bg-[#C5CCE8] px-4 sm:px-6 py-1.5 rounded-full tracking-wide">
+          <span className="text-xs sm:text-sm lg:text-[13px] font-semibold lg:font-bold text-on-primary-container bg-primary-container border border-outline/60 lg:border-0 px-3.5 sm:px-4 lg:px-2.5 py-1.5 lg:py-[5px] rounded-xl lg:rounded-lg tracking-wide lg:tracking-[0.04em] select-none">
             {isLoading
               ? "..."
               : room
-                ? `${room.code} ${room.semester ?? ""}`
+                ? `${room.code} ${room.semester ?? ""}`.trim()
                 : "Sala"}
           </span>
         </div>
@@ -143,15 +150,28 @@ function DisciplinesContent() {
               navigator.clipboard.writeText(window.location.href);
             }
           }}
-          className="w-9 h-9 rounded-full bg-[#C5CCE8] flex items-center justify-center hover:bg-[#b5bde0] transition-colors active:scale-95 cursor-pointer text-[#2E3A70]"
+          className="min-w-11 min-h-11 w-11 h-11 rounded-full bg-surface-high lg:bg-primary-container border border-outline lg:border-0 flex items-center justify-center hover:bg-primary-container lg:hover:brightness-110 transition-colors active:scale-95 cursor-pointer text-accent lg:text-on-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           aria-label="Compartilhar"
         >
-          <Share2 size={18} />
+          <Share2 size={18} aria-hidden="true" />
         </button>
       </div>
 
+      {/* Top tabs on desktop (lg:), fixed bottom tab bar on mobile/tablet (< lg) */}
+      <DisciplineTabBar
+        activeTab={activeTab}
+        roomId={roomId}
+        onTabChange={handleTabChange}
+        desktopMode="top-tabs"
+        onNewProblem={
+          showNewProblemAction
+            ? () => setIsCreateProblemOpen(true)
+            : undefined
+        }
+      />
+
       {/* Scrollable content */}
-      <div className="flex-1 px-5 pt-6 pb-44 overflow-y-auto w-full">
+      <div className="flex-1 px-4 sm:px-6 pt-6 pb-52 lg:px-10 lg:py-8 lg:pb-12 overflow-y-auto w-full max-w-5xl lg:max-w-[1200px] mx-auto">
         {activeTab === "people" ? (
           /* ===== CARÔMETRO VIEW ===== */
           <div className="w-full animate-in fade-in duration-200">
@@ -162,84 +182,92 @@ function DisciplinesContent() {
           <div className="space-y-6 w-full animate-in fade-in duration-200">
             {isLoading ? (
               <div className="mt-20 text-center">
-                <div className="w-8 h-8 border-3 border-[#4354A0] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
-                <p className="text-sm text-gray-400 animate-pulse">
+                <div className="w-8 h-8 border-3 border-outline-strong border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+                <p className="text-sm text-on-surface-variant animate-pulse">
                   Carregando disciplina...
                 </p>
               </div>
             ) : !discipline ? (
               <div className="mt-10 text-center">
-                <BookOpen size={48} className="mx-auto text-gray-300 mb-3" />
-                <p className="text-sm text-gray-500">
+                <BookOpen size={48} className="mx-auto text-on-surface-variant mb-3" />
+                <p className="text-sm text-on-surface-variant">
                   Nenhuma disciplina cadastrada nesta sala.
                 </p>
               </div>
             ) : (
               <>
-                {/* Discipline header */}
+                {/* Discipline header (full-width colored banner in lg:) */}
                 <DisciplineHeader
                   name={discipline.name}
                   description={discipline.description}
+                  bannerLgBgClass={bannerLgBgClass}
                 />
 
-                {/* Problem list */}
-                <div className="space-y-4 w-full">
-                  {discipline.problems.length === 0 ? (
-                    <div className="bg-white rounded-2xl border border-dashed border-gray-300 p-8 text-center">
-                      <BookOpen size={36} className="mx-auto text-gray-400 mb-2" />
-                      <p className="text-sm font-semibold text-gray-700">Nenhum problema criado ainda.</p>
-                      <p className="text-xs text-gray-400 mt-1">Toque no botão &quot;+ Novo Problema&quot; abaixo para cadastrar seu primeiro problema PBL.</p>
-                    </div>
-                  ) : (
-                    <ol className="space-y-4 w-full list-none p-0 m-0">
-                      {discipline.problems.map((problem) => (
-                        <li key={problem.id}>
-                          <ProblemCard
-                            problem={problem}
-                            onClick={() => {
-                              router.push(
-                                `/teacher-rooms/${roomId}/problems/${problem.id}`
-                              );
-                            }}
-                            onViewStats={() => setPendingAction({ type: "extract", problem })}
-                            onEdit={() => setEditingProblem(problem)}
-                            onDelete={() => setPendingAction({ type: "delete", problem })}
-                          />
-                        </li>
-                      ))}
-                    </ol>
-                  )}
+                <div className="space-y-6 lg:space-y-0 lg:grid lg:grid-cols-1 xl:grid-cols-[minmax(0,1fr)_340px] lg:gap-6 lg:items-start lg:content-start w-full">
+                  {/* Problem list (left column on xl:) */}
+                  <div className="space-y-4 w-full">
+                    {discipline.problems.length === 0 ? (
+                      <div className="bg-surface rounded-2xl border border-dashed border-outline-strong p-8 text-center">
+                        <BookOpen size={36} className="mx-auto text-on-surface-variant mb-2" />
+                        <p className="text-sm font-semibold text-on-surface">Nenhum problema criado ainda.</p>
+                        <p className="text-xs text-on-surface-variant mt-1">Toque no botão &quot;+ Novo Problema&quot; abaixo para cadastrar seu primeiro problema PBL.</p>
+                      </div>
+                    ) : (
+                      <ol className="space-y-4 w-full list-none p-0 m-0">
+                        {discipline.problems.map((problem) => (
+                          <li key={problem.id}>
+                            <ProblemCard
+                              problem={problem}
+                              onClick={() => {
+                                router.push(
+                                  `/teacher-rooms/${roomId}/problems/${problem.id}`
+                                );
+                              }}
+                              onViewStats={() => setPendingAction({ type: "extract", problem })}
+                              onEdit={() => setEditingProblem(problem)}
+                              onDelete={() => setPendingAction({ type: "delete", problem })}
+                            />
+                          </li>
+                        ))}
+                      </ol>
+                    )}
+                  </div>
+
+                  {/* Right actions column (340px on xl:; xl:pt-[62px] aligns right under "+ Novo Problema") */}
+                  <div className="flex flex-col gap-6 lg:gap-3.5 xl:pt-[62px] w-full">
+                    {/* Relatório final da turma na tela, com as notas por problema (US20) */}
+                    <button
+                      type="button"
+                      onClick={() => router.push(`/teacher-rooms/${roomId}/reports/final`)}
+                      className="w-full min-h-11 lg:h-12 lg:min-h-12 py-3.5 lg:py-0 px-5 lg:px-6 rounded-2xl lg:rounded-full font-semibold text-sm lg:text-[15px] shadow-sm lg:shadow-none transition-all flex items-center justify-center gap-2 bg-surface lg:bg-transparent border border-outline-strong text-on-surface hover:bg-primary-container hover:text-on-primary-container lg:hover:bg-surface-high lg:hover:text-on-surface active:scale-[0.98] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    >
+                      <Table2 size={18} className="lg:hidden" aria-hidden="true" />
+                      <span>Ver Relatório Final da Turma</span>
+                    </button>
+
+                    {/* Painel de Exportação do Relatório Final da Turma (US19) */}
+                    <ReportExportPanel scope={{ type: "class", roomId }} desktopSidebar />
+                  </div>
                 </div>
               </>
             )}
 
-            {/* Relatório final da turma na tela, com as notas por problema (US20) */}
-            <button
-              type="button"
-              onClick={() => router.push(`/teacher-rooms/${roomId}/reports/final`)}
-              className="w-full py-3.5 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 bg-[#4354A0] hover:bg-[#364485] text-white active:scale-[0.98] cursor-pointer"
-            >
-              <Table2 size={18} aria-hidden="true" />
-              <span>Ver Relatório Final da Turma</span>
-            </button>
-
-            {/* Painel de Exportação do Relatório Final da Turma (US19) */}
-            <ReportExportPanel scope={{ type: "class", roomId }} />
+            {(!discipline || isLoading) && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => router.push(`/teacher-rooms/${roomId}/reports/final`)}
+                  className="w-full min-h-11 py-3.5 px-5 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 bg-surface border border-outline-strong text-on-surface hover:bg-primary-container hover:text-on-primary-container active:scale-[0.98] cursor-pointer"
+                >
+                  <Table2 size={18} aria-hidden="true" />
+                  <span>Ver Relatório Final da Turma</span>
+                </button>
+                <ReportExportPanel scope={{ type: "class", roomId }} />
+              </>
+            )}
           </div>
         )}
       </div>
-
-      {/* Bottom Navigation Bar */}
-      <DisciplineTabBar
-        activeTab={activeTab}
-        roomId={roomId}
-        onTabChange={handleTabChange}
-        onNewProblem={
-          activeTab === "subject" && discipline
-            ? () => setIsCreateProblemOpen(true)
-            : undefined
-        }
-      />
 
       {pendingAction && confirmTexts && (
         <ConfirmModal
@@ -289,8 +317,8 @@ export default function DisciplinesPage() {
   return (
     <Suspense
       fallback={
-        <main className="w-full min-h-screen bg-[#F5F5F5] flex items-center justify-center">
-          <div className="w-8 h-8 border-3 border-[#4354A0] border-t-transparent rounded-full animate-spin" />
+        <main className="w-full min-h-screen bg-bg flex items-center justify-center">
+          <div className="w-8 h-8 border-3 border-outline-strong border-t-transparent rounded-full animate-spin" />
         </main>
       }
     >

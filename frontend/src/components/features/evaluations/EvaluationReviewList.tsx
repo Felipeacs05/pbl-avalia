@@ -27,8 +27,8 @@ export function EvaluationReviewList({
 }: EvaluationReviewListProps) {
   if (reviews.length === 0) {
     return (
-      <div className="w-full rounded-[1.5rem] bg-white p-8 text-center shadow-xs border border-gray-200">
-        <p className="text-sm text-gray-500">
+      <div className="w-full rounded-[1.5rem] bg-surface p-8 text-center shadow-xs border border-outline">
+        <p className="text-sm text-on-surface-variant">
           Nenhum aluno encontrado para revisão nesta sessão.
         </p>
       </div>
@@ -48,14 +48,14 @@ export function EvaluationReviewList({
         );
 
         const cardTone = isPending
-          ? "bg-[#5A607A] border-[#7B829E] opacity-65 text-white/90"
-          : "bg-gradient-to-r from-[#313B72] to-[#4354A0] border-[#6473BC] text-white";
+          ? "bg-surface/65 border-outline opacity-75 text-on-surface-variant"
+          : "bg-surface border-outline text-on-surface";
 
         return (
           <li
             key={student.id}
             data-testid={`review-row-${student.studentId}`}
-            className={`w-full rounded-full border-[3px] p-1.5 pr-2.5 sm:p-2 sm:pr-3.5 flex items-center gap-2.5 sm:gap-3.5 shadow-md transition-all ${cardTone}`}
+            className={`w-full rounded-2xl border-2 p-2 sm:p-2.5 pr-3 sm:pr-4 flex items-center gap-2.5 sm:gap-3.5 shadow-sm transition-all ${cardTone}`}
           >
             <Avatar
               src={student.avatarUrl}
@@ -65,16 +65,16 @@ export function EvaluationReviewList({
             />
 
             <div className="min-w-0 flex-1 leading-tight">
-              <p className="truncate text-sm sm:text-base font-semibold tracking-tight">
+              <p className="truncate text-sm sm:text-base font-semibold tracking-tight text-on-surface">
                 {student.studentName}
               </p>
 
               {isPending ? (
-                <p className="truncate text-[11px] text-white/75 mt-0.5">
+                <p className="truncate text-[11px] text-on-surface-variant mt-0.5">
                   Autoavaliação ainda não enviada
                 </p>
               ) : isModified ? (
-                <div className="flex items-center gap-1 mt-0.5 text-[11px] font-semibold text-amber-200">
+                <div className="flex items-center gap-1 mt-0.5 text-[11px] font-semibold text-warning">
                   <AlertCircle size={12} className="shrink-0" aria-hidden="true" />
                   <span className="truncate">
                     Nota Modificada pelo Tutor
@@ -98,7 +98,7 @@ export function EvaluationReviewList({
                   : `Editar nota de ${student.studentName}`
               }
               data-testid={`edit-grade-button-${student.studentId}`}
-              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/15 hover:bg-white/25 active:scale-95 flex items-center justify-center text-white transition-all shrink-0 cursor-pointer disabled:opacity-40 disabled:hover:bg-white/15 disabled:cursor-not-allowed"
+              className="min-w-11 min-h-11 w-11 h-11 rounded-full bg-surface-high hover:bg-primary-container active:scale-95 flex items-center justify-center text-on-surface hover:text-accent transition-all shrink-0 cursor-pointer disabled:opacity-40 disabled:hover:bg-surface-high disabled:cursor-not-allowed"
             >
               <SquarePen size={18} aria-hidden="true" />
             </button>
@@ -107,14 +107,14 @@ export function EvaluationReviewList({
             {isPending ? (
               <div
                 data-testid={`pending-badge-${student.studentId}`}
-                className="min-w-[82px] sm:min-w-[92px] py-1.5 px-3 rounded-full bg-black/25 border-2 border-white/25 text-center font-semibold text-white/90 text-xs tracking-wide select-none"
+                className="min-w-[82px] sm:min-w-[92px] py-1.5 px-3 rounded-xl bg-surface-high border border-outline text-center font-semibold text-on-surface-variant text-xs tracking-wide select-none"
               >
                 Pendente
               </div>
             ) : (
               <div
                 data-testid={`score-badge-${student.studentId}`}
-                className="min-w-[72px] sm:min-w-[82px] py-1.5 px-4 rounded-full bg-[#364385] border-2 border-[#7585CC] text-center font-bold text-white text-sm sm:text-base shadow-inner select-none"
+                className="min-w-[72px] sm:min-w-[82px] py-1.5 px-4 rounded-xl bg-primary-container border border-outline-strong text-center font-bold text-on-primary-container text-sm sm:text-base select-none"
               >
                 {formatReviewScore(student.score)}
               </div>

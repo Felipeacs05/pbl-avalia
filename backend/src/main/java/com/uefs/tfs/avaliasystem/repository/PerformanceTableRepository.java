@@ -7,11 +7,14 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Repository
 public interface PerformanceTableRepository extends JpaRepository<PerformanceTable, UUID> {
     List<PerformanceTable> findByRoomId(UUID roomId);
+    Optional<PerformanceTable> findFirstByProblemId(UUID problemId);
+    Optional<PerformanceTable> findFirstByRoomId(UUID roomId);
 
     @Query("""
             SELECT COUNT(pt) > 0

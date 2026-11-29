@@ -1,11 +1,13 @@
 // src/services/criteriaPresetService.ts
 
-// Acesso ao Pré-set de Critérios. Hoje responde pelo mock; quando o endpoint existir,
-// só este arquivo muda (o hook e a tela continuam iguais).
+// Acesso ao Pré-set de Critérios (US07): integra com o backend real em PostgreSQL
+// e preserva o mock com delay simulado em modo mock ou testes unitários (US07).
 import type { PresetCriterion } from "../types/performanceTable";
 import { criteriaPresetMock } from "../mocks/criteriaPreset.mock";
+import { IS_TEST, USE_REAL_API } from "./apiMode";
+import { authFetch } from "./authFetch";
 
-// Tempo de resposta simulado, para dar para ver o carregamento e o "Salvando..."
+// Tempo de resposta simulado para testes unitários/mock
 const FAKE_DELAY_MS = 400;
 
 function wait<T>(value: () => T): Promise<T> {
@@ -14,21 +16,47 @@ function wait<T>(value: () => T): Promise<T> {
       try {
         resolve(value());
       } catch (error) {
-        reject(error); // ex.: o 422 simulado do salvar
+        reject(error);
       }
     }, FAKE_DELAY_MS)
   );
 }
 
 export const criteriaPresetService = {
-  // presetId: id do problema (ou da sala, na tela isolada)
-  // TODO: GET /api/v1/problems/{problemId}/criteria-preset
   async fetchPreset(presetId: string): Promise<PresetCriterion[]> {
-    return wait(() => criteriaPresetMock.getPreset(presetId));
+    if (!USE_REAL_API || IS_TEST) {
+      return wait(() => criteriaPresetMock.getPreset(presetId));
+    }
+
+    const response = await authFetch(`/api/v1/problems/${presetId}/criteria-preset`, {
+      method: "GET",
+      headers: { "Content-Type": "application/json" },
+    });
+
+    if (!response.ok) {
+      const errBody = await response.json().catch(() => null);
+      throw new Error(errBody?.message || "Não foi possível carregar os critérios.");
+    }
+
+    return (await response.json()) as PresetCriterion[];
   },
 
-  // TODO: PUT /api/v1/problems/{problemId}/criteria-preset
   async savePreset(presetId: string, criteria: PresetCriterion[]): Promise<PresetCriterion[]> {
-    return wait(() => criteriaPresetMock.savePreset(presetId, criteria));
+    if (!USE_REAL_API || IS_TEST) {
+      return wait(() => criteriaPresetMock.savePreset(presetId, criteria));
+    }
+
+    const response = await authFetch(`/api/v1/problems/${presetId}/criteria-preset`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(criteria),
+    });
+
+    if (!response.ok) {
+      const errBody = await response.json().catch(() => null);
+      throw new Error(errBody?.message || "Não foi possível salvar o pré-set. Tente novamente.");
+    }
+
+    return (await response.json()) as PresetCriterion[];
   },
 };

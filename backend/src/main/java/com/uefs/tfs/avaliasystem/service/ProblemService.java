@@ -87,12 +87,15 @@ public class ProblemService {
             List<TutoringSession> sessions = tutoringSessionRepository.findAllByProblemId(problemId);
             List<Map<String, Object>> sessionList = sessions.stream()
                     .map(s -> {
-                        boolean isClosed = com.uefs.tfs.avaliasystem.controller.TutoringSessionController.isSessionClosed(s.getId());
+                        boolean isClosed = s.isClosed();
+                        Instant created = s.getCreatedAt() != null ? s.getCreatedAt() : Instant.now();
+                        java.time.ZonedDateTime zdt = created.atZone(java.time.ZoneId.of("America/Sao_Paulo"));
+                        String formattedDay = java.time.format.DateTimeFormatter.ofPattern("dd/MM").format(zdt);
                         Map<String, Object> sessionMap = new java.util.HashMap<>();
                         sessionMap.put("id", s.getId().toString());
                         sessionMap.put("problemId", problem.getId().toString());
-                        sessionMap.put("date", java.time.LocalDate.now().toString());
-                        sessionMap.put("displayDate", "Sessão " + s.getId().toString().substring(0, 4).toUpperCase());
+                        sessionMap.put("date", zdt.toLocalDate().toString());
+                        sessionMap.put("displayDate", formattedDay);
                         sessionMap.put("status", isClosed ? "completed" : "in_progress");
                         sessionMap.put("statusLabel", isClosed ? "Encerrada" : "Em andamento");
                         sessionMap.put("isClosed", isClosed);

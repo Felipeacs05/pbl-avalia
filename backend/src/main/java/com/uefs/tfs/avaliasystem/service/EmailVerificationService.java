@@ -155,7 +155,10 @@ public class EmailVerificationService {
 
         String body = emailTemplateService.render(
                 "email-verify",
-                Map.of("emailVerificationUrl", resetLink)
+                Map.of(
+                        "emailVerificationUrl", resetLink,
+                        "verificationCode", token
+                )
         );
 
         emailService.sendEmail(user.getEmail(), subject, body, true);
@@ -198,7 +201,10 @@ public class EmailVerificationService {
                 .toUriString();
         String body = emailTemplateService.render(
                 "email-verify",
-                Map.of("emailVerificationUrl", resetLink)
+                Map.of(
+                        "emailVerificationUrl", resetLink,
+                        "verificationCode", token
+                )
         );
 
         emailService.sendEmail(user.getEmail(), subject, body, true);

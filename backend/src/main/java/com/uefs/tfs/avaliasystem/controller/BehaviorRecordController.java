@@ -21,6 +21,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.security.Principal;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 @RestController
@@ -42,6 +43,19 @@ public class BehaviorRecordController {
             return ResponseEntity.ok(behaviorRecordService.listAllBehaviorTags());
         }
         return ResponseEntity.ok(behaviorRecordService.listBehaviorTags(roomId));
+    }
+
+    @PostMapping("/rooms/{roomId}/behavior-tags")
+    @Operation(summary = "Criar marcação rápida personalizada para a sala")
+    public ResponseEntity<BehaviorTagResponse> createBehaviorTag(
+            @PathVariable UUID roomId,
+            @RequestBody Map<String, String> body,
+            Principal principal
+    ) {
+        UUID requesterId = UUID.fromString(principal.getName());
+        String name = body != null ? body.get("name") : null;
+        BehaviorTagResponse created = behaviorRecordService.createBehaviorTag(roomId, name, requesterId);
+        return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
     @PostMapping("/sessions/{sessionId}/students/{studentId}/behavior-records")

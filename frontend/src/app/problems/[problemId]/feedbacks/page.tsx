@@ -23,7 +23,7 @@ export default function ProblemFeedbacksPage() {
       : "555e5555-e55b-55d5-a555-555555555555";
 
   return (
-    <main className="w-full min-h-screen bg-[#F5F5F7] font-sans px-4 py-8">
+    <main className="w-full min-h-screen bg-bg font-sans px-4 py-8">
       <FeedbackPanel problemId={problemId} students={DEFAULT_E2E_STUDENTS} />
     </main>
   );
