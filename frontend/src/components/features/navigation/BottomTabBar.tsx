@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { Presentation, GraduationCap, User, Plus } from "lucide-react";
 import { PrimaryButton } from "../../ui/PrimaryButton";
+import { AvaliaMark } from "../../ui/AvaliaLogo";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { authFetch } from "../../../services/authFetch";
@@ -87,7 +88,7 @@ export function BottomTabBar({
     >
       <div className="hidden lg:flex items-center gap-3 pt-2 px-5 pb-5 shrink-0">
         <div className="w-10 h-10 rounded-[11px] bg-primary text-on-primary flex items-center justify-center shrink-0">
-          <GraduationCap size={22} aria-hidden="true" />
+          <AvaliaMark size={26} />
         </div>
         <span className="text-2xl font-bold leading-none text-on-surface tracking-tight">Avalia</span>
       </div>
