@@ -47,9 +47,9 @@ export function CreateRoomModal({ onClose, onSubmit }: CreateRoomModalProps) {
           <X size={20} />
         </button>
 
-        <h2 className="text-xl font-bold mb-1 text-on-surface pr-10">Criar Matéria</h2>
+        <h2 className="text-xl font-bold mb-1 text-on-surface pr-10">Criar Sala</h2>
         <p className="text-xs text-on-surface-variant mb-4">
-          O problema nasce com o preset de critérios, que você ajusta na Tabela de Desempenho.
+          Ao criar, a sala recebe um código e um link de convite para os alunos entrarem.
         </p>
 
         {error && (
