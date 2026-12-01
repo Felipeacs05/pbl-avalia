@@ -192,7 +192,7 @@ class DashboardServiceTest {
 
             assertThatThrownBy(() -> roomService.getDashboardByUser(INVALID_USER_ID))
                     .isInstanceOf(UserNotFoundException.class)
-                    .hasMessageContaining("User not found");
+                    .hasMessageContaining("Usuário não encontrado");
         }
     }
 

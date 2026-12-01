@@ -35,6 +35,7 @@ import java.util.stream.Collectors;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertTimeout;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -192,6 +193,48 @@ class FeedbackIntegrationTest {
             assertThat(saved).extracting(f -> f.getStudent().getId())
                     .containsExactlyInAnyOrderElementsOf(students.stream().map(User::getId).toList());
             assertThat(saved).allSatisfy(f -> assertThat(f.getGrade()).isEqualTo(8.0));
+        }
+
+        @Test
+        @DisplayName("[US16] GET /problems/{id}/feedbacks retorna apenas os próprios feedbacks para aluno ativo e todos para o tutor")
+        void listFeedbacks_ReturnsOwnFeedbacksForStudentAndAllForTutor() throws Exception {
+            User studentA = persistStudentInRoom("Aluno A");
+            User studentB = persistStudentInRoom("Aluno B");
+            User outsider = persistUser("Externo", "externo." + UUID.randomUUID() + "@uefs.br");
+            entityManager.flush();
+            entityManager.clear();
+
+            mockMvc.perform(post(URL, problem.getId())
+                            .with(jwt().jwt(j -> j.subject(tutor.getId().toString())))
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .content(feedbackJson(studentA.getId(), 9.0, "Feedback do Aluno A")))
+                    .andExpect(status().isCreated());
+
+            mockMvc.perform(post(URL, problem.getId())
+                            .with(jwt().jwt(j -> j.subject(tutor.getId().toString())))
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .content(feedbackJson(studentB.getId(), 7.5, "Feedback do Aluno B")))
+                    .andExpect(status().isCreated());
+
+            // Aluno ativo vê apenas o próprio feedback (200 OK, não 500)
+            mockMvc.perform(get(URL, problem.getId())
+                            .with(jwt().jwt(j -> j.subject(studentA.getId().toString()))))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.length()").value(1))
+                    .andExpect(jsonPath("$[0].studentId").value(studentA.getId().toString()))
+                    .andExpect(jsonPath("$[0].text").value("Feedback do Aluno A"));
+
+            // Tutor vê todos os feedbacks do problema
+            mockMvc.perform(get(URL, problem.getId())
+                            .with(jwt().jwt(j -> j.subject(tutor.getId().toString()))))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.length()").value(2));
+
+            // Usuário fora da sala recebe 403 com mensagem em português
+            mockMvc.perform(get(URL, problem.getId())
+                            .with(jwt().jwt(j -> j.subject(outsider.getId().toString()))))
+                    .andExpect(status().isForbidden())
+                    .andExpect(jsonPath("$.message").value("Você não tem permissão para realizar esta operação."));
         }
     }
 

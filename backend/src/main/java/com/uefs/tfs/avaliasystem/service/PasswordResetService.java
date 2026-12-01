@@ -88,8 +88,15 @@ public class PasswordResetService {
         return token.getToken();
     }
 
+    private static final int MIN_PASSWORD_LENGTH = 8;
+    private static final String MIN_PASSWORD_MESSAGE = "A senha deve ter no mínimo 8 caracteres.";
+
     @Transactional
     public void resetPassword(String token, String newPassword) {
+        if (newPassword == null || newPassword.isBlank() || newPassword.length() < MIN_PASSWORD_LENGTH) {
+            throw new IllegalArgumentException(MIN_PASSWORD_MESSAGE);
+        }
+
         PasswordResetToken resetToken =
                 findValidLatestToken(token, true);
 

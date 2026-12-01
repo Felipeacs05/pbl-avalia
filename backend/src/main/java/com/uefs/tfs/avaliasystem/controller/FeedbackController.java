@@ -21,6 +21,14 @@ public class FeedbackController {
 
     private final FeedbackService service;
 
+    @GetMapping
+    public ResponseEntity<List<FeedbackResponse>> listFeedbacks(
+            @PathVariable UUID problemId,
+            Principal principal) {
+        List<FeedbackResponse> response = service.listFeedbacksByProblem(problemId, UUID.fromString(principal.getName()));
+        return ResponseEntity.ok(response);
+    }
+
     @PostMapping
     public ResponseEntity<FeedbackResponse> sendFeedback(
             @PathVariable UUID problemId,

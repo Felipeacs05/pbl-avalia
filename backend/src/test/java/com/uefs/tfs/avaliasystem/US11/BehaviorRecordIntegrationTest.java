@@ -231,7 +231,7 @@ class BehaviorRecordIntegrationTest {
 
         postRecord(tutor, new BehaviorRecordRequest(null, textOverLimit))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.message").value("Validation failed"))
+                .andExpect(jsonPath("$.message").value("Falha na validação dos dados."))
                 .andExpect(jsonPath("$.errors.text").value(TEXT_TOO_LONG_MESSAGE));
 
         entityManager.flush();

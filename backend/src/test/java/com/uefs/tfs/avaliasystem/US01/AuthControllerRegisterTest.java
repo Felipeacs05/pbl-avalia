@@ -24,6 +24,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
@@ -156,5 +157,20 @@ class AuthControllerRegisterTest {
         ArgumentCaptor<RegisterUserRequest> captor = ArgumentCaptor.forClass(RegisterUserRequest.class);
         verify(userService).register(captor.capture(), any());
         assertThat(captor.getValue().getName()).isNotNull();
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"1", "1234567"})
+    @DisplayName("US01 - senha com menos de 8 caracteres é rejeitada na validação de entrada (400)")
+    void shouldRejectPasswordShorterThanEightCharacters(String shortPassword) throws Exception {
+        var requestData = new RegisterUserRequest("Ana Silva", "ana@uefs.br", shortPassword);
+        var dataPart = new MockMultipartFile(
+                "data", "", "application/json", objectMapper.writeValueAsBytes(requestData));
+
+        mockMvc.perform(multipart("/api/v1/auth/register").file(dataPart))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors.password").value("A senha deve ter no mínimo 8 caracteres."));
+
+        verify(userService, never()).register(any(), any());
     }
 }

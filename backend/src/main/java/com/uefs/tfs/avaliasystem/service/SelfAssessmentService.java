@@ -29,7 +29,7 @@ public class SelfAssessmentService {
     public void submitSelfAssessment(UUID problemId, UUID studentId, AssessmentRequest request) {
         Problem p = problemRepository.findById(problemId).orElseThrow();
         if (!Boolean.TRUE.equals(p.getSelfAssessmentReleased())) {
-            throw new AccessDeniedException("Self-assessment is currently closed");
+            throw new AccessDeniedException("A autoavaliação está fechada no momento.");
         }
         if (roomMemberRepository != null && p.getRoom() != null && p.getRoom().getId() != null) {
             roomMemberRepository.findByRoomIdAndUserId(p.getRoom().getId(), studentId)

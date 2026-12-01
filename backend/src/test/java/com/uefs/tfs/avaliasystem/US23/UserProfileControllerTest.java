@@ -153,7 +153,7 @@ class UserProfileControllerTest {
                         .file(dataPart)
                         .with(jwt().jwt(j -> j.subject(authenticatedUserId.toString()))))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.message").value("Validation failed"))
+                .andExpect(jsonPath("$.message").value("Falha na validação dos dados."))
                 .andExpect(jsonPath("$.errors.name").exists());
 
         verify(userProfileService, never()).updateProfile(any(), any(), any());
@@ -222,7 +222,7 @@ class UserProfileControllerTest {
                         .file(hugeFile)
                         .with(jwt().jwt(j -> j.subject(authenticatedUserId.toString()))))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.message").value("File exceeds maximum upload limit of 5MB"));
+                .andExpect(jsonPath("$.message").value("O arquivo excede o limite máximo de 5MB."));
     }
 
     // --- ALTERAÇÃO DE SENHA (PUT /password) ---
@@ -258,8 +258,25 @@ class UserProfileControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.message").value("Validation failed"))
+                .andExpect(jsonPath("$.message").value("Falha na validação dos dados."))
                 .andExpect(jsonPath("$.errors.newPassword").exists());
+
+        verify(userProfileService, never()).changePassword(any(), any());
+    }
+
+    @Test
+    @DisplayName("[US23] PUT /password com nova senha menor que 8 caracteres deve retornar 400 Bad Request")
+    void changePassword_ShortNewPassword_Returns400WithValidationErrors() throws Exception {
+        UUID authenticatedUserId = UUID.randomUUID();
+        ChangePasswordRequest request = new ChangePasswordRequest("senhaAtual123", "1");
+
+        mockMvc.perform(put(PASSWORD_URL)
+                        .with(jwt().jwt(j -> j.subject(authenticatedUserId.toString())))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("Falha na validação dos dados."))
+                .andExpect(jsonPath("$.errors.newPassword").value("A senha deve ter no mínimo 8 caracteres."));
 
         verify(userProfileService, never()).changePassword(any(), any());
     }

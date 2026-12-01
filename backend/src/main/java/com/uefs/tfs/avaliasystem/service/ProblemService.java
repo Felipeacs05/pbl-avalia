@@ -30,9 +30,13 @@ public class ProblemService {
         this.roomRepository = roomRepository;
     }
 
+    private static final int MAX_TITLE_LENGTH = 100;
+
     public ProblemResponse createProblem(UUID roomId, ProblemRequest request, UUID userId) {
+        validateTitleLength(request);
+
         Room room = roomRepository.findById(roomId)
-                .orElseThrow(() -> new IllegalArgumentException("Room not found"));
+                .orElseThrow(() -> new IllegalArgumentException("Sala não encontrada."));
 
         validateTutorPermission(room, userId);
 
@@ -49,8 +53,10 @@ public class ProblemService {
     }
 
     public ProblemResponse updateProblem(UUID problemId, ProblemRequest request, UUID userId) {
+        validateTitleLength(request);
+
         Problem problem = problemRepository.findById(problemId)
-                .orElseThrow(() -> new IllegalArgumentException("Problem not found"));
+                .orElseThrow(() -> new IllegalArgumentException("Problema não encontrado."));
 
         validateTutorPermission(problem.getRoom(), userId);
 
@@ -62,9 +68,15 @@ public class ProblemService {
         return new ProblemResponse(updatedProblem);
     }
 
+    private void validateTitleLength(ProblemRequest request) {
+        if (request != null && request.getTitle() != null && request.getTitle().length() > MAX_TITLE_LENGTH) {
+            throw new IllegalArgumentException("O título deve ter no máximo 100 caracteres.");
+        }
+    }
+
     public void deleteProblem(UUID problemId, UUID userId) {
         Problem problem = problemRepository.findById(problemId)
-                .orElseThrow(() -> new IllegalArgumentException("Problem not found"));
+                .orElseThrow(() -> new IllegalArgumentException("Problema não encontrado."));
 
         validateTutorPermission(problem.getRoom(), userId);
 
@@ -72,16 +84,18 @@ public class ProblemService {
         problemRepository.delete(problem);
     }
 
-    public List<ProblemResponse> listProblems(UUID roomId) {
+    public List<ProblemResponse> listProblems(UUID roomId, UUID userId) {
+        validateRoomMemberOrOwner(roomId, userId);
         return problemRepository.findAllByRoomIdOrderByCreatedAtAsc(roomId)
                 .stream()
                 .map(ProblemResponse::new)
                 .toList();
     }
 
-    public ProblemResponse getProblem(UUID problemId) {
+    public ProblemResponse getProblem(UUID problemId, UUID userId) {
         Problem problem = problemRepository.findById(problemId)
-                .orElseThrow(() -> new IllegalArgumentException("Problem not found"));
+                .orElseThrow(() -> new IllegalArgumentException("Problema não encontrado."));
+        validateRoomMemberOrOwner(problem.getRoom().getId(), userId);
         ProblemResponse response = new ProblemResponse(problem);
         if (tutoringSessionRepository != null) {
             List<TutoringSession> sessions = tutoringSessionRepository.findAllByProblemId(problemId);
@@ -107,9 +121,15 @@ public class ProblemService {
         return response;
     }
 
+    private void validateRoomMemberOrOwner(UUID roomId, UUID userId) {
+        if (!roomRepository.existsByIdAndTutorOrActiveMember(roomId, userId)) {
+            throw new SecurityException("Apenas o tutor ou membros ativos da sala podem visualizar seus problemas.");
+        }
+    }
+
     private void validateTutorPermission(Room room, UUID userId) {
         if (room.getTutor() == null || !room.getTutor().getId().equals(userId)) {
-            throw new SecurityException("Only the room Tutor can manage its problems.");
+            throw new SecurityException("Apenas o tutor da sala pode gerenciar seus problemas.");
         }
     }
 }

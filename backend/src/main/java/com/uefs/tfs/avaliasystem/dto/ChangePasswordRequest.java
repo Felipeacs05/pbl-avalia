@@ -2,6 +2,7 @@ package com.uefs.tfs.avaliasystem.dto;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record ChangePasswordRequest(
@@ -9,6 +10,7 @@ public record ChangePasswordRequest(
         String currentPassword,
 
         @NotBlank(message = "A nova senha é obrigatória.")
+        @Size(min = 8, message = "A senha deve ter no mínimo 8 caracteres.")
         String newPassword
 ) {
     public String getCurrentPassword() {

@@ -230,7 +230,7 @@ class BehaviorRecordE2ETest {
         assertNotNull(overLimit.getBody());
         // Lido como JSON, e não com contains: a mensagem precisa estar ligada ao campo text
         JsonNode error = objectMapper.readTree(overLimit.getBody());
-        assertEquals("Validation failed", error.get("message").asString());
+        assertEquals("Falha na validação dos dados.", error.get("message").asString());
         assertEquals(TEXT_TOO_LONG_MESSAGE, error.get("errors").get("text").asString());
         // Contagem total: a requisição bloqueada não pode deixar rastro em nenhum perfil
         assertEquals(0, behaviorRecordRepository.count());

@@ -28,29 +28,29 @@ public class PeerAssessmentService {
     public void submitPeerAssessments(UUID problemId, UUID evaluatorId, List<AssessmentRequest> requests) {
         Problem p = problemRepository.findById(problemId).orElseThrow();
         if (!Boolean.TRUE.equals(p.getPeerAssessmentReleased())) {
-            throw new AccessDeniedException("Peer-assessment is currently closed");
+            throw new AccessDeniedException("A avaliação por pares está fechada no momento.");
         }
         
         RoomMember evaluatorMember = roomMemberRepository.findByRoomIdAndUserId(p.getRoom().getId(), evaluatorId)
-            .orElseThrow(() -> new AccessDeniedException("Evaluator not in room"));
+            .orElseThrow(() -> new AccessDeniedException("O avaliador não pertence à sala."));
             
         if (!evaluatorMember.isActive()) {
-            throw new AccessDeniedException("Evaluator is not active");
+            throw new AccessDeniedException("O avaliador não está ativo na sala.");
         }
         
         User evaluator = userRepository.findById(evaluatorId).orElseThrow();
         
         for (AssessmentRequest req : requests) {
             if (req.targetId().equals(evaluatorId)) {
-                throw new IllegalArgumentException("Cannot peer-evaluate yourself");
+                throw new IllegalArgumentException("Não é possível fazer avaliação por pares de si mesmo.");
             }
             
             RoomMember targetMember = roomMemberRepository.findByRoomIdAndUserId(p.getRoom().getId(), req.targetId())
-                .orElseThrow(() -> new AccessDeniedException("Target not in room"));
+                .orElseThrow(() -> new AccessDeniedException("O aluno avaliado não pertence à sala."));
                 
             if (evaluatorMember.getTeam() != null && 
                 (targetMember.getTeam() == null || !targetMember.getTeam().getId().equals(evaluatorMember.getTeam().getId()))) {
-                throw new AccessDeniedException("Target is not in the same team");
+                throw new AccessDeniedException("O aluno avaliado não pertence ao mesmo grupo.");
             }
             
             User target = userRepository.findById(req.targetId()).orElseThrow();

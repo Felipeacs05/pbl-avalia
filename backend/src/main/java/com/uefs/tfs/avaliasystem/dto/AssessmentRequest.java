@@ -9,11 +9,11 @@ import java.util.UUID;
 public record AssessmentRequest(
     UUID targetId,
 
-    @NotNull(message = "Score cannot be null")
-    @Min(value = 0, message = "Score must be between 0 and 10")
-    @Max(value = 10, message = "Score must be between 0 and 10")
+    @NotNull(message = "A nota é obrigatória.")
+    @Min(value = 0, message = "A nota deve estar entre 0 e 10.")
+    @Max(value = 10, message = "A nota deve estar entre 0 e 10.")
     Double score,
 
-    @NotBlank(message = "Comment cannot be blank")
+    @NotBlank(message = "O comentário não pode ficar em branco.")
     String comment
 ) {}

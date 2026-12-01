@@ -392,7 +392,8 @@ public class PerformanceTableService {
 
     @Transactional(readOnly = true)
     public PerformanceTableResponse getPerformanceTable(
-            UUID performanceTableId
+            UUID performanceTableId,
+            UUID requesterId
     ) {
         PerformanceTable table = performanceTableRepository
                 .findById(performanceTableId)
@@ -400,6 +401,13 @@ public class PerformanceTableService {
                         "Tabela de desempenho não encontrada: "
                                 + performanceTableId
                 ));
+
+        Room ownerRoom = getOwnerRoom(table);
+        if (!roomRepository.existsByIdAndTutorOrActiveMember(ownerRoom.getId(), requesterId)) {
+            throw new SecurityException(
+                    "Apenas o tutor ou membros ativos da sala podem consultar a tabela de desempenho."
+            );
+        }
 
         return toResponse(table);
     }

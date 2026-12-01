@@ -11,6 +11,7 @@ import com.uefs.tfs.avaliasystem.repository.ProblemRepository;
 import com.uefs.tfs.avaliasystem.repository.RoomRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
@@ -26,11 +27,29 @@ public class CriteriaPresetController {
     private final ProblemRepository problemRepository;
     private final RoomRepository roomRepository;
 
+    @PreAuthorize("@roomSecurity.isProblemOrRoomMemberOrOwner(#presetId, authentication)")
     @GetMapping
     @Transactional(readOnly = true)
-    public ResponseEntity<List<Map<String, Object>>> getPreset(@PathVariable UUID presetId) {
-        Optional<PerformanceTable> tableOpt = performanceTableRepository.findFirstByProblemId(presetId)
-                .or(() -> performanceTableRepository.findFirstByRoomId(presetId));
+    public ResponseEntity<List<Map<String, Object>>> getPreset(
+            @PathVariable UUID presetId,
+            Principal principal
+    ) {
+        UUID requesterId = UUID.fromString(principal.getName());
+        Problem problem = problemRepository.findById(presetId).orElse(null);
+        Room room = problem == null ? roomRepository.findById(presetId).orElse(null) : null;
+
+        if (problem == null && room == null) {
+            throw new ResourceNotFoundException("Problema ou sala não encontrado: " + presetId);
+        }
+
+        Room ownerRoom = problem != null ? problem.getRoom() : room;
+        if (!roomRepository.existsByIdAndTutorOrActiveMember(ownerRoom.getId(), requesterId)) {
+            throw new SecurityException("Apenas o tutor ou membros ativos da sala podem visualizar o pré-set de critérios.");
+        }
+
+        Optional<PerformanceTable> tableOpt = problem != null
+                ? performanceTableRepository.findFirstByProblemId(presetId)
+                : performanceTableRepository.findFirstByRoomId(presetId);
 
         if (tableOpt.isEmpty() || tableOpt.get().getCriteriaList().isEmpty()) {
             return ResponseEntity.ok(defaultPreset());
