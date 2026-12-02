@@ -31,7 +31,7 @@ function DisciplinesContent() {
 
   const { rooms, isLoading: isLoadingRooms } = useRooms();
   // (refetch, para atualizar a lista depois de excluir)
-  const { disciplines, isLoading: isLoadingDisciplines, refetch } =
+  const { disciplines, isLoading: isLoadingDisciplines, refetch, notFound } =
     useDisciplines(roomId);
 
   // Deriva a aba ativa diretamente do searchParams (evita useEffect e useState desnecessários)
@@ -191,7 +191,9 @@ function DisciplinesContent() {
               <div className="mt-10 text-center">
                 <BookOpen size={48} className="mx-auto text-on-surface-variant mb-3" />
                 <p className="text-sm text-on-surface-variant">
-                  Nenhuma disciplina cadastrada nesta sala.
+                  {notFound
+                    ? "Sala não encontrada ou você não tem acesso a ela."
+                    : "Nenhuma disciplina cadastrada nesta sala."}
                 </p>
               </div>
             ) : (
@@ -252,7 +254,7 @@ function DisciplinesContent() {
               </>
             )}
 
-            {(!discipline || isLoading) && (
+            {(!discipline || isLoading) && !notFound && (
               <>
                 <button
                   type="button"

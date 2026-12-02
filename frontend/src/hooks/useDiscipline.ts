@@ -10,12 +10,11 @@ async function fetchRealDisciplineData(roomId: string): Promise<Discipline | nul
     const problemsRes = await authFetch(`/api/v1/rooms/${roomId}/problems`, { method: "GET" });
     const problemsData = problemsRes.ok ? await problemsRes.json() : [];
 
-    let roomName = "Disciplina PBL";
+    // Sala inexistente ou sem acesso: não monta uma sala genérica
     const roomRes = await authFetch(`/api/v1/rooms/${roomId}`, { method: "GET" });
-    if (roomRes.ok) {
-      const roomData = await roomRes.json();
-      if (roomData.name) roomName = roomData.name;
-    }
+    if (!roomRes.ok) return null;
+    const roomData = await roomRes.json();
+    const roomName = roomData.name || "Disciplina PBL";
 
     const problems: Problem[] = Array.isArray(problemsData)
       ? problemsData.map((p: { id: string; title: string; description?: string }) => ({
@@ -45,10 +44,7 @@ export function useDiscipline(roomId: string, disciplineId: string) {
   const [isLoading, setIsLoading] = useState(true);
 
   const fetchDiscipline = useCallback(async () => {
-    if (!IS_TEST && USE_REAL_API) {
-      const real = await fetchRealDisciplineData(roomId);
-      if (real) return real;
-    }
+    if (!IS_TEST && USE_REAL_API) return fetchRealDisciplineData(roomId);
     return new Promise<Discipline | null>((resolve) => {
       setTimeout(() => {
         const found = gradeMock.find(
@@ -83,11 +79,14 @@ export function useDiscipline(roomId: string, disciplineId: string) {
 export function useDisciplines(roomId: string) {
   const [disciplines, setDisciplines] = useState<Discipline[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  // A sala não carregou na API real (não existe ou o usuário não tem acesso)
+  const [notFound, setNotFound] = useState(false);
 
-  const fetchDisciplines = useCallback(async () => {
+  // null = sala não encontrada
+  const fetchDisciplines = useCallback(async (): Promise<Discipline[] | null> => {
     if (!IS_TEST && USE_REAL_API) {
       const real = await fetchRealDisciplineData(roomId);
-      if (real) return [real];
+      return real ? [real] : null;
     }
     return new Promise<Discipline[]>((resolve) => {
       setTimeout(() => {
@@ -102,7 +101,8 @@ export function useDisciplines(roomId: string) {
     async function init() {
       const data = await fetchDisciplines();
       if (mounted) {
-        setDisciplines(data);
+        setDisciplines(data ?? []);
+        setNotFound(data === null);
         setIsLoading(false);
       }
     }
@@ -114,8 +114,10 @@ export function useDisciplines(roomId: string) {
 
   // recarrega a lista, exemplo: depois de excluir um problema
   const refetch = useCallback(async () => {
-    setDisciplines(await fetchDisciplines());
+    const data = await fetchDisciplines();
+    setDisciplines(data ?? []);
+    setNotFound(data === null);
   }, [fetchDisciplines]);
 
-  return { disciplines, isLoading, refetch };
+  return { disciplines, isLoading, refetch, notFound };
 }

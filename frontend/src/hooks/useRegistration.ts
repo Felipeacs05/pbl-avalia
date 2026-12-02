@@ -13,6 +13,8 @@ interface ApiError {
   };
 }
 
+const MIN_PASSWORD_LENGTH = 8;
+
 export function useRegistration() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -47,7 +49,10 @@ export function useRegistration() {
 
     console.log("📌 Tentando submeter formulário de registro...", { name, email });
 
-    if (!name || !email || !password || !confirmPassword) {
+    // Nome só com espaços conta como vazio; evita ir ao backend só para ser recusado
+    const trimmedName = name.trim();
+
+    if (!trimmedName || !email || !password || !confirmPassword) {
       console.warn("⚠️ Validação falhou: Campos obrigatórios vazios.");
       return showToast("Preencha todos os campos obrigatórios.");
     }
@@ -57,9 +62,14 @@ export function useRegistration() {
       return showToast("As senhas não coincidem.");
     }
 
+    // Aviso imediato; a regra que vale de verdade é a do backend
+    if (password.length < MIN_PASSWORD_LENGTH) {
+      return showToast(`A senha deve ter pelo menos ${MIN_PASSWORD_LENGTH} caracteres.`);
+    }
+
     setLoading(true);
     try {
-      await registrationService.createAccount({ name, email, password, image });
+      await registrationService.createAccount({ name: trimmedName, email, password, image });
 
       console.log("✅ Cadastro efetuado com sucesso!");
       showToast("Conta criada com sucesso! Redirecionando...", "success");
