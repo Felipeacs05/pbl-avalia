@@ -47,10 +47,15 @@ public class UserProfileService {
         this.uploadDir = Paths.get(uploadDir).toAbsolutePath().normalize();
     }
 
+    private static final int MAX_NAME_LENGTH = 100;
+
     @Transactional
     public UserResponse updateProfile(UUID userId, UpdateProfileRequest request, MultipartFile photo) {
         if (request == null || request.name() == null || request.name().isBlank()) {
             throw new IllegalArgumentException("O nome é obrigatório.");
+        }
+        if (request.name().trim().length() > MAX_NAME_LENGTH) {
+            throw new IllegalArgumentException("O nome deve ter no máximo 100 caracteres.");
         }
         if (request.name().contains("<") || request.name().contains(">")) {
             throw new IllegalArgumentException("O nome contém caracteres inválidos.");
@@ -95,8 +100,16 @@ public class UserProfileService {
         return UserResponse.fromUser(saved);
     }
 
+    private static final int MIN_PASSWORD_LENGTH = 8;
+    private static final String MIN_PASSWORD_MESSAGE = "A senha deve ter no mínimo 8 caracteres.";
+
     @Transactional
     public void changePassword(UUID userId, ChangePasswordRequest request) {
+        if (request == null || request.newPassword() == null || request.newPassword().isBlank()
+                || request.newPassword().length() < MIN_PASSWORD_LENGTH) {
+            throw new IllegalArgumentException(MIN_PASSWORD_MESSAGE);
+        }
+
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new UserNotFoundException("Usuário não encontrado."));
 

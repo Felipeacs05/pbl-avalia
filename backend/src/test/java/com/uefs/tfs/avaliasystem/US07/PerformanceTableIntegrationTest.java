@@ -179,7 +179,7 @@ class PerformanceTableIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.message").value("Validation failed"))
+                .andExpect(jsonPath("$.message").value("Falha na validação dos dados."))
                 .andExpect(jsonPath("$.errors").isMap());
 
         assertEquals(countBefore, criterionRepository.findAll().size(), scenario);

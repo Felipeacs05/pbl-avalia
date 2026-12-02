@@ -111,7 +111,7 @@ class ProblemServiceTest {
         SecurityException exception = assertThrows(SecurityException.class,
                 () -> problemService.createProblem(ROOM_UUID, request, STUDENT_UUID));
 
-        assertEquals("Only the room Tutor can manage its problems.", exception.getMessage());
+        assertEquals("Apenas o tutor da sala pode gerenciar seus problemas.", exception.getMessage());
         Mockito.verify(problemRepository, Mockito.never()).save(any(Problem.class));
         // Stronger than never().save: no write of any kind (saveAndFlush, saveAll...) may reach the repository
         Mockito.verifyNoInteractions(problemRepository);
@@ -152,7 +152,7 @@ class ProblemServiceTest {
         SecurityException exception = assertThrows(SecurityException.class,
                 () -> problemService.updateProblem(PROBLEM_UUID, request, STUDENT_UUID));
 
-        assertEquals("Only the room Tutor can manage its problems.", exception.getMessage());
+        assertEquals("Apenas o tutor da sala pode gerenciar seus problemas.", exception.getMessage());
         Mockito.verify(problemRepository, Mockito.never()).save(any(Problem.class));
         // Only the ownership lookup is allowed; any other repository call would be a leaked write
         Mockito.verify(problemRepository).findById(PROBLEM_UUID);
@@ -179,7 +179,7 @@ class ProblemServiceTest {
         SecurityException exception = assertThrows(SecurityException.class,
                 () -> problemService.deleteProblem(PROBLEM_UUID, STUDENT_UUID));
 
-        assertEquals("Only the room Tutor can manage its problems.", exception.getMessage());
+        assertEquals("Apenas o tutor da sala pode gerenciar seus problemas.", exception.getMessage());
         Mockito.verify(problemRepository, Mockito.never()).delete(any(Problem.class));
         // Also rules out deleteById or any other removal path
         Mockito.verify(problemRepository).findById(PROBLEM_UUID);
@@ -198,15 +198,29 @@ class ProblemServiceTest {
         secondProblem.setRoom(room);
         secondProblem.setCreatedAt(CREATED_AT.plusSeconds(3600));
 
+        Mockito.when(roomRepository.existsByIdAndTutorOrActiveMember(ROOM_UUID, TUTOR_UUID))
+               .thenReturn(true);
         Mockito.when(problemRepository.findAllByRoomIdOrderByCreatedAtAsc(ROOM_UUID))
                .thenReturn(List.of(existingProblem, secondProblem));
 
-        List<ProblemResponse> result = problemService.listProblems(ROOM_UUID);
+        List<ProblemResponse> result = problemService.listProblems(ROOM_UUID, TUTOR_UUID);
 
         // Each entity returned by the repository must be mapped to a response, in the same order
         assertEquals(List.of(PROBLEM_UUID, otherId),
                 result.stream().map(ProblemResponse::getId).toList());
         assertEquals(List.of("Problem 1", "Problem 2"),
                 result.stream().map(ProblemResponse::getTitle).toList());
+    }
+
+    @Test
+    @DisplayName("[US05] Should block listing problems when the user is neither the tutor nor an active member")
+    void listProblems_ByOutsider_ThrowsSecurityException() {
+        Mockito.when(roomRepository.existsByIdAndTutorOrActiveMember(ROOM_UUID, STUDENT_UUID))
+               .thenReturn(false);
+
+        assertThrows(SecurityException.class,
+                () -> problemService.listProblems(ROOM_UUID, STUDENT_UUID));
+
+        Mockito.verifyNoInteractions(problemRepository);
     }
 }

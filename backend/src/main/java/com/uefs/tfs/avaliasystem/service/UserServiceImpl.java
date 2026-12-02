@@ -15,6 +15,7 @@ import jakarta.mail.MessagingException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.mail.MailException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -74,10 +75,34 @@ public class UserServiceImpl implements UserService {
         this(emailVerificationService, userRepository, passwordEncoder, null, "uploads/fotosPerfil");
     }
 
+    private static final int MIN_PASSWORD_LENGTH = 8;
+    private static final int MAX_NAME_LENGTH = 100;
+    private static final int MAX_EMAIL_LENGTH = 255;
+    private static final String MIN_PASSWORD_MESSAGE = "A senha deve ter no mínimo 8 caracteres.";
+    private static final String EMAIL_ALREADY_REGISTERED_MESSAGE = "Este e-mail já está cadastrado.";
+
     @Override
     public User register(RegisterUserRequest request, MultipartFile photo) throws MessagingException {
+        if (request == null || request.getPassword() == null || request.getPassword().isBlank()
+                || request.getPassword().length() < MIN_PASSWORD_LENGTH) {
+            throw new IllegalArgumentException(MIN_PASSWORD_MESSAGE);
+        }
+
+        if (request.getName() != null && request.getName().trim().length() > MAX_NAME_LENGTH) {
+            throw new IllegalArgumentException("O nome deve ter no máximo 100 caracteres.");
+        }
+
+        String normalizedEmail = request.getEmail() != null ? request.getEmail().trim().toLowerCase() : null;
+        if (normalizedEmail != null && normalizedEmail.length() > MAX_EMAIL_LENGTH) {
+            throw new IllegalArgumentException("O e-mail deve ter no máximo 255 caracteres.");
+        }
+
+        if (normalizedEmail != null && userRepository.existsByEmailIgnoreCase(normalizedEmail)) {
+            throw new ResourceConflictException(EMAIL_ALREADY_REGISTERED_MESSAGE);
+        }
 
         String profilePictureUrl = null;
+        Path savedPhotoPath = null;
 
         if (photo != null && !photo.isEmpty()) {
             if (photo.getSize() > MAX_FILE_SIZE) {
@@ -103,6 +128,7 @@ public class UserServiceImpl implements UserService {
                 try (InputStream inputStream = photo.getInputStream()) {
                     Files.copy(inputStream, targetPath, StandardCopyOption.REPLACE_EXISTING);
                 }
+                savedPhotoPath = targetPath;
             } catch (IOException e) {
                 throw new IllegalStateException("Falha ao armazenar a foto de perfil no storage", e);
             }
@@ -117,12 +143,22 @@ public class UserServiceImpl implements UserService {
             }
         }
 
-        String normalizedEmail = request.getEmail() != null ? request.getEmail().trim().toLowerCase() : null;
         String encodedPassword = passwordEncoder.encode(request.getPassword());
 
         User user = new User(request.getName(), normalizedEmail, encodedPassword, profilePictureUrl);
 
-        User savedUser = userRepository.save(user);
+        User savedUser;
+        try {
+            savedUser = userRepository.save(user);
+        } catch (DataIntegrityViolationException ex) {
+            if (savedPhotoPath != null) {
+                try {
+                    Files.deleteIfExists(savedPhotoPath);
+                } catch (IOException ignored) {
+                }
+            }
+            throw new ResourceConflictException(EMAIL_ALREADY_REGISTERED_MESSAGE);
+        }
 
         try {
             emailVerificationService.requestEmailVerification(savedUser);
@@ -176,6 +212,10 @@ public class UserServiceImpl implements UserService {
 
         if (normalizedEmail.isBlank()) {
             throw new IllegalArgumentException("O e-mail é obrigatório.");
+        }
+
+        if (normalizedEmail.length() > MAX_EMAIL_LENGTH) {
+            throw new IllegalArgumentException("O e-mail deve ter no máximo 255 caracteres.");
         }
 
         boolean emailChanged = !normalizedEmail.equalsIgnoreCase(user.getEmail());

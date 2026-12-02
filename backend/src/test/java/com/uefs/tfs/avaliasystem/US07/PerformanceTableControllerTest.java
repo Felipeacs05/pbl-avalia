@@ -137,7 +137,7 @@ class PerformanceTableControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.message").value("Validation failed"))
+                .andExpect(jsonPath("$.message").value("Falha na validação dos dados."))
                 .andExpect(jsonPath("$.errors").isMap());
 
         verify(performanceTableService, never())
@@ -184,7 +184,7 @@ class PerformanceTableControllerTest {
                         "ACTIVE"
                 ))
         );
-        Mockito.when(performanceTableService.getPerformanceTable(TABLE_ID))
+        Mockito.when(performanceTableService.getPerformanceTable(TABLE_ID, TUTOR_ID))
                 .thenReturn(response);
 
         mockMvc.perform(get("/api/v1/performance-tables/" + TABLE_ID)

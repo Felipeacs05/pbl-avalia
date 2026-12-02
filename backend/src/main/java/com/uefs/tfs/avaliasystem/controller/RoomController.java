@@ -53,10 +53,11 @@ public class RoomController {
         return roomService.listRooms(userId(principal), role);
     }
 
+    @PreAuthorize("@roomSecurity.isRoomMemberOrOwner(#id, authentication)")
     @GetMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
-    public RoomResponse getRoom(@PathVariable UUID id) {
-        return roomService.getRoom(id);
+    public RoomResponse getRoom(@PathVariable UUID id, Principal principal) {
+        return roomService.getRoom(id, userId(principal));
     }
 
     @GetMapping({"/{roomId}/members", "/{roomId}/students"})

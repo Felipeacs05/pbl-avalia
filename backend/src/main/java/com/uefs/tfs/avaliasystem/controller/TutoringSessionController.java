@@ -20,6 +20,7 @@ import java.util.*;
 public class TutoringSessionController {
 
     private final ProblemRepository problemRepository;
+    private final RoomRepository roomRepository;
     private final TutoringSessionRepository tutoringSessionRepository;
     private final RoomMemberRepository roomMemberRepository;
     private final AttendanceRepository attendanceRepository;
@@ -35,7 +36,7 @@ public class TutoringSessionController {
         return sessionStudentEvaluationRepository.findBySessionIdAndStudentId(session.getId(), studentId)
                 .orElseGet(() -> {
                     User student = userRepository.findById(studentId)
-                            .orElseThrow(() -> new IllegalArgumentException("Student not found"));
+                            .orElseThrow(() -> new IllegalArgumentException("Aluno não encontrado."));
                     SessionStudentEvaluation eval = new SessionStudentEvaluation();
                     eval.setSession(session);
                     eval.setStudent(student);
@@ -77,11 +78,11 @@ public class TutoringSessionController {
             Principal principal
     ) {
         Problem problem = problemRepository.findById(problemId)
-                .orElseThrow(() -> new IllegalArgumentException("Problem not found"));
+                .orElseThrow(() -> new IllegalArgumentException("Problema não encontrado."));
 
         UUID tutorId = UUID.fromString(principal.getName());
         if (problem.getRoom().getTutor() == null || !problem.getRoom().getTutor().getId().equals(tutorId)) {
-            throw new SecurityException("Only the room tutor can start a tutoring session.");
+            throw new SecurityException("Apenas o tutor da sala pode iniciar uma sessão tutorial.");
         }
 
         TutoringSession session = new TutoringSession();
@@ -101,7 +102,7 @@ public class TutoringSessionController {
     @Transactional
     public ResponseEntity<Map<String, Object>> endSession(@PathVariable UUID sessionId) {
         TutoringSession session = tutoringSessionRepository.findById(sessionId)
-                .orElseThrow(() -> new IllegalArgumentException("Session not found"));
+                .orElseThrow(() -> new IllegalArgumentException("Sessão não encontrada."));
         session.setClosed(true);
         tutoringSessionRepository.save(session);
         return ResponseEntity.ok(Map.of(
@@ -125,7 +126,7 @@ public class TutoringSessionController {
             @RequestBody List<String> tags
     ) {
         TutoringSession session = tutoringSessionRepository.findById(sessionId)
-                .orElseThrow(() -> new IllegalArgumentException("Session not found"));
+                .orElseThrow(() -> new IllegalArgumentException("Sessão não encontrada."));
         SessionStudentEvaluation eval = findOrCreateEvaluation(session, studentId);
         List<String> cleanTags = tags != null
                 ? tags.stream().filter(Objects::nonNull).map(String::trim).filter(s -> !s.isEmpty()).distinct().toList()
@@ -136,9 +137,22 @@ public class TutoringSessionController {
         return ResponseEntity.ok().build();
     }
 
+    private void requireRoomMemberOrOwner(UUID roomId, Principal principal) {
+        UUID requesterId = UUID.fromString(principal.getName());
+        if (!roomRepository.existsByIdAndTutorOrActiveMember(roomId, requesterId)) {
+            throw new SecurityException("Apenas o tutor ou membros ativos da sala podem visualizar os dados desta sessão.");
+        }
+    }
+
     @GetMapping("/problems/{problemId}/sessions")
     @Transactional(readOnly = true)
-    public ResponseEntity<List<Map<String, Object>>> listSessions(@PathVariable UUID problemId) {
+    public ResponseEntity<List<Map<String, Object>>> listSessions(
+            @PathVariable UUID problemId,
+            Principal principal
+    ) {
+        Problem problem = problemRepository.findById(problemId)
+                .orElseThrow(() -> new IllegalArgumentException("Problema não encontrado."));
+        requireRoomMemberOrOwner(problem.getRoom().getId(), principal);
         List<TutoringSession> sessions = tutoringSessionRepository.findAllByProblemId(problemId);
         List<Map<String, Object>> result = sessions.stream()
                 .map(s -> Map.<String, Object>of(
@@ -155,11 +169,15 @@ public class TutoringSessionController {
 
     @GetMapping("/sessions/{sessionId}")
     @Transactional(readOnly = true)
-    public ResponseEntity<Map<String, Object>> getSession(@PathVariable UUID sessionId) {
+    public ResponseEntity<Map<String, Object>> getSession(
+            @PathVariable UUID sessionId,
+            Principal principal
+    ) {
         TutoringSession session = tutoringSessionRepository.findById(sessionId)
-                .orElseThrow(() -> new IllegalArgumentException("Session not found"));
+                .orElseThrow(() -> new IllegalArgumentException("Sessão não encontrada."));
         Problem problem = session.getProblem();
         Room room = problem.getRoom();
+        requireRoomMemberOrOwner(room.getId(), principal);
         List<RoomMember> members = roomMemberRepository.findByRoomIdAndActiveTrueAndRole(room.getId(), Role.STUDENT);
 
         Map<UUID, SessionStudentEvaluation> evalByStudent = new HashMap<>();
@@ -211,7 +229,7 @@ public class TutoringSessionController {
     @Transactional(readOnly = true)
     public ResponseEntity<List<Map<String, Object>>> getSessionSelfEvaluations(@PathVariable UUID sessionId) {
         TutoringSession session = tutoringSessionRepository.findById(sessionId)
-                .orElseThrow(() -> new IllegalArgumentException("Session not found"));
+                .orElseThrow(() -> new IllegalArgumentException("Sessão não encontrada."));
         Problem problem = session.getProblem();
         Room room = problem.getRoom();
         List<RoomMember> members = roomMemberRepository.findByRoomIdAndActiveTrueAndRole(room.getId(), Role.STUDENT);
@@ -381,7 +399,7 @@ public class TutoringSessionController {
             @RequestBody Map<String, Object> body
     ) {
         TutoringSession session = tutoringSessionRepository.findById(sessionId)
-                .orElseThrow(() -> new IllegalArgumentException("Session not found"));
+                .orElseThrow(() -> new IllegalArgumentException("Sessão não encontrada."));
         SessionStudentEvaluation eval = findOrCreateEvaluation(session, studentId);
 
         Object criteriaObj = body.get("criteria");
@@ -457,7 +475,7 @@ public class TutoringSessionController {
             @RequestBody Map<String, List<String>> body
     ) {
         TutoringSession session = tutoringSessionRepository.findById(sessionId)
-                .orElseThrow(() -> new IllegalArgumentException("Session not found"));
+                .orElseThrow(() -> new IllegalArgumentException("Sessão não encontrada."));
         List<String> studentIds = body.getOrDefault("studentIds", List.of());
         for (String idStr : studentIds) {
             try {
@@ -510,11 +528,16 @@ public class TutoringSessionController {
     @Transactional(readOnly = true)
     public ResponseEntity<Map<String, Object>> getStudentSessionSummary(
             @PathVariable UUID sessionId,
-            @PathVariable UUID studentId
+            @PathVariable UUID studentId,
+            Principal principal
     ) {
         TutoringSession session = tutoringSessionRepository.findById(sessionId)
-                .orElseThrow(() -> new IllegalArgumentException("Session not found"));
+                .orElseThrow(() -> new IllegalArgumentException("Sessão não encontrada."));
         Problem problem = session.getProblem();
+        Room room = problem.getRoom();
+        requireRoomMemberOrOwner(room.getId(), principal);
+        UUID requesterId = UUID.fromString(principal.getName());
+        boolean isTutor = room.getTutor() != null && room.getTutor().getId().equals(requesterId);
 
         Optional<SessionStudentEvaluation> perfOpt =
                 sessionStudentEvaluationRepository.findBySessionIdAndStudentId(sessionId, studentId);
@@ -602,7 +625,7 @@ public class TutoringSessionController {
         resp.put("quickTags", quickTags);
         resp.put("problemTitle", problem.getTitle());
         resp.put("sessionDate", sessionDate.toString());
-        resp.put("roomCode", problem.getRoom().getAccessCode());
+        resp.put("roomCode", isTutor ? room.getAccessCode() : null);
         resp.put("status", session.isClosed() ? "CLOSED" : "OPEN");
         resp.put("isClosed", session.isClosed());
 

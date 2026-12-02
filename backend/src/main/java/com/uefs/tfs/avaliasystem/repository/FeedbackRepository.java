@@ -13,6 +13,8 @@ import java.util.UUID;
 public interface FeedbackRepository extends JpaRepository<Feedback, UUID> {
     List<Feedback> findByProblemId(UUID problemId);
 
+    List<Feedback> findByProblemIdAndStudentId(UUID problemId, UUID studentId);
+
     // US17: feedbacks do aluno (visão do próprio aluno)
     Page<Feedback> findByStudentIdOrderByCreatedAtDesc(UUID studentId, Pageable pageable);
 

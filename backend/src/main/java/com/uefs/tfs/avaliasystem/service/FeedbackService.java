@@ -31,6 +31,34 @@ public class FeedbackService {
     private final RoomMemberRepository roomMemberRepository;
     private final FeedbackRepository feedbackRepository;
 
+    @Transactional(readOnly = true)
+    public List<FeedbackResponse> listFeedbacksByProblem(UUID problemId, UUID requesterId) {
+        Problem problem = problemRepository.findById(problemId)
+                .orElseThrow(() -> new ProblemNotFoundException("Problema não encontrado."));
+
+        if (problem.getRoom().getTutor() != null
+                && problem.getRoom().getTutor().getId().equals(requesterId)) {
+            return feedbackRepository.findByProblemId(problemId).stream()
+                    .map(FeedbackResponse::from)
+                    .toList();
+        }
+
+        boolean isActiveMember = roomMemberRepository
+                .findByRoomIdAndUserId(problem.getRoom().getId(), requesterId)
+                .filter(RoomMember::isActive)
+                .isPresent();
+
+        if (!isActiveMember) {
+            throw new AccessDeniedException(
+                    "Acesso negado: apenas o tutor ou membros ativos da sala podem visualizar os feedbacks deste problema."
+            );
+        }
+
+        return feedbackRepository.findByProblemIdAndStudentId(problemId, requesterId).stream()
+                .map(FeedbackResponse::from)
+                .toList();
+    }
+
     @Transactional
     public FeedbackResponse sendFeedback(UUID problemId, UUID tutorId, FeedbackRequest request) {
         validate(request);

@@ -126,7 +126,7 @@ class UserControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(new ChangeEmailRequest("sem-arroba"))))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.message").value("Validation failed"))
+                .andExpect(jsonPath("$.message").value("Falha na validação dos dados."))
                 .andExpect(jsonPath("$.errors.email").exists());
 
         verify(userService, never()).changeEmail(any(), any());

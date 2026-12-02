@@ -379,5 +379,20 @@ class UserProfileServiceTest {
             verify(passwordEncoder, never()).encode(any());
             verify(userRepository, never()).save(any());
         }
+
+        @Test
+        @DisplayName("[US23] Deve lançar IllegalArgumentException quando a nova senha tiver menos de 8 caracteres")
+        void changePassword_NewPasswordShorterThanEightCharacters_ThrowsIllegalArgumentExceptionAndDoesNotSave() {
+            ChangePasswordRequest request = new ChangePasswordRequest("senhaAtual123", "1");
+
+            IllegalArgumentException ex = assertThrows(
+                    IllegalArgumentException.class,
+                    () -> userProfileService.changePassword(userId, request)
+            );
+
+            assertEquals("A senha deve ter no mínimo 8 caracteres.", ex.getMessage());
+            verify(passwordEncoder, never()).encode(any());
+            verify(userRepository, never()).save(any());
+        }
     }
 }

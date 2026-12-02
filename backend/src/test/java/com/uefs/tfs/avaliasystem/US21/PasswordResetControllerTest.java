@@ -15,7 +15,9 @@ import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -90,6 +92,19 @@ class PasswordResetControllerTest {
                                 {"token":"","newPassword":""}
                                 """))
                 .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void shouldRejectResetRequestWhenNewPasswordIsShorterThanEightCharacters() throws Exception {
+        mockMvc.perform(post("/api/v1/auth/password/reset")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"token":"valid-token","newPassword":"1"}
+                                """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors.newPassword").value("A senha deve ter no mínimo 8 caracteres."));
+
+        verify(passwordResetService, never()).resetPassword(anyString(), anyString());
     }
 
     private String requestRecovery(String email) throws Exception {
