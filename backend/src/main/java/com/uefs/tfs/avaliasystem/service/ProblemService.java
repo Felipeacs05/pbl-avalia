@@ -88,13 +88,18 @@ public class ProblemService {
             List<Map<String, Object>> sessionList = sessions.stream()
                     .map(s -> {
                         boolean isClosed = s.isClosed();
-                        Instant created = s.getCreatedAt() != null ? s.getCreatedAt() : Instant.now();
-                        java.time.ZonedDateTime zdt = created.atZone(java.time.ZoneId.of("America/Sao_Paulo"));
-                        String formattedDay = java.time.format.DateTimeFormatter.ofPattern("dd/MM").format(zdt);
+                        Instant created = s.getCreatedAt();
+                        String dateStr = null;
+                        String formattedDay = null;
+                        if (created != null) {
+                            java.time.ZonedDateTime zdt = created.atZone(java.time.ZoneId.of("America/Sao_Paulo"));
+                            dateStr = zdt.toLocalDate().toString();
+                            formattedDay = java.time.format.DateTimeFormatter.ofPattern("dd/MM").format(zdt);
+                        }
                         Map<String, Object> sessionMap = new java.util.HashMap<>();
                         sessionMap.put("id", s.getId().toString());
                         sessionMap.put("problemId", problem.getId().toString());
-                        sessionMap.put("date", zdt.toLocalDate().toString());
+                        sessionMap.put("date", dateStr);
                         sessionMap.put("displayDate", formattedDay);
                         sessionMap.put("status", isClosed ? "completed" : "in_progress");
                         sessionMap.put("statusLabel", isClosed ? "Encerrada" : "Em andamento");
