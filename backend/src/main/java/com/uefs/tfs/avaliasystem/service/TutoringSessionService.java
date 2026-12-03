@@ -562,7 +562,7 @@ public class TutoringSessionService {
         resp.put("quickTags", quickTags);
         resp.put("problemTitle", problem.getTitle());
         resp.put("sessionDate", session.getCreatedAt() != null ? session.getCreatedAt().toString() : null);
-        resp.put("roomCode", problem.getRoom().getAccessCode());
+        resp.put("roomCode", isTutor ? problem.getRoom().getAccessCode() : null);
         resp.put("status", session.isClosed() ? "CLOSED" : "OPEN");
         resp.put("isClosed", session.isClosed());
 

@@ -34,6 +34,12 @@ public class RoomSecurity {
         return problemRepository.existsByIdAndRoomTutorOrActiveMember(problemId, userId);
     }
 
+    public boolean isProblemOrRoomMemberOrOwner(UUID id, Authentication authentication) {
+        UUID userId = UUID.fromString(authentication.getName());
+        return problemRepository.existsByIdAndRoomTutorOrActiveMember(id, userId)
+                || roomRepository.existsByIdAndTutorOrActiveMember(id, userId);
+    }
+
     public boolean isSessionRoomOwner(UUID sessionId, Authentication authentication) {
         UUID userId = UUID.fromString(authentication.getName());
         return tutoringSessionRepository.existsByIdAndProblemRoomTutorId(sessionId, userId);
