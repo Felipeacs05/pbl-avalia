@@ -197,28 +197,31 @@ public class RoomService {
         }
 
         return rooms.stream()
-                .map(room -> new RoomResponse(
-                        room.getId(),
-                        room.getName(),
-                        room.getAccessCode(),
-                        room.getInviteLink(),
-                        room.getTutor() != null ? room.getTutor().getName() : null,
-                        room.getTutor() != null ? room.getTutor().getId() : null
-                ))
+                .map(room -> toRoomResponse(room, userId))
                 .collect(Collectors.toList());
     }
 
     @Transactional(readOnly = true)
-    public RoomResponse getRoom(UUID roomId) {
+    public RoomResponse getRoom(UUID roomId, UUID requesterId) {
+        if (!roomRepository.existsByIdAndTutorOrActiveMember(roomId, requesterId)) {
+            throw new SecurityException("Apenas o tutor ou membros ativos da sala podem visualizar seus dados.");
+        }
         Room room = roomRepository.findById(roomId)
                 .orElseThrow(() -> new IllegalArgumentException("Sala não encontrada"));
+        return toRoomResponse(room, requesterId);
+    }
+
+    private RoomResponse toRoomResponse(Room room, UUID requesterId) {
+        UUID tutorId = room.getTutor() != null ? room.getTutor().getId() : null;
+        String tutorName = room.getTutor() != null ? room.getTutor().getName() : null;
+        boolean isTutor = tutorId != null && tutorId.equals(requesterId);
         return new RoomResponse(
                 room.getId(),
                 room.getName(),
-                room.getAccessCode(),
-                room.getInviteLink(),
-                room.getTutor() != null ? room.getTutor().getName() : null,
-                room.getTutor() != null ? room.getTutor().getId() : null
+                isTutor ? room.getAccessCode() : null,
+                isTutor ? room.getInviteLink() : null,
+                tutorName,
+                tutorId
         );
     }
 
@@ -316,14 +319,14 @@ public class RoomService {
     @Transactional(readOnly = true)
     public DashboardResponse getDashboardByUser(UUID userId) {
         if (!userRepository.existsById(userId)) {
-            throw new UserNotFoundException("User not found: " + userId);
+            throw new UserNotFoundException("Usuário não encontrado: " + userId);
         }
 
         List<RoomDto> roomsAsTutor = roomRepository.findByTutorId(userId).stream()
-                .map(RoomDto::from)
+                .map(room -> RoomDto.from(room, true))
                 .toList();
         List<RoomDto> roomsAsStudent = roomRepository.findRoomsByParticipantId(userId).stream()
-                .map(RoomDto::from)
+                .map(room -> RoomDto.from(room, false))
                 .toList();
 
         return new DashboardResponse(roomsAsTutor, roomsAsStudent);
@@ -347,7 +350,7 @@ public class RoomService {
         User student = userRepository.findById(userId).orElseThrow(() ->
                 new IllegalArgumentException("Usuário não encontrado"));
         if (room.getTutor() != null && room.getTutor().getId().equals(userId)){
-            throw new IllegalArgumentException("Tutor não pode ingressar como aluno na prórpia sala");
+            throw new IllegalArgumentException("Tutor não pode ingressar como aluno na própria sala");
         }
 
         Optional<RoomMember> existingMemberOpt = roomMemberRepository.findByRoomIdAndUserId(room.getId(), userId);
@@ -371,6 +374,6 @@ public class RoomService {
 
         rateLimitingService.resetFailedAttempts(ip);
 
-        return new RoomResponse(room.getId(), room.getName(), room.getAccessCode(), room.getInviteLink(), room.getTutor() != null ? room.getTutor().getName() : null, room.getTutor() != null ? room.getTutor().getId() : null);
+        return toRoomResponse(room, userId);
     }
 }

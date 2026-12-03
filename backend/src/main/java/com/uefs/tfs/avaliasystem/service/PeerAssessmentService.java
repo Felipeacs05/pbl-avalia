@@ -36,7 +36,7 @@ public class PeerAssessmentService {
         Problem p = problemRepository.findById(problemId)
                 .orElseThrow(() -> new IllegalArgumentException("Problem not found"));
         if (!Boolean.TRUE.equals(p.getPeerAssessmentReleased())) {
-            throw new AccessDeniedException("Peer-assessment is currently closed");
+            throw new AccessDeniedException("A avaliação por pares está fechada no momento.");
         }
 
         UUID roomId = p.getRoom().getId();
@@ -44,7 +44,7 @@ public class PeerAssessmentService {
             .orElseThrow(() -> new AccessDeniedException("Evaluator not in room"));
 
         if (!evaluatorMember.isActive()) {
-            throw new AccessDeniedException("Evaluator is not active");
+            throw new AccessDeniedException("O avaliador não está ativo na sala.");
         }
 
         Optional<GroupMember> evaluatorGroup = groupMemberRepository != null
@@ -59,7 +59,7 @@ public class PeerAssessmentService {
                 throw new IllegalArgumentException("Target student is required");
             }
             if (req.targetId().equals(evaluatorId)) {
-                throw new IllegalArgumentException("Cannot peer-evaluate yourself");
+                throw new IllegalArgumentException("Não é possível fazer avaliação por pares de si mesmo.");
             }
 
             RoomMember targetMember = roomMemberRepository.findByRoomIdAndUserId(roomId, req.targetId())
@@ -81,7 +81,7 @@ public class PeerAssessmentService {
 
             if (evaluatorMember.getTeam() != null &&
                 (targetMember.getTeam() == null || !targetMember.getTeam().getId().equals(evaluatorMember.getTeam().getId()))) {
-                throw new AccessDeniedException("Target is not in the same team");
+                throw new AccessDeniedException("O aluno avaliado não pertence ao mesmo grupo.");
             }
 
             User target = userRepository.findById(req.targetId())

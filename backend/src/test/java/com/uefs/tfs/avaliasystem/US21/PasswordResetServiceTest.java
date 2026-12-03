@@ -384,4 +384,17 @@ class PasswordResetServiceTest {
 
         verify(userRepository, never()).save(any());
     }
+
+    @Test
+    void shouldRejectNewPasswordShorterThanEightCharactersWithoutConsumingToken() {
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> passwordResetService.resetPassword(testToken.getToken(), "1")
+        );
+
+        assertEquals("A senha deve ter no mínimo 8 caracteres.", exception.getMessage());
+        verify(passwordResetTokenRepository, never()).findByToken(anyString());
+        verify(singleUsageTokenService, never()).consume(any());
+        verify(userRepository, never()).save(any());
+    }
 }

@@ -197,9 +197,11 @@ class PerformanceTableServiceTest {
         );
         Mockito.when(performanceTableRepository.findById(TABLE_ID))
                 .thenReturn(Optional.of(table));
+        Mockito.when(roomRepository.existsByIdAndTutorOrActiveMember(ROOM_ID, TUTOR_ID))
+                .thenReturn(true);
 
         PerformanceTableResponse response =
-                performanceTableService.getPerformanceTable(TABLE_ID);
+                performanceTableService.getPerformanceTable(TABLE_ID, TUTOR_ID);
 
         assertEquals(TABLE_ID, response.getPerformanceTableId());
         assertEquals(ROOM_ID, response.getRoomId());
@@ -207,6 +209,19 @@ class PerformanceTableServiceTest {
         assertEquals(
                 CRITERION_ID,
                 response.getCriteriaList().get(0).getCriterionId()
+        );
+    }
+
+    @Test
+    @DisplayName("Impede usuário externo à sala de consultar a tabela de desempenho")
+    void getPerformanceTable_Outsider_RejectsRequest() {
+        Mockito.when(performanceTableRepository.findById(TABLE_ID))
+                .thenReturn(Optional.of(table));
+        Mockito.when(roomRepository.existsByIdAndTutorOrActiveMember(ROOM_ID, OTHER_USER_ID))
+                .thenReturn(false);
+
+        assertThrows(SecurityException.class, () ->
+                performanceTableService.getPerformanceTable(TABLE_ID, OTHER_USER_ID)
         );
     }
 

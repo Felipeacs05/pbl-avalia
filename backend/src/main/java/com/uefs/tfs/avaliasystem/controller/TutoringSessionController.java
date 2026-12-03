@@ -52,6 +52,13 @@ public class TutoringSessionController {
         return ResponseEntity.ok().build();
     }
 
+    private void requireRoomMemberOrOwner(UUID roomId, Principal principal) {
+        UUID requesterId = UUID.fromString(principal.getName());
+        if (!roomRepository.existsByIdAndTutorOrActiveMember(roomId, requesterId)) {
+            throw new SecurityException("Apenas o tutor ou membros ativos da sala podem visualizar os dados desta sessão.");
+        }
+    }
+
     @GetMapping("/problems/{problemId}/sessions")
     @PreAuthorize("@roomSecurity.isProblemRoomMemberOrOwner(#problemId, authentication)")
     public ResponseEntity<List<Map<String, Object>>> listSessions(@PathVariable UUID problemId) {

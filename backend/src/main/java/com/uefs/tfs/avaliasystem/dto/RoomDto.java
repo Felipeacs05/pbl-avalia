@@ -21,12 +21,16 @@ public class RoomDto {
 
 
     public static RoomDto from(Room room) {
+        return from(room, true);
+    }
+
+    public static RoomDto from(Room room, boolean includeAccessCode) {
         UUID tutorId = room.getTutor().getId();
 
         return new RoomDto(
                 room.getId(),
                 room.getName(),
-                room.getAccessCode(),
+                includeAccessCode ? room.getAccessCode() : null,
                 tutorId
         );
     }

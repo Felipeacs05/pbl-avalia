@@ -217,7 +217,7 @@ class ProblemControllerTest {
     @DisplayName("[US05] GET should return the room problems preserving the chronological order")
     void listProblems_ReturnsProblemsInServiceOrder() throws Exception {
         UUID otherId = UUID.fromString("666e6666-e66b-66d6-a666-666666666666");
-        Mockito.when(problemService.listProblems(ROOM_UUID))
+        Mockito.when(problemService.listProblems(ROOM_UUID, TUTOR_UUID))
                 .thenReturn(List.of(
                         new ProblemResponse(PROBLEM_UUID, "Problem 1"),
                         new ProblemResponse(otherId, "Problem 2")));
@@ -229,6 +229,21 @@ class ProblemControllerTest {
                 .andExpect(jsonPath("$[0].title").value("Problem 1"))
                 .andExpect(jsonPath("$[1].title").value("Problem 2"));
 
-        verify(problemService, Mockito.times(1)).listProblems(eq(ROOM_UUID));
+        verify(problemService, Mockito.times(1)).listProblems(eq(ROOM_UUID), eq(TUTOR_UUID));
+    }
+
+    @Test
+    @DisplayName("[US05] GET room problems by an outsider should return 403 Forbidden")
+    void listProblems_ByOutsider_Returns403() throws Exception {
+        Principal outsiderPrincipal = Mockito.mock(Principal.class);
+        Mockito.when(outsiderPrincipal.getName()).thenReturn(String.valueOf(STUDENT_UUID));
+        Mockito.when(problemService.listProblems(eq(ROOM_UUID), eq(STUDENT_UUID)))
+                .thenThrow(new SecurityException("Only the room tutor or active room members can view its problems."));
+
+        mockMvc.perform(get("/api/v1/rooms/{roomId}/problems", ROOM_UUID)
+                        .principal(outsiderPrincipal))
+                .andExpect(status().isForbidden());
+
+        verify(problemService, Mockito.times(1)).listProblems(eq(ROOM_UUID), eq(STUDENT_UUID));
     }
 }

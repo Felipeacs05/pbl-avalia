@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonAlias;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
@@ -17,16 +18,19 @@ import lombok.Setter;
 @AllArgsConstructor
 public class    RegisterUserRequest {
 
-    @NotBlank(message = "Name is required")
-    @Pattern(regexp = "^[^<>]*$", message = "Name contains invalid characters")
+    @NotBlank(message = "O nome é obrigatório.")
+    @Size(max = 100, message = "O nome deve ter no máximo 100 caracteres.")
+    @Pattern(regexp = "^[^<>]*$", message = "O nome contém caracteres inválidos.")
     @JsonAlias("nome")
     private String name;
 
-    @NotBlank(message = "Email is required")
-    @Email(message = "Invalid email format")
+    @NotBlank(message = "O e-mail é obrigatório.")
+    @Email(message = "Formato de e-mail inválido.")
+    @Size(max = 255, message = "O e-mail deve ter no máximo 255 caracteres.")
     private String email;
 
-    @NotBlank(message = "Password is required")
+    @NotBlank(message = "A senha é obrigatória.")
+    @Size(min = 8, message = "A senha deve ter no mínimo 8 caracteres.")
     @JsonAlias("senha")
     private String password;
 

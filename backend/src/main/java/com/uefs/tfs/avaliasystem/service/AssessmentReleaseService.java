@@ -27,7 +27,7 @@ public class AssessmentReleaseService {
     @Transactional(readOnly = true)
     public EvaluationStatusResponse getEvaluationStatus(UUID problemId) {
         Problem p = problemRepository.findById(problemId)
-                .orElseThrow(() -> new IllegalArgumentException("Problem not found"));
+                .orElseThrow(() -> new IllegalArgumentException("Problema não encontrado."));
 
         boolean selfReleased = Boolean.TRUE.equals(p.getSelfAssessmentReleased());
         boolean peerReleased = Boolean.TRUE.equals(p.getPeerAssessmentReleased());
@@ -52,10 +52,10 @@ public class AssessmentReleaseService {
     @Transactional
     public EvaluationStatusResponse releaseEvaluation(UUID problemId, UUID tutorId, EvaluationReleaseRequest request) {
         Problem p = problemRepository.findById(problemId)
-                .orElseThrow(() -> new IllegalArgumentException("Problem not found"));
+                .orElseThrow(() -> new IllegalArgumentException("Problema não encontrado."));
 
         if (!p.getRoom().getTutor().getId().equals(tutorId)) {
-            throw new AccessDeniedException("Only the tutor can change assessment release");
+            throw new AccessDeniedException("Apenas o tutor pode alterar a liberação das avaliações.");
         }
 
         String type = request.getType();
@@ -88,7 +88,7 @@ public class AssessmentReleaseService {
         Problem p = problemRepository.findById(problemId)
                 .orElseThrow(() -> new ProblemNotFoundException("Problem not found"));
         if (!p.getRoom().getTutor().getId().equals(tutorId)) {
-            throw new AccessDeniedException("Only the tutor can toggle self-assessment");
+            throw new AccessDeniedException("Apenas o tutor pode alterar a liberação da autoavaliação.");
         }
         boolean isCurrentlyReleased = Boolean.TRUE.equals(p.getSelfAssessmentReleased());
         p.setSelfAssessmentReleased(!isCurrentlyReleased);
@@ -104,7 +104,7 @@ public class AssessmentReleaseService {
         Problem p = problemRepository.findById(problemId)
                 .orElseThrow(() -> new ProblemNotFoundException("Problem not found"));
         if (!p.getRoom().getTutor().getId().equals(tutorId)) {
-            throw new AccessDeniedException("Only the tutor can toggle peer-assessment");
+            throw new AccessDeniedException("Apenas o tutor pode alterar a liberação da avaliação por pares.");
         }
         boolean isCurrentlyReleased = Boolean.TRUE.equals(p.getPeerAssessmentReleased());
         p.setPeerAssessmentReleased(!isCurrentlyReleased);

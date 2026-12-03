@@ -50,6 +50,7 @@ export function ProfileForm({ name, email, photoUrl, isSaving = false, successMe
         <input
           id="profile-name"
           type="text"
+          maxLength={255}
           value={currentName}
           onChange={(e) => setCurrentName(e.target.value)}
           disabled={isSaving}

@@ -1,6 +1,7 @@
 package com.uefs.tfs.avaliasystem.US01;
 
 import com.uefs.tfs.avaliasystem.dto.RegisterUserRequest;
+import com.uefs.tfs.avaliasystem.exception.ResourceConflictException;
 import com.uefs.tfs.avaliasystem.model.User;
 import com.uefs.tfs.avaliasystem.repository.UserRepository;
 import com.uefs.tfs.avaliasystem.service.EmailVerificationService;
@@ -25,6 +26,7 @@ import java.nio.file.Path;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -126,5 +128,32 @@ class UserServiceTest {
         Path storedFile = tempDir.resolve(storedFilename);
         assertThat(Files.exists(storedFile)).isTrue();
         assertThat(Files.readAllBytes(storedFile)).isEqualTo(photoBytes);
+    }
+
+    @Test
+    @DisplayName("US01 - senha com menos de 8 caracteres deve ser rejeitada no service")
+    void shouldRejectPasswordShorterThanEightCharacters() {
+        var request = new RegisterUserRequest("Ana Silva", "ana@uefs.br", "1");
+
+        assertThatThrownBy(() -> userService.register(request, null))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("A senha deve ter no mínimo 8 caracteres.");
+
+        verify(userRepository, never()).save(any());
+    }
+
+    @Test
+    @DisplayName("US01 - e-mail já cadastrado deve lançar ResourceConflictException antes de salvar foto ou usuário")
+    void shouldRejectDuplicateEmailBeforeSavingPhotoOrUser() {
+        var request = new RegisterUserRequest("Ana Silva", "ANA@uefs.br", "senhaForte123");
+        var photo = new MockMultipartFile("photo", "perfil.jpg", "image/jpeg", "bytes".getBytes());
+        when(userRepository.existsByEmailIgnoreCase("ana@uefs.br")).thenReturn(true);
+
+        assertThatThrownBy(() -> userService.register(request, photo))
+                .isInstanceOf(ResourceConflictException.class)
+                .hasMessage("Este e-mail já está cadastrado.");
+
+        verify(userRepository, never()).save(any());
+        assertThat(tempDir).isEmptyDirectory();
     }
 }

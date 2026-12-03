@@ -34,6 +34,7 @@ public class ProblemController {
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
+    @PreAuthorize("@roomSecurity.isProblemRoomMemberOrOwner(#id, authentication)")
     @GetMapping("/problems/{id}")
     @PreAuthorize("@roomSecurity.isProblemRoomMemberOrOwner(#id, authentication)")
     public ResponseEntity<ProblemResponse> getProblem(@PathVariable UUID id) {
@@ -60,6 +61,7 @@ public class ProblemController {
         return ResponseEntity.noContent().build();
     }
 
+    @PreAuthorize("@roomSecurity.isRoomMemberOrOwner(#roomId, authentication)")
     @GetMapping({"/rooms/{roomId}/problems", "/disciplines/{roomId}/problems"})
     @PreAuthorize("@roomSecurity.isRoomMemberOrOwner(#roomId, authentication)")
     public ResponseEntity<List<ProblemResponse>> listProblems(@PathVariable UUID roomId) {

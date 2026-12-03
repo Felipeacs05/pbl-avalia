@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1040" width="1600" height="1040" font-family="'Segoe UI', Inter, Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.10"/>
+    </filter>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1600" height="1040" fill="#F8FAFC"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="1600" height="86" fill="#0F172A"/>
+  <text x="48" y="38" fill="#F8FAFC" font-size="24" font-weight="700">Avalia PBL — Diagrama de Contêineres (C4 Nível 2)</text>
+  <text x="48" y="64" fill="#94A3B8" font-size="14">Fase 3: Consolidação · Arquitetura final de execução, comunicação entre serviços, persistência e integrações externas</text>
+  <rect x="1330" y="24" width="222" height="36" rx="18" fill="#1E293B" stroke="#334155"/>
+  <text x="1441" y="47" fill="#E2E8F0" font-size="13" font-weight="600" text-anchor="middle">UEFS · MI Eng. de Software</text>
+
+  <!-- ==================== ACTORS (TOP) ==================== -->
+  <!-- Tutor -->
+  <g filter="url(#shadow)">
+    <rect x="260" y="114" width="330" height="118" rx="14" fill="#1E3A8A"/>
+    <circle cx="305" cy="154" r="18" fill="#3B82F6"/>
+    <text x="305" y="160" fill="#FFFFFF" font-size="16" font-weight="700" text-anchor="middle">T</text>
+    <text x="336" y="148" fill="#FFFFFF" font-size="17" font-weight="700">Tutor (Professor)</text>
+    <text x="336" y="168" fill="#BFDBFE" font-size="12" font-weight="600">[Pessoa]</text>
+    <text x="282" y="196" fill="#E0E7FF" font-size="12.5">Cria salas, problemas, sessões, grupos, critérios,</text>
+    <text x="282" y="214" fill="#E0E7FF" font-size="12.5">registra presença/papéis, feedbacks e relatórios.</text>
+  </g>
+
+  <!-- Estudante -->
+  <g filter="url(#shadow)">
+    <rect x="650" y="114" width="330" height="118" rx="14" fill="#1E3A8A"/>
+    <circle cx="695" cy="154" r="18" fill="#3B82F6"/>
+    <text x="695" y="160" fill="#FFFFFF" font-size="16" font-weight="700" text-anchor="middle">E</text>
+    <text x="726" y="148" fill="#FFFFFF" font-size="17" font-weight="700">Estudante (Aluno)</text>
+    <text x="726" y="168" fill="#BFDBFE" font-size="12" font-weight="600">[Pessoa]</text>
+    <text x="672" y="196" fill="#E0E7FF" font-size="12.5">Entra em salas via código/link, faz autoavaliação,</text>
+    <text x="672" y="214" fill="#E0E7FF" font-size="12.5">avaliação por pares, consulta feedbacks e sai da sala.</text>
+  </g>
+
+  <!-- ==================== SYSTEM BOUNDARY ==================== -->
+  <rect x="48" y="286" width="1104" height="632" rx="18" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2" stroke-dasharray="8 6"/>
+  <rect x="652" y="272" width="460" height="28" rx="6" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="670" y="291" fill="#0F172A" font-size="13" font-weight="700">Fronteira do Sistema: Avalia PBL (Docker Compose · Rede Bridge)</text>
+
+  <!-- Frontend Container -->
+  <g filter="url(#shadow)">
+    <rect x="92" y="330" width="460" height="220" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <rect x="92" y="330" width="460" height="48" rx="14" fill="#2563EB"/>
+    <rect x="92" y="360" width="460" height="18" fill="#2563EB"/>
+    <text x="114" y="358" fill="#FFFFFF" font-size="17" font-weight="700">Aplicação Web Frontend (avalia_frontend)</text>
+    <text x="114" y="396" fill="#1D4ED8" font-size="12.5" font-weight="700">[Contêiner: Next.js 16.3.5 · React 19 · TypeScript · Tailwind v4 · Node 20]</text>
+    <text x="114" y="422" fill="#1E293B" font-size="13">• Interface responsiva mobile + desktop (tema escuro e claro)</text>
+    <text x="114" y="443" fill="#1E293B" font-size="13">• Guarda de rotas privadas (RouteAuthGuard) e sessão JWT</text>
+    <text x="114" y="464" fill="#1E293B" font-size="13">• Clientes HTTP: Axios (api.ts) e authFetch (Bearer JWT)</text>
+    <text x="114" y="485" fill="#1E293B" font-size="13">• Proxy/Rewrites: /api/* e /fotosPerfil/* → backend:8080</text>
+    <rect x="114" y="505" width="142" height="26" rx="6" fill="#DBEAFE"/>
+    <text x="185" y="522" fill="#1E40AF" font-size="12" font-weight="700" text-anchor="middle">Porta: 3000 (HTTP)</text>
+    <rect x="268" y="505" width="260" height="26" rx="6" fill="#DBEAFE"/>
+    <text x="398" y="522" fill="#1E40AF" font-size="12" font-weight="600" text-anchor="middle">Build produção: next build + next start</text>
+  </g>
+
+  <!-- Backend Container -->
+  <g filter="url(#shadow)">
+    <rect x="652" y="330" width="460" height="220" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <rect x="652" y="330" width="460" height="48" rx="14" fill="#059669"/>
+    <rect x="652" y="360" width="460" height="18" fill="#059669"/>
+    <text x="674" y="358" fill="#FFFFFF" font-size="17" font-weight="700">API REST Backend (avalia_backend)</text>
+    <text x="674" y="396" fill="#047857" font-size="12.5" font-weight="700">[Contêiner: Java 21 · Spring Boot 4.1.1 · Spring Security · JPA/Hibernate 7]</text>
+    <text x="674" y="422" fill="#1E293B" font-size="13">• 23 Controllers REST (/api/v1/**), 31 Services, 21 Repositories</text>
+    <text x="674" y="443" fill="#1E293B" font-size="13">• Autenticação Stateless OAuth2 Resource Server (JWT HS256)</text>
+    <text x="674" y="464" fill="#1E293B" font-size="13">• Autorização granular (@PreAuthorize) e Rate Limiting de sala</text>
+    <text x="674" y="485" fill="#1E293B" font-size="13">• Exportação PDF/XLSX e OpenAPI/Swagger UI (/swagger-ui.html)</text>
+    <rect x="674" y="505" width="142" height="26" rx="6" fill="#D1FAE5"/>
+    <text x="745" y="522" fill="#065F46" font-size="12" font-weight="700" text-anchor="middle">Porta: 8080 (HTTP)</text>
+    <rect x="828" y="505" width="260" height="26" rx="6" fill="#D1FAE5"/>
+    <text x="958" y="522" fill="#065F46" font-size="12" font-weight="600" text-anchor="middle">Tomcat 11 · Multi-stage Maven → JRE 21</text>
+  </g>
+
+  <!-- PostgreSQL Container (Cylinder style) -->
+  <g filter="url(#shadow)">
+    <path d="M 92 676 C 92 656, 552 656, 552 676 L 552 868 C 552 888, 92 888, 92 868 Z" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/>
+    <ellipse cx="322" cy="676" rx="230" ry="20" fill="#7C3AED"/>
+    <text x="322" y="681" fill="#FFFFFF" font-size="16" font-weight="700" text-anchor="middle">Banco de Dados (avalia_postgres)</text>
+    <text x="116" y="722" fill="#6D28D9" font-size="12.5" font-weight="700">[Contêiner: PostgreSQL 16 Alpine · Volume postgres_data]</text>
+    <text x="116" y="748" fill="#1E293B" font-size="12.5">• Usuários, tokens (verificação/reset), salas e membros (soft-delete)</text>
+    <text x="116" y="769" fill="#1E293B" font-size="12.5">• Grupos, problemas, sessões, presenças, papéis e comportamento</text>
+    <text x="116" y="790" fill="#1E293B" font-size="12.5">• Tabelas de desempenho, critérios, avaliações, feedbacks e notificações</text>
+    <text x="116" y="811" fill="#1E293B" font-size="12.5">• Schema inicial: docs/schema.sql + Hibernate ddl-auto=update</text>
+    <rect x="116" y="830" width="160" height="26" rx="6" fill="#EDE9FE"/>
+    <text x="196" y="847" fill="#5B21B6" font-size="12" font-weight="700" text-anchor="middle">Porta: 5432 (JDBC)</text>
+    <rect x="290" y="830" width="170" height="26" rx="6" fill="#EDE9FE"/>
+    <text x="375" y="847" fill="#5B21B6" font-size="12" font-weight="600" text-anchor="middle">Healthcheck: pg_isready</text>
+  </g>
+
+  <!-- Local Storage (Profile Pictures) -->
+  <g filter="url(#shadow)">
+    <rect x="652" y="672" width="460" height="206" rx="14" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+    <rect x="652" y="672" width="460" height="44" rx="14" fill="#475569"/>
+    <rect x="652" y="698" width="460" height="18" fill="#475569"/>
+    <text x="674" y="699" fill="#FFFFFF" font-size="16" font-weight="700">Armazenamento Local de Mídia (uploads/fotosPerfil)</text>
+    <text x="674" y="738" fill="#334155" font-size="12.5" font-weight="700">[Filesystem do Contêiner Backend · WebConfig ResourceHandler]</text>
+    <text x="674" y="766" fill="#1E293B" font-size="13">• Armazena fotos de perfil enviadas no cadastro (US01) e perfil (US23)</text>
+    <text x="674" y="788" fill="#1E293B" font-size="13">• Validação de tipo (JPG/JPEG/PNG) e limite máximo de 5 MB</text>
+    <text x="674" y="810" fill="#1E293B" font-size="13">• Servido estaticamente em GET /fotosPerfil/** (público)</text>
+    <rect x="674" y="832" width="230" height="26" rx="6" fill="#E2E8F0"/>
+    <text x="789" y="849" fill="#1E293B" font-size="12" font-weight="600" text-anchor="middle">Diretório: app.storage.upload-dir</text>
+  </g>
+
+  <!-- ==================== EXTERNAL SYSTEMS (RIGHT) ==================== -->
+  <text x="1200" y="294" fill="#64748B" font-size="13" font-weight="700">SERVIÇOS EXTERNOS</text>
+
+  <!-- Gmail SMTP -->
+  <g filter="url(#shadow)">
+    <rect x="1200" y="330" width="352" height="196" rx="14" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+    <rect x="1200" y="330" width="352" height="44" rx="14" fill="#D97706"/>
+    <rect x="1200" y="356" width="352" height="18" fill="#D97706"/>
+    <text x="1222" y="357" fill="#FFFFFF" font-size="16" font-weight="700">Servidor SMTP (Gmail)</text>
+    <text x="1222" y="396" fill="#B45309" font-size="12.5" font-weight="700">[Serviço Externo · smtp.gmail.com:587]</text>
+    <text x="1222" y="422" fill="#1E293B" font-size="12.5">• Envio de código/link de verificação (US22)</text>
+    <text x="1222" y="443" fill="#1E293B" font-size="12.5">• Envio de link de redefinição de senha (US21)</text>
+    <text x="1222" y="464" fill="#1E293B" font-size="12.5">• Fallback seguro em log se sem credenciais</text>
+    <rect x="1222" y="484" width="210" height="24" rx="6" fill="#FEF3C7"/>
+    <text x="1327" y="500" fill="#92400E" font-size="11.5" font-weight="700" text-anchor="middle">Protocolo: SMTP + STARTTLS</text>
+  </g>
+
+  <!-- Swagger / OpenAPI Consumer -->
+  <g filter="url(#shadow)">
+    <rect x="1200" y="562" width="352" height="148" rx="14" fill="#F0FDF4" stroke="#16A34A" stroke-width="2"/>
+    <rect x="1200" y="562" width="352" height="40" rx="14" fill="#16A34A"/>
+    <rect x="1200" y="586" width="352" height="16" fill="#16A34A"/>
+    <text x="1222" y="587" fill="#FFFFFF" font-size="15.5" font-weight="700">Swagger UI / OpenAPI 3</text>
+    <text x="1222" y="622" fill="#15803D" font-size="12" font-weight="700">[Documentação Navegável · SpringDoc 3.1.1]</text>
+    <text x="1222" y="647" fill="#1E293B" font-size="12.5">• /swagger-ui.html e /v3/api-docs</text>
+    <text x="1222" y="668" fill="#1E293B" font-size="12.5">• Contrato vivo dos endpoints REST</text>
+    <text x="1222" y="689" fill="#1E293B" font-size="12.5">• Acesso público para revisão e QA</text>
+  </g>
+
+  <!-- Google Fonts -->
+  <g filter="url(#shadow)">
+    <rect x="1200" y="742" width="352" height="136" rx="14" fill="#F1F5F9" stroke="#64748B" stroke-width="2"/>
+    <rect x="1200" y="742" width="352" height="40" rx="14" fill="#64748B"/>
+    <rect x="1200" y="766" width="352" height="16" fill="#64748B"/>
+    <text x="1222" y="767" fill="#FFFFFF" font-size="15.5" font-weight="700">Google Fonts (Next Font)</text>
+    <text x="1222" y="802" fill="#475569" font-size="12" font-weight="700">[Serviço Externo · HTTPS]</text>
+    <text x="1222" y="827" fill="#1E293B" font-size="12.5">• Fontes Geist e Geist Mono otimizadas</text>
+    <text x="1222" y="848" fill="#1E293B" font-size="12.5">• Baixadas no build/entrega do Frontend</text>
+  </g>
+
+  <!-- ==================== ARROWS & LABELS ==================== -->
+  <!-- Tutor -> Frontend -->
+  <path d="M 390 232 L 390 264 L 270 264 L 270 326" fill="none" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+  <!-- Student -> Frontend -->
+  <path d="M 780 232 L 780 264 L 370 264 L 370 326" fill="none" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+  <rect x="448" y="246" width="194" height="24" rx="12" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="545" y="262" fill="#1E40AF" font-size="11.5" font-weight="700" text-anchor="middle">HTTPS / HTTP (Navegador :3000)</text>
+
+  <!-- Frontend -> Backend -->
+  <path d="M 552 430 L 648 430" fill="none" stroke="#059669" stroke-width="2.5" marker-end="url(#arrow-emerald)"/>
+  <rect x="556" y="388" width="90" height="36" rx="6" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="601" y="403" fill="#065F46" font-size="10.5" font-weight="700" text-anchor="middle">REST/JSON</text>
+  <text x="601" y="418" fill="#047857" font-size="10" text-anchor="middle">JWT + Proxy</text>
+
+  <!-- Backend -> Postgres -->
+  <path d="M 760 550 L 760 612 L 322 612 L 322 652" fill="none" stroke="#475569" stroke-width="2.4" marker-end="url(#arrow-slate)"/>
+  <rect x="436" y="596" width="230" height="28" rx="8" fill="#F5F3FF" stroke="#C4B5FD"/>
+  <text x="551" y="614" fill="#5B21B6" font-size="11.5" font-weight="700" text-anchor="middle">JDBC / HikariCP (TCP :5432)</text>
+
+  <!-- Backend -> Local Storage -->
+  <path d="M 882 550 L 882 668" fill="none" stroke="#475569" stroke-width="2.4" marker-end="url(#arrow-slate)"/>
+  <rect x="892" y="596" width="196" height="28" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="990" y="614" fill="#334155" font-size="11.5" font-weight="700" text-anchor="middle">Leitura/Escrita (Filesystem)</text>
+
+  <!-- Backend -> Gmail SMTP -->
+  <path d="M 1112 428 L 1196 428" fill="none" stroke="#D97706" stroke-width="2.4" marker-end="url(#arrow-amber)"/>
+  <rect x="1117" y="388" width="76" height="34" rx="6" fill="#FFFBEB" stroke="#FCD34D"/>
+  <text x="1155" y="403" fill="#92400E" font-size="10.5" font-weight="700" text-anchor="middle">SMTP</text>
+  <text x="1155" y="417" fill="#B45309" font-size="10" text-anchor="middle">TLS :587</text>
+
+  <!-- Backend -> Swagger -->
+  <path d="M 1112 500 L 1168 500 L 1168 636 L 1196 636" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow-emerald)"/>
+
+  <!-- ==================== LEGEND (BOTTOM) ==================== -->
+  <rect x="48" y="942" width="1504" height="72" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="72" y="972" fill="#0F172A" font-size="13" font-weight="700">Legenda (C4 Nível 2):</text>
+  <rect x="232" y="958" width="18" height="18" rx="4" fill="#1E3A8A"/>
+  <text x="258" y="972" fill="#334155" font-size="12.5">Ator / Pessoa</text>
+  <rect x="372" y="958" width="18" height="18" rx="4" fill="#2563EB"/>
+  <text x="398" y="972" fill="#334155" font-size="12.5">Contêiner Frontend</text>
+  <rect x="546" y="958" width="18" height="18" rx="4" fill="#059669"/>
+  <text x="572" y="972" fill="#334155" font-size="12.5">Contêiner Backend</text>
+  <rect x="716" y="958" width="18" height="18" rx="4" fill="#7C3AED"/>
+  <text x="742" y="972" fill="#334155" font-size="12.5">Banco de Dados</text>
+  <rect x="870" y="958" width="18" height="18" rx="4" fill="#475569"/>
+  <text x="896" y="972" fill="#334155" font-size="12.5">Storage Local</text>
+  <rect x="1010" y="958" width="18" height="18" rx="4" fill="#D97706"/>
+  <text x="1036" y="972" fill="#334155" font-size="12.5">Serviço Externo</text>
+  <text x="72" y="998" fill="#64748B" font-size="12">Infraestrutura de qualidade/CI (fora do runtime): GitHub Actions (backend-ci.yml com Postgres 16 + frontend-ci.yml com Vitest/ESLint/Next build) e Qodana.</text>
+</svg>

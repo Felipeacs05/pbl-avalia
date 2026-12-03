@@ -2,6 +2,7 @@ package com.uefs.tfs.avaliasystem.exception;
 
 import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -16,6 +17,7 @@ import org.springframework.web.method.annotation.HandlerMethodValidationExceptio
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.multipart.support.MissingServletRequestPartException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
@@ -95,6 +97,12 @@ public class GlobalExceptionHandler {
         return buildResponse(HttpStatus.CONFLICT, ex.getMessage());
     }
 
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<Map<String, Object>> handleDataIntegrityViolationException(DataIntegrityViolationException ex) {
+        log.warn("Data integrity violation: {}", ex.getMostSpecificCause().getMessage());
+        return buildResponse(HttpStatus.CONFLICT, "Conflito de integridade de dados.");
+    }
+
     @ExceptionHandler(ExportInProgressException.class)
     public ResponseEntity<Map<String, Object>> handleExportInProgressException(ExportInProgressException ex) {
         log.warn("Export already in progress: {}", ex.getMessage());
@@ -121,7 +129,7 @@ public class GlobalExceptionHandler {
         body.put("timestamp", LocalDateTime.now());
         body.put("status", HttpStatus.BAD_REQUEST.value());
         body.put("error", "Bad Request");
-        body.put("message", "Validation failed");
+        body.put("message", "Falha na validação dos dados.");
         body.put("errors", errors);
 
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(body);
@@ -130,13 +138,13 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(HandlerMethodValidationException.class)
     public ResponseEntity<Map<String, Object>> handleHandlerMethodValidationException(HandlerMethodValidationException ex) {
         log.warn("Method validation error: {}", ex.getMessage());
-        return buildResponse(HttpStatus.BAD_REQUEST, "Validation failed");
+        return buildResponse(HttpStatus.BAD_REQUEST, "Falha na validação dos dados.");
     }
 
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ResponseEntity<Map<String, Object>> handleMethodArgumentTypeMismatchException(MethodArgumentTypeMismatchException ex) {
         log.warn("Method argument type mismatch: {}", ex.getMessage());
-        return buildResponse(HttpStatus.BAD_REQUEST, "Invalid parameter format: " + ex.getName());
+        return buildResponse(HttpStatus.BAD_REQUEST, "Formato de parâmetro inválido: " + ex.getName());
     }
 
     @ExceptionHandler(MissingServletRequestPartException.class)
@@ -145,7 +153,7 @@ public class GlobalExceptionHandler {
 
         return buildResponse(
                 HttpStatus.BAD_REQUEST,
-                "Required request part '" + ex.getRequestPartName() + "' is not present"
+                "A parte obrigatória da requisição '" + ex.getRequestPartName() + "' não foi enviada."
         );
     }
 
@@ -155,7 +163,7 @@ public class GlobalExceptionHandler {
 
         return buildResponse(
                 HttpStatus.BAD_REQUEST,
-                "File exceeds maximum upload limit of 5MB"
+                "O arquivo excede o limite máximo de 5MB."
         );
     }
 
@@ -214,13 +222,33 @@ public class GlobalExceptionHandler {
         return buildResponse(HttpStatus.FORBIDDEN, ex.getMessage());
     }
 
+    @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
+    public ResponseEntity<Map<String, Object>> handleMethodNotSupportedException(HttpRequestMethodNotSupportedException ex) {
+        log.warn("HTTP method not supported: {}", ex.getMessage());
+
+        return buildResponse(
+                HttpStatus.METHOD_NOT_ALLOWED,
+                "Método HTTP não suportado para esta rota."
+        );
+    }
+
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ResponseEntity<Map<String, Object>> handleNoResourceFoundException(NoResourceFoundException ex) {
+        log.warn("Resource not found: {}", ex.getMessage());
+
+        return buildResponse(
+                HttpStatus.NOT_FOUND,
+                "Recurso não encontrado."
+        );
+    }
+
     @ExceptionHandler(IOException.class)
     public ResponseEntity<Map<String, Object>> handleIOException(IOException ex) {
         log.error("I/O error during file processing: ", ex);
 
         return buildResponse(
                 HttpStatus.INTERNAL_SERVER_ERROR,
-                "Error processing uploaded file"
+                "Erro ao processar o arquivo enviado."
         );
     }
 
@@ -230,7 +258,7 @@ public class GlobalExceptionHandler {
 
         return buildResponse(
                 HttpStatus.INTERNAL_SERVER_ERROR,
-                "An unexpected error occurred"
+                "Ocorreu um erro inesperado."
         );
     }
 
@@ -240,7 +268,7 @@ public class GlobalExceptionHandler {
 
         return buildResponse(
                 HttpStatus.FORBIDDEN,
-                "You do not have permission to perform this operation"
+                "Você não tem permissão para realizar esta operação."
         );
     }
 

@@ -8,6 +8,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Component;
 
 import java.util.UUID;
+
 @Component("roomSecurity")
 @RequiredArgsConstructor
 public class RoomSecurity {

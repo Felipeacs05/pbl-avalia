@@ -57,9 +57,13 @@ public class PerformanceTableController {
             description = "Retorna a tabela de desempenho e seus critérios."
     )
     public PerformanceTableResponse getPerformanceTable(
-            @PathVariable UUID id
+            @PathVariable UUID id,
+            Principal principal
     ) {
-        return performanceTableService.getPerformanceTable(id);
+        return performanceTableService.getPerformanceTable(
+                id,
+                UUID.fromString(principal.getName())
+        );
     }
 
     @PutMapping("/{performanceTableId}/criteria/weights")
