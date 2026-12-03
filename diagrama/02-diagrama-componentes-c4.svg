@@ -1,0 +1,274 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1120" width="1680" height="1120" font-family="'Segoe UI', Inter, Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="110%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.09"/>
+    </filter>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="1680" height="1120" fill="#F8FAFC"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="1680" height="84" fill="#0F172A"/>
+  <text x="44" y="38" fill="#F8FAFC" font-size="24" font-weight="700">Avalia PBL — Diagrama de Componentes (C4 Nível 3)</text>
+  <text x="44" y="63" fill="#94A3B8" font-size="14">Estrutura interna dos contêineres Frontend (Next.js 16) e Backend (Spring Boot 4.1.1) e suas dependências de dados e serviços</text>
+
+  <!-- ==================== FRONTEND CONTAINER BOX ==================== -->
+  <rect x="36" y="108" width="460" height="888" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="36" y="108" width="460" height="44" rx="16" fill="#2563EB"/>
+  <rect x="36" y="136" width="460" height="16" fill="#2563EB"/>
+  <text x="56" y="136" fill="#FFFFFF" font-size="16.5" font-weight="700">Contêiner Frontend · Next.js 16 / React 19 (:3000)</text>
+
+  <!-- FE Comp 1: Pages & Features UI -->
+  <g filter="url(#shadow)">
+    <rect x="58" y="174" width="416" height="156" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+    <text x="76" y="200" fill="#1E3A8A" font-size="15" font-weight="700">Páginas App Router &amp; Componentes UI</text>
+    <text x="76" y="219" fill="#2563EB" font-size="11.5" font-weight="600">[src/app/** · src/components/features/**]</text>
+    <text x="76" y="243" fill="#334155" font-size="12.5">• Autenticação: Login, Cadastro, Recuperação, Verificação</text>
+    <text x="76" y="263" fill="#334155" font-size="12.5">• Fluxo Tutor: Salas, Problemas, Sessões, Mesa Redonda,</text>
+    <text x="76" y="281" fill="#334155" font-size="12.5">  Grupos, Carômetro, Pré-set/Pesos, Feedbacks e Relatórios</text>
+    <text x="76" y="301" fill="#334155" font-size="12.5">• Fluxo Aluno: Salas, Auto/Par-avaliação, Feedbacks, Saída</text>
+    <text x="76" y="320" fill="#334155" font-size="12.5">• Navegação: Sidebar desktop + BottomTabBar + Perfil</text>
+  </g>
+
+  <!-- FE Comp 2: Guards & Theme -->
+  <g filter="url(#shadow)">
+    <rect x="58" y="352" width="416" height="110" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+    <text x="76" y="378" fill="#1E3A8A" font-size="15" font-weight="700">Proteção de Rotas &amp; Tema Global</text>
+    <text x="76" y="397" fill="#2563EB" font-size="11.5" font-weight="600">[RouteAuthGuard · ThemeProvider · emailNotVerified]</text>
+    <text x="76" y="421" fill="#334155" font-size="12.5">• Bloqueio de rotas privadas sem JWT no localStorage</text>
+    <text x="76" y="441" fill="#334155" font-size="12.5">• Redirecionamento automático em 403 (e-mail pendente)</text>
+    <text x="76" y="456" fill="#334155" font-size="12.5">• Tokens M3 claro/escuro e marca adaptável (AvaliaMark)</text>
+  </g>
+
+  <!-- FE Comp 3: Custom Hooks -->
+  <g filter="url(#shadow)">
+    <rect x="58" y="484" width="416" height="122" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+    <text x="76" y="510" fill="#1E3A8A" font-size="15" font-weight="700">Camada de Estado &amp; Custom Hooks (33 hooks)</text>
+    <text x="76" y="529" fill="#2563EB" font-size="11.5" font-weight="600">[src/hooks/use*.ts]</text>
+    <text x="76" y="553" fill="#334155" font-size="12.5">• useAuth, useRegistration, useEmailVerification, useEditProfile</text>
+    <text x="76" y="573" fill="#334155" font-size="12.5">• useRooms, useLeaveRoom, useGroups, usePhotoRoster</text>
+    <text x="76" y="593" fill="#334155" font-size="12.5">• useAttendance, useEvaluations, useClassReport, useReportExport</text>
+  </g>
+
+  <!-- FE Comp 4: Services & HTTP Clients -->
+  <g filter="url(#shadow)">
+    <rect x="58" y="628" width="416" height="148" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+    <text x="76" y="654" fill="#1E3A8A" font-size="15" font-weight="700">Camada de Serviços HTTP (26 serviços)</text>
+    <text x="76" y="673" fill="#2563EB" font-size="11.5" font-weight="600">[api.ts (Axios) · authFetch.ts · *Service.ts]</text>
+    <text x="76" y="697" fill="#334155" font-size="12.5">• Injeta Authorization: Bearer &lt;JWT&gt; só em rotas privadas</text>
+    <text x="76" y="717" fill="#334155" font-size="12.5">• Trata 401 (limpa sessão), 403 (verificação) e 429 (rate limit)</text>
+    <text x="76" y="737" fill="#334155" font-size="12.5">• Serviços de domínio: room, problem, attendance, evaluation,</text>
+    <text x="76" y="756" fill="#334155" font-size="12.5">  feedback, group, criteriaPreset, report, reportExport, profile</text>
+  </g>
+
+  <!-- FE Comp 5: Next.js Rewrites -->
+  <g filter="url(#shadow)">
+    <rect x="58" y="800" width="416" height="106" rx="12" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="76" y="826" fill="#1E3A8A" font-size="15" font-weight="700">Next.js Server Rewrites (Proxy Interno)</text>
+    <text x="76" y="845" fill="#1D4ED8" font-size="11.5" font-weight="600">[frontend/next.config.ts]</text>
+    <text x="76" y="869" fill="#1E293B" font-size="12.5">• /api/:path* → http://backend:8080/api/:path*</text>
+    <text x="76" y="889" fill="#1E293B" font-size="12.5">• /fotosPerfil/:path* → http://backend:8080/fotosPerfil/:path*</text>
+  </g>
+
+  <!-- Internal FE Arrows -->
+  <path d="M 266 330 L 266 348" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <path d="M 266 462 L 266 480" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <path d="M 266 606 L 266 624" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <path d="M 266 776 L 266 796" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+
+  <!-- ==================== BACKEND CONTAINER BOX ==================== -->
+  <rect x="556" y="108" width="760" height="888" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <rect x="556" y="108" width="760" height="44" rx="16" fill="#059669"/>
+  <rect x="556" y="136" width="760" height="16" fill="#059669"/>
+  <text x="576" y="136" fill="#FFFFFF" font-size="16.5" font-weight="700">Contêiner Backend · Java 21 / Spring Boot 4.1.1 (:8080)</text>
+
+  <!-- BE Security & Cross-cutting Banner -->
+  <g filter="url(#shadow)">
+    <rect x="580" y="174" width="712" height="100" rx="12" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+    <text x="598" y="199" fill="#991B1B" font-size="15" font-weight="700">Segurança, Filtros &amp; Tratamento Global de Exceções</text>
+    <text x="598" y="218" fill="#B91C1C" font-size="11.5" font-weight="600">[SecurityConfig · JwtService · UserTokenVersionValidator · GlobalExceptionHandler]</text>
+    <text x="598" y="241" fill="#334155" font-size="12">• OAuth2 Resource Server (JWT HS256) + CORS + validação de tokenVersion (invalida sessões antigas)</text>
+    <text x="598" y="260" fill="#334155" font-size="11.3">• Guards @PreAuthorize: RoomSecurity, EmailVerificationSecurity, PerformanceTableSecurity, FeedbackSecurity, TutoringSessionSecurity</text>
+  </g>
+
+  <!-- BE Module 1: Identity & Auth -->
+  <g filter="url(#shadow)">
+    <rect x="580" y="298" width="344" height="156" rx="12" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.5"/>
+    <text x="596" y="323" fill="#065F46" font-size="14.5" font-weight="700">1. Identidade, Perfil &amp; Verificação</text>
+    <text x="596" y="341" fill="#059669" font-size="11" font-weight="600">[US01, US02, US21, US22, US23]</text>
+    <text x="596" y="364" fill="#334155" font-size="12">• AuthController, UserController,</text>
+    <text x="596" y="381" fill="#334155" font-size="12">  UserProfileController, EmailVerificationController</text>
+    <text x="596" y="403" fill="#334155" font-size="12">• UserServiceImpl, UserProfileService,</text>
+    <text x="596" y="420" fill="#334155" font-size="12">  EmailVerificationService, PasswordResetService,</text>
+    <text x="596" y="437" fill="#334155" font-size="12">  SingleUsageTokenService</text>
+  </g>
+
+  <!-- BE Module 2: Rooms, Groups & Roster -->
+  <g filter="url(#shadow)">
+    <rect x="948" y="298" width="344" height="156" rx="12" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.5"/>
+    <text x="964" y="323" fill="#065F46" font-size="14.5" font-weight="700">2. Salas, Vínculos, Grupos &amp; Carômetro</text>
+    <text x="964" y="341" fill="#059669" font-size="11" font-weight="600">[US03, US04, US06, US18, US24, US25]</text>
+    <text x="964" y="364" fill="#334155" font-size="12">• RoomController, DashboardController,</text>
+    <text x="964" y="381" fill="#334155" font-size="12">  GroupController, GroupDirectController, ClassRoster</text>
+    <text x="964" y="403" fill="#334155" font-size="12">• RoomService (soft-delete + saída voluntária),</text>
+    <text x="964" y="420" fill="#334155" font-size="12">  GroupService, ClassRosterService,</text>
+    <text x="964" y="437" fill="#334155" font-size="12">  RateLimitingService, NotificationService</text>
+  </g>
+
+  <!-- BE Module 3: Problems & Tutoring Sessions -->
+  <g filter="url(#shadow)">
+    <rect x="580" y="476" width="344" height="156" rx="12" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.5"/>
+    <text x="596" y="501" fill="#065F46" font-size="14.5" font-weight="700">3. Problemas &amp; Sessões Tutoriais</text>
+    <text x="596" y="519" fill="#059669" font-size="11" font-weight="600">[US05, US09, US10, US11]</text>
+    <text x="596" y="542" fill="#334155" font-size="12">• ProblemController, TutoringSessionController,</text>
+    <text x="596" y="559" fill="#334155" font-size="12">  AttendanceController, BehaviorRecordController,</text>
+    <text x="596" y="576" fill="#334155" font-size="12">  SessionRoleAssignmentController</text>
+    <text x="596" y="598" fill="#334155" font-size="12">• ProblemService, AttendanceService,</text>
+    <text x="596" y="615" fill="#334155" font-size="12">  SessionRoleAssignmentService, BehaviorRecordService</text>
+  </g>
+
+  <!-- BE Module 4: Assessments & Feedback -->
+  <g filter="url(#shadow)">
+    <rect x="948" y="476" width="344" height="156" rx="12" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.5"/>
+    <text x="964" y="501" fill="#065F46" font-size="14.5" font-weight="700">4. Avaliações, Critérios &amp; Feedbacks</text>
+    <text x="964" y="519" fill="#059669" font-size="11" font-weight="600">[US07, US08, US12–US17]</text>
+    <text x="964" y="542" fill="#334155" font-size="12">• PerformanceTableController, CriteriaPresetController,</text>
+    <text x="964" y="559" fill="#334155" font-size="12">  AssessmentRelease, Self/PeerAssessment,</text>
+    <text x="964" y="576" fill="#334155" font-size="12">  GradeAdjustment, Feedback &amp; FeedbackRetrieval</text>
+    <text x="964" y="598" fill="#334155" font-size="12">• PerformanceTableService, AssessmentReleaseService,</text>
+    <text x="964" y="615" fill="#334155" font-size="12">  Self/PeerAssessment, GradeAdjustment, FeedbackService</text>
+  </g>
+
+  <!-- BE Module 5: Reports & Export -->
+  <g filter="url(#shadow)">
+    <rect x="580" y="654" width="344" height="132" rx="12" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.5"/>
+    <text x="596" y="679" fill="#065F46" font-size="14.5" font-weight="700">5. Relatórios &amp; Exportação</text>
+    <text x="596" y="697" fill="#059669" font-size="11" font-weight="600">[US19, US20]</text>
+    <text x="596" y="720" fill="#334155" font-size="12">• ReportController (/rooms/{id}/reports/*)</text>
+    <text x="596" y="740" fill="#334155" font-size="12">• ClassReportService (ativos + withdrawnStudents)</text>
+    <text x="596" y="760" fill="#334155" font-size="12">• ReportExportService, PdfReportGenerator,</text>
+    <text x="596" y="776" fill="#334155" font-size="12">  SpreadsheetReportGenerator (PDF / XLSX)</text>
+  </g>
+
+  <!-- BE Module 6: Mail, Files & OpenAPI -->
+  <g filter="url(#shadow)">
+    <rect x="948" y="654" width="344" height="132" rx="12" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.5"/>
+    <text x="964" y="679" fill="#065F46" font-size="14.5" font-weight="700">6. Adaptadores de Infraestrutura</text>
+    <text x="964" y="697" fill="#059669" font-size="11" font-weight="600">[E-mail · Arquivos · Documentação]</text>
+    <text x="964" y="720" fill="#334155" font-size="12">• EmailService + EmailTemplateService (HTML)</text>
+    <text x="964" y="740" fill="#334155" font-size="12">• WebConfig (ResourceHandler /fotosPerfil/**)</text>
+    <text x="964" y="760" fill="#334155" font-size="12">• SpringDoc OpenAPI 3 (/swagger-ui.html)</text>
+    <text x="964" y="776" fill="#334155" font-size="12">• ClockConfig (relógio injetável p/ expiração)</text>
+  </g>
+
+  <!-- BE Layer: Spring Data JPA Repositories -->
+  <g filter="url(#shadow)">
+    <rect x="580" y="814" width="712" height="148" rx="12" fill="#D1FAE5" stroke="#059669" stroke-width="1.5"/>
+    <text x="598" y="840" fill="#065F46" font-size="15" font-weight="700">Camada de Persistência · Spring Data JPA / Hibernate 7 (21 Repositories)</text>
+    <text x="598" y="861" fill="#047857" font-size="11.5" font-weight="600">[com.uefs.tfs.avaliasystem.repository.* · HikariCP · Batch Insert = 50]</text>
+    <text x="598" y="886" fill="#1E293B" font-size="11.3">• UserRepository, SingleUsageTokenRepository, EmailVerificationTokenRepository, PasswordResetTokenRepository</text>
+    <text x="598" y="906" fill="#1E293B" font-size="11.3">• RoomRepository, RoomMemberRepository, GroupRepository, GroupMemberRepository, NotificationRepository</text>
+    <text x="598" y="926" fill="#1E293B" font-size="11.3">• ProblemRepository, TutoringSessionRepository, AttendanceRepository, SessionRoleAssignmentRepository, BehaviorRecordRepository</text>
+    <text x="598" y="946" fill="#1E293B" font-size="11.3">• PerformanceTableRepository, CriterionRepository, AssessmentRepository, FeedbackRepository, SessionStudentEvaluationRepository</text>
+  </g>
+
+  <!-- ==================== EXTERNAL / DATA TARGETS (RIGHT) ==================== -->
+  <!-- PostgreSQL -->
+  <g filter="url(#shadow)">
+    <rect x="1372" y="796" width="272" height="174" rx="14" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/>
+    <rect x="1372" y="796" width="272" height="40" rx="14" fill="#7C3AED"/>
+    <rect x="1372" y="820" width="272" height="16" fill="#7C3AED"/>
+    <text x="1508" y="821" fill="#FFFFFF" font-size="15" font-weight="700" text-anchor="middle">PostgreSQL 16</text>
+    <text x="1390" y="860" fill="#5B21B6" font-size="12" font-weight="700">avalia_postgres:5432</text>
+    <text x="1390" y="884" fill="#334155" font-size="12">• Volume postgres_data</text>
+    <text x="1390" y="905" fill="#334155" font-size="12">• Schema docs/schema.sql</text>
+    <text x="1390" y="926" fill="#334155" font-size="12">• Soft-delete em vínculos</text>
+    <text x="1390" y="947" fill="#334155" font-size="12">• Conexão JDBC / HikariCP</text>
+  </g>
+
+  <!-- Gmail SMTP -->
+  <g filter="url(#shadow)">
+    <rect x="1372" y="420" width="272" height="148" rx="14" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+    <rect x="1372" y="420" width="272" height="40" rx="14" fill="#D97706"/>
+    <rect x="1372" y="444" width="272" height="16" fill="#D97706"/>
+    <text x="1508" y="445" fill="#FFFFFF" font-size="15" font-weight="700" text-anchor="middle">Servidor SMTP (Gmail)</text>
+    <text x="1390" y="484" fill="#B45309" font-size="12" font-weight="700">smtp.gmail.com:587 (TLS)</text>
+    <text x="1390" y="508" fill="#334155" font-size="12">• E-mail de verificação (US22)</text>
+    <text x="1390" y="529" fill="#334155" font-size="12">• Recuperação de senha (US21)</text>
+    <text x="1390" y="550" fill="#334155" font-size="12">• Templates HTML dinâmicos</text>
+  </g>
+
+  <!-- Filesystem -->
+  <g filter="url(#shadow)">
+    <rect x="1372" y="608" width="272" height="148" rx="14" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
+    <rect x="1372" y="608" width="272" height="40" rx="14" fill="#475569"/>
+    <rect x="1372" y="632" width="272" height="16" fill="#475569"/>
+    <text x="1508" y="633" fill="#FFFFFF" font-size="15" font-weight="700" text-anchor="middle">Storage Local (Fotos)</text>
+    <text x="1390" y="672" fill="#334155" font-size="12" font-weight="700">uploads/fotosPerfil/</text>
+    <text x="1390" y="696" fill="#334155" font-size="12">• Uploads multipart (≤ 5 MB)</text>
+    <text x="1390" y="717" fill="#334155" font-size="12">• Formatos JPG / JPEG / PNG</text>
+    <text x="1390" y="738" fill="#334155" font-size="12">• Servido via /fotosPerfil/**</text>
+  </g>
+
+  <!-- Swagger UI -->
+  <g filter="url(#shadow)">
+    <rect x="1372" y="210" width="272" height="148" rx="14" fill="#F0FDF4" stroke="#16A34A" stroke-width="2"/>
+    <rect x="1372" y="210" width="272" height="40" rx="14" fill="#16A34A"/>
+    <rect x="1372" y="234" width="272" height="16" fill="#16A34A"/>
+    <text x="1508" y="235" fill="#FFFFFF" font-size="15" font-weight="700" text-anchor="middle">Swagger / OpenAPI</text>
+    <text x="1390" y="274" fill="#15803D" font-size="12" font-weight="700">SpringDoc 3.1.1</text>
+    <text x="1390" y="298" fill="#334155" font-size="12">• GET /swagger-ui.html</text>
+    <text x="1390" y="319" fill="#334155" font-size="12">• GET /v3/api-docs</text>
+    <text x="1390" y="340" fill="#334155" font-size="12">• Documentação navegável</text>
+  </g>
+
+  <!-- ==================== CROSS-BOUNDARY ARROWS ==================== -->
+  <!-- FE Services/Proxy -> BE Security -->
+  <path d="M 474 700 L 526 700 L 526 224 L 576 224" fill="none" stroke="#059669" stroke-width="2.5" marker-end="url(#arr-green)"/>
+  <path d="M 474 853 L 526 853 L 526 700" fill="none" stroke="#059669" stroke-width="2.5"/>
+  <rect x="498" y="454" width="54" height="58" rx="6" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="525" y="476" fill="#065F46" font-size="10.5" font-weight="700" text-anchor="middle">HTTP</text>
+  <text x="525" y="491" fill="#047857" font-size="10" text-anchor="middle">JSON</text>
+  <text x="525" y="505" fill="#047857" font-size="10" text-anchor="middle">JWT</text>
+
+  <!-- BE Security -> Modules -->
+  <path d="M 752 274 L 752 294" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+  <path d="M 1120 274 L 1120 294" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <!-- BE Modules -> Repositories -->
+  <path d="M 752 786 L 752 810" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+  <path d="M 1120 786 L 1120 810" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <!-- BE Repositories -> Postgres -->
+  <path d="M 1292 886 L 1368 886" fill="none" stroke="#7C3AED" stroke-width="2.5" marker-end="url(#arr-purple)"/>
+
+  <!-- BE Infra -> SMTP -->
+  <path d="M 1292 695 L 1344 695 L 1344 494 L 1368 494" fill="none" stroke="#D97706" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+
+  <!-- BE Infra -> Filesystem -->
+  <path d="M 1292 720 L 1344 720 L 1344 682 L 1368 682" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#arr-slate)"/>
+
+  <!-- BE Infra -> Swagger -->
+  <path d="M 1292 745 L 1332 745 L 1332 284 L 1368 284" fill="none" stroke="#16A34A" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr-green)"/>
+
+  <!-- Footer Legend -->
+  <rect x="36" y="1016" width="1608" height="80" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="60" y="1044" fill="#0F172A" font-size="13" font-weight="700">Resumo Arquitetural (C4 Nível 3):</text>
+  <text x="60" y="1066" fill="#475569" font-size="12.5">Arquitetura em camadas desacoplada: Frontend Next.js (App Router → Guards → Hooks → Services → Rewrites) comunica-se via REST/JSON + Bearer JWT</text>
+  <text x="60" y="1085" fill="#475569" font-size="12.5">com o Backend Spring Boot modularizado por domínio (Security → Controllers → Services → 21 JPA Repositories), conectado ao PostgreSQL 16, Storage local de fotos e SMTP Gmail.</text>
+</svg>
