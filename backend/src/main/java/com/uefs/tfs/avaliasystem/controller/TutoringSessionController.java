@@ -7,6 +7,7 @@ import com.uefs.tfs.avaliasystem.repository.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
@@ -98,6 +99,7 @@ public class TutoringSessionController {
     }
 
     @PostMapping("/sessions/{sessionId}/end")
+    @PreAuthorize("@roomSecurity.isSessionRoomOwner(#sessionId, authentication)")
     @Transactional
     public ResponseEntity<Map<String, Object>> endSession(@PathVariable UUID sessionId) {
         TutoringSession session = tutoringSessionRepository.findById(sessionId)
@@ -112,12 +114,14 @@ public class TutoringSessionController {
     }
 
     @PostMapping("/sessions/{sessionId}/close")
+    @PreAuthorize("@roomSecurity.isSessionRoomOwner(#sessionId, authentication)")
     @Transactional
     public ResponseEntity<Map<String, Object>> closeSession(@PathVariable UUID sessionId) {
         return endSession(sessionId);
     }
 
     @PutMapping("/sessions/{sessionId}/students/{studentId}/tags")
+    @PreAuthorize("@roomSecurity.isSessionRoomOwner(#sessionId, authentication)")
     @Transactional
     public ResponseEntity<Void> updateStudentTags(
             @PathVariable UUID sessionId,
@@ -137,6 +141,7 @@ public class TutoringSessionController {
     }
 
     @GetMapping("/problems/{problemId}/sessions")
+    @PreAuthorize("@roomSecurity.isProblemRoomMemberOrOwner(#problemId, authentication)")
     @Transactional(readOnly = true)
     public ResponseEntity<List<Map<String, Object>>> listSessions(@PathVariable UUID problemId) {
         List<TutoringSession> sessions = tutoringSessionRepository.findAllByProblemId(problemId);
@@ -154,6 +159,7 @@ public class TutoringSessionController {
     }
 
     @GetMapping("/sessions/{sessionId}")
+    @PreAuthorize("@roomSecurity.isSessionRoomMemberOrOwner(#sessionId, authentication)")
     @Transactional(readOnly = true)
     public ResponseEntity<Map<String, Object>> getSession(@PathVariable UUID sessionId) {
         TutoringSession session = tutoringSessionRepository.findById(sessionId)
@@ -208,6 +214,7 @@ public class TutoringSessionController {
     }
 
     @GetMapping("/sessions/{sessionId}/self-evaluations")
+    @PreAuthorize("@roomSecurity.isSessionRoomOwner(#sessionId, authentication)")
     @Transactional(readOnly = true)
     public ResponseEntity<List<Map<String, Object>>> getSessionSelfEvaluations(@PathVariable UUID sessionId) {
         TutoringSession session = tutoringSessionRepository.findById(sessionId)
@@ -314,6 +321,7 @@ public class TutoringSessionController {
     }
 
     @GetMapping("/sessions/{sessionId}/evaluations/{studentId}")
+    @PreAuthorize("@roomSecurity.isSessionRoomOwner(#sessionId, authentication)")
     @Transactional(readOnly = true)
     public ResponseEntity<Map<String, Object>> getStudentEvaluation(
             @PathVariable UUID sessionId,
@@ -374,6 +382,7 @@ public class TutoringSessionController {
     }
 
     @PutMapping("/sessions/{sessionId}/evaluations/{studentId}")
+    @PreAuthorize("@roomSecurity.isSessionRoomOwner(#sessionId, authentication)")
     @Transactional
     public ResponseEntity<Map<String, Object>> saveStudentEvaluation(
             @PathVariable UUID sessionId,
@@ -406,6 +415,9 @@ public class TutoringSessionController {
             }
         }
         if (calculatedGrade != null) {
+            if (Double.isNaN(calculatedGrade) || Double.isInfinite(calculatedGrade) || calculatedGrade < 0.0 || calculatedGrade > 10.0) {
+                throw new IllegalArgumentException("Calculated grade must be between 0 and 10");
+            }
             eval.setCalculatedGrade(calculatedGrade);
         }
 
@@ -438,6 +450,7 @@ public class TutoringSessionController {
     }
 
     @GetMapping("/sessions/{sessionId}/grades/status")
+    @PreAuthorize("@roomSecurity.isSessionRoomOwner(#sessionId, authentication)")
     @Transactional(readOnly = true)
     public ResponseEntity<Map<String, Object>> getGradesStatus(@PathVariable UUID sessionId) {
         List<String> publishedIds = sessionStudentEvaluationRepository.findBySessionIdAndGradePublishedTrue(sessionId)
@@ -451,14 +464,15 @@ public class TutoringSessionController {
     }
 
     @PostMapping("/sessions/{sessionId}/grades/publish")
+    @PreAuthorize("@roomSecurity.isSessionRoomOwner(#sessionId, authentication)")
     @Transactional
     public ResponseEntity<Map<String, Object>> publishGrades(
             @PathVariable UUID sessionId,
-            @RequestBody Map<String, List<String>> body
+            @RequestBody(required = false) Map<String, List<String>> body
     ) {
         TutoringSession session = tutoringSessionRepository.findById(sessionId)
                 .orElseThrow(() -> new IllegalArgumentException("Session not found"));
-        List<String> studentIds = body.getOrDefault("studentIds", List.of());
+        List<String> studentIds = body != null && body.get("studentIds") != null ? body.get("studentIds") : List.of();
         for (String idStr : studentIds) {
             try {
                 UUID studentId = UUID.fromString(idStr);
@@ -479,12 +493,13 @@ public class TutoringSessionController {
     }
 
     @PostMapping("/sessions/{sessionId}/grades/unpublish")
+    @PreAuthorize("@roomSecurity.isSessionRoomOwner(#sessionId, authentication)")
     @Transactional
     public ResponseEntity<Map<String, Object>> unpublishGrades(
             @PathVariable UUID sessionId,
-            @RequestBody Map<String, List<String>> body
+            @RequestBody(required = false) Map<String, List<String>> body
     ) {
-        List<String> studentIds = body.getOrDefault("studentIds", List.of());
+        List<String> studentIds = body != null && body.get("studentIds") != null ? body.get("studentIds") : List.of();
         for (String idStr : studentIds) {
             try {
                 UUID studentId = UUID.fromString(idStr);
@@ -507,10 +522,12 @@ public class TutoringSessionController {
     }
 
     @GetMapping("/sessions/{sessionId}/students/{studentId}/summary")
+    @PreAuthorize("@roomSecurity.isSessionRoomOwner(#sessionId, authentication) or (@roomSecurity.isSessionRoomMemberOrOwner(#sessionId, authentication) and #studentId.toString().equals(authentication.name))")
     @Transactional(readOnly = true)
     public ResponseEntity<Map<String, Object>> getStudentSessionSummary(
             @PathVariable UUID sessionId,
-            @PathVariable UUID studentId
+            @PathVariable UUID studentId,
+            Principal principal
     ) {
         TutoringSession session = tutoringSessionRepository.findById(sessionId)
                 .orElseThrow(() -> new IllegalArgumentException("Session not found"));
@@ -589,15 +606,20 @@ public class TutoringSessionController {
             }
         }
 
+        boolean isTutor = problem.getRoom().getTutor() != null
+                && principal != null
+                && problem.getRoom().getTutor().getId().toString().equals(principal.getName());
+        boolean exposeGrades = isGradeReleased || isTutor;
+
         Instant sessionDate = session.getCreatedAt() != null ? session.getCreatedAt() : Instant.now();
         Map<String, Object> resp = new HashMap<>();
         resp.put("sessionId", sessionId.toString());
         resp.put("studentId", studentId.toString());
-        resp.put("grade", grade);
-        resp.put("originalGrade", originalGrade);
-        resp.put("adjustedGrade", adjustedGrade);
-        resp.put("isModifiedByTutor", isModifiedByTutor);
-        resp.put("justification", justification);
+        resp.put("grade", exposeGrades ? grade : null);
+        resp.put("originalGrade", exposeGrades ? originalGrade : null);
+        resp.put("adjustedGrade", exposeGrades ? adjustedGrade : null);
+        resp.put("isModifiedByTutor", exposeGrades && isModifiedByTutor);
+        resp.put("justification", exposeGrades ? justification : null);
         resp.put("isGradeReleased", isGradeReleased);
         resp.put("quickTags", quickTags);
         resp.put("problemTitle", problem.getTitle());

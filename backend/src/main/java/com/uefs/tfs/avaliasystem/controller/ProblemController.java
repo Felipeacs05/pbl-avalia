@@ -6,6 +6,7 @@ import com.uefs.tfs.avaliasystem.service.ProblemService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
@@ -22,6 +23,7 @@ public class ProblemController {
         this.problemService = problemService;
     }
 
+    @PreAuthorize("@roomSecurity.isOwner(#roomId, authentication)")
     @PostMapping({"/rooms/{roomId}/problems", "/disciplines/{roomId}/problems"})
     public ResponseEntity<ProblemResponse> createProblem(
             @PathVariable UUID roomId,
@@ -33,11 +35,12 @@ public class ProblemController {
     }
 
     @GetMapping("/problems/{id}")
+    @PreAuthorize("@roomSecurity.isProblemRoomMemberOrOwner(#id, authentication)")
     public ResponseEntity<ProblemResponse> getProblem(@PathVariable UUID id) {
         ProblemResponse response = problemService.getProblem(id);
         return ResponseEntity.ok(response);
     }
-
+        
     @PutMapping("/problems/{id}")
     public ResponseEntity<ProblemResponse> updateProblem(
             @PathVariable UUID id,
@@ -58,6 +61,7 @@ public class ProblemController {
     }
 
     @GetMapping({"/rooms/{roomId}/problems", "/disciplines/{roomId}/problems"})
+    @PreAuthorize("@roomSecurity.isRoomMemberOrOwner(#roomId, authentication)")
     public ResponseEntity<List<ProblemResponse>> listProblems(@PathVariable UUID roomId) {
         List<ProblemResponse> response = problemService.listProblems(roomId);
         return ResponseEntity.ok(response);

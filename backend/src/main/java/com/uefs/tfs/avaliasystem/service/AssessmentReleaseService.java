@@ -2,6 +2,7 @@ package com.uefs.tfs.avaliasystem.service;
 
 import com.uefs.tfs.avaliasystem.dto.EvaluationReleaseRequest;
 import com.uefs.tfs.avaliasystem.dto.EvaluationStatusResponse;
+import com.uefs.tfs.avaliasystem.exception.ProblemNotFoundException;
 import com.uefs.tfs.avaliasystem.model.Problem;
 import com.uefs.tfs.avaliasystem.repository.PerformanceTableRepository;
 import com.uefs.tfs.avaliasystem.repository.ProblemRepository;
@@ -84,7 +85,8 @@ public class AssessmentReleaseService {
 
     @Transactional
     public Problem toggleSelfAssessment(UUID problemId, UUID tutorId) {
-        Problem p = problemRepository.findById(problemId).orElseThrow();
+        Problem p = problemRepository.findById(problemId)
+                .orElseThrow(() -> new ProblemNotFoundException("Problem not found"));
         if (!p.getRoom().getTutor().getId().equals(tutorId)) {
             throw new AccessDeniedException("Only the tutor can toggle self-assessment");
         }
@@ -99,7 +101,8 @@ public class AssessmentReleaseService {
 
     @Transactional
     public Problem togglePeerAssessment(UUID problemId, UUID tutorId) {
-        Problem p = problemRepository.findById(problemId).orElseThrow();
+        Problem p = problemRepository.findById(problemId)
+                .orElseThrow(() -> new ProblemNotFoundException("Problem not found"));
         if (!p.getRoom().getTutor().getId().equals(tutorId)) {
             throw new AccessDeniedException("Only the tutor can toggle peer-assessment");
         }

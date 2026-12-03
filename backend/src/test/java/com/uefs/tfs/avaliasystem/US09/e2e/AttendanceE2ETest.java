@@ -210,11 +210,10 @@ class AttendanceE2ETest {
         assertEquals(HttpStatus.OK, registered.getStatusCode());
         Attendance original = persistedAttendance();
 
-        ResponseEntity<String> attempt = putAttendance(intruder, AttendanceStatus.ABSENT, String.class);
+        ResponseEntity<java.util.Map> attempt = putAttendance(intruder, AttendanceStatus.ABSENT, java.util.Map.class);
 
         assertEquals(HttpStatus.FORBIDDEN, attempt.getStatusCode());
-        // O 403 do GlobalExceptionHandler é texto puro, não JSON
-        assertEquals(NOT_TUTOR_MESSAGE, attempt.getBody());
+        assertEquals(NOT_TUTOR_MESSAGE, attempt.getBody().get("message"));
 
         assertEquals(1, recordsOfStudentInSession().size());
         Attendance persisted = persistedAttendance();

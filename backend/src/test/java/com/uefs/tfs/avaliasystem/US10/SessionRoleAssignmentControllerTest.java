@@ -143,8 +143,7 @@ class SessionRoleAssignmentControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(new SessionRoleAssignmentRequest(STUDENT_UUID, 1.0))))
                 .andExpect(status().isForbidden())
-                // O 403 do GlobalExceptionHandler é texto puro, não JSON
-                .andExpect(content().string(NOT_TUTOR_MESSAGE));
+                .andExpect(jsonPath("$.message").value(NOT_TUTOR_MESSAGE));
 
         // A regra de posse é do Service: o usuário do JWT precisa ter chegado até ele
         verify(sessionRoleAssignmentService).assignRole(

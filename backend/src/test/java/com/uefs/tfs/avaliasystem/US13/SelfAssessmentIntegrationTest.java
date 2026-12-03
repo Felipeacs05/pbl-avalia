@@ -5,10 +5,13 @@ import com.uefs.tfs.avaliasystem.TestConfig;
 import com.uefs.tfs.avaliasystem.dto.AssessmentRequest;
 import com.uefs.tfs.avaliasystem.model.Assessment;
 import com.uefs.tfs.avaliasystem.model.Problem;
+import com.uefs.tfs.avaliasystem.model.Role;
 import com.uefs.tfs.avaliasystem.model.Room;
+import com.uefs.tfs.avaliasystem.model.RoomMember;
 import com.uefs.tfs.avaliasystem.model.User;
 import com.uefs.tfs.avaliasystem.repository.AssessmentRepository;
 import com.uefs.tfs.avaliasystem.repository.ProblemRepository;
+import com.uefs.tfs.avaliasystem.repository.RoomMemberRepository;
 import com.uefs.tfs.avaliasystem.repository.RoomRepository;
 import com.uefs.tfs.avaliasystem.repository.UserRepository;
 import jakarta.persistence.EntityManager;
@@ -56,6 +59,9 @@ class SelfAssessmentIntegrationTest {
     private RoomRepository roomRepository;
 
     @Autowired
+    private RoomMemberRepository roomMemberRepository;
+
+    @Autowired
     private ProblemRepository problemRepository;
 
     @Autowired
@@ -100,6 +106,12 @@ class SelfAssessmentIntegrationTest {
             User tutor = persistUser("Tutor US13", "tutor.us13." + UUID.randomUUID() + "@uefs.br");
             User aluno = persistUser("Aluno US13", "aluno.us13." + UUID.randomUUID() + "@uefs.br");
             Room room = persistRoom(tutor);
+            RoomMember member = new RoomMember();
+            member.setRoom(room);
+            member.setUser(aluno);
+            member.setRole(Role.STUDENT);
+            member.setActive(true);
+            roomMemberRepository.save(member);
             Problem problem = persistProblem(room, true);
 
             entityManager.flush();

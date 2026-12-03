@@ -38,6 +38,13 @@ public class RoomController {
     }
 
     @PreAuthorize("@roomSecurity.isOwner(#id, authentication)")
+    @PostMapping("/{id}/access-code/regenerate")
+    @ResponseStatus(HttpStatus.OK)
+    public RoomResponse updateRoomAccessCode(@PathVariable UUID id, Principal principal) {
+        return roomService.updateAccessCode(id, userId(principal));
+    }
+
+    @PreAuthorize("@roomSecurity.isOwner(#id, authentication)")
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteRoom(@PathVariable UUID id, Principal principal) {
