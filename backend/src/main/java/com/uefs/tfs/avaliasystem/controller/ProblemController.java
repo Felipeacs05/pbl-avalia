@@ -36,9 +36,9 @@ public class ProblemController {
 
     @PreAuthorize("@roomSecurity.isProblemRoomMemberOrOwner(#id, authentication)")
     @GetMapping("/problems/{id}")
-    @PreAuthorize("@roomSecurity.isProblemRoomMemberOrOwner(#id, authentication)")
-    public ResponseEntity<ProblemResponse> getProblem(@PathVariable UUID id) {
-        ProblemResponse response = problemService.getProblem(id);
+    public ResponseEntity<ProblemResponse> getProblem(@PathVariable UUID id, Principal principal) {
+        UUID userId = principal != null ? UUID.fromString(principal.getName()) : null;
+        ProblemResponse response = problemService.getProblem(id, userId);
         return ResponseEntity.ok(response);
     }
         
@@ -63,9 +63,9 @@ public class ProblemController {
 
     @PreAuthorize("@roomSecurity.isRoomMemberOrOwner(#roomId, authentication)")
     @GetMapping({"/rooms/{roomId}/problems", "/disciplines/{roomId}/problems"})
-    @PreAuthorize("@roomSecurity.isRoomMemberOrOwner(#roomId, authentication)")
-    public ResponseEntity<List<ProblemResponse>> listProblems(@PathVariable UUID roomId) {
-        List<ProblemResponse> response = problemService.listProblems(roomId);
+    public ResponseEntity<List<ProblemResponse>> listProblems(@PathVariable UUID roomId, Principal principal) {
+        UUID userId = principal != null ? UUID.fromString(principal.getName()) : null;
+        List<ProblemResponse> response = problemService.listProblems(roomId, userId);
         return ResponseEntity.ok(response);
     }
 }
