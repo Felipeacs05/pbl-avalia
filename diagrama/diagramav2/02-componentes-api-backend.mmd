@@ -1,0 +1,150 @@
+---
+title: "AvaliaPBL — Diagrama de Componentes (C4 Nível 3) — Container: API Backend"
+---
+flowchart TB
+
+    %% ===================== CONTAINERS QUE CHAMAM A API =====================
+    WEB["<b>Aplicação Web no navegador</b><br/><i>[Container: React 19 · TypeScript]</i><br/>Interface usada por tutores e estudantes"]
+    NEXT["<b>Servidor Next.js</b><br/><i>[Container: Next.js 16 · Node.js 20]</i><br/>Entrega as páginas e atua como proxy<br/>reverso de /api/* e /fotosPerfil/*"]
+
+    %% ===================== CONTAINER: API BACKEND =====================
+    subgraph API["API Backend — [Container: Spring Boot 4.1.1 · Java 21 · Tomcat embutido · porta 8080]"]
+        direction TB
+
+        FILTER["<b>Filtro de Autenticação JWT</b><br/><i>[Componente: Spring Security · OAuth2 Resource Server]</i><br/>SecurityConfig · UserTokenVersionValidator<br/><br/>Valida assinatura HS256, expiração e tokenVersion do<br/>Bearer JWT · define rotas públicas · aplica CORS<br/>· sessão stateless"]
+
+        subgraph DOM["Componentes de domínio — Controller REST + Service"]
+            direction TB
+
+            subgraph G_ACC["Contas e acesso"]
+                AUTH["<b>Contas e Autenticação</b><br/><i>[Componente: Spring MVC + Service]</i><br/>AuthController · UserController<br/>UserServiceImpl · PasswordResetService<br/><br/>Cadastro com foto · login · recuperação e<br/>redefinição de senha · troca de e-mail"]
+                EMAILVER["<b>Verificação de E-mail</b><br/><i>[Componente: Spring MVC + Service]</i><br/>EmailVerificationController<br/>EmailVerificationService<br/><br/>Envia, reenvia e confirma código<br/>de verificação de e-mail"]
+                PROFILE["<b>Perfil do Usuário</b><br/><i>[Componente: Spring MVC + Service]</i><br/>UserProfileController · UserProfileService<br/><br/>Edita nome e foto de perfil · troca senha"]
+            end
+
+            subgraph G_ROOM["Salas e turma"]
+                ROOMS["<b>Salas</b><br/><i>[Componente: Spring MVC + Service]</i><br/>RoomController · DashboardController<br/>RoomService<br/><br/>CRUD de salas · código de acesso · entrada<br/>por código · membros · remoção e saída<br/>com preservação do histórico<br/>Guardas: roomSecurity, emailVerificationSecurity"]
+                ROSTER["<b>Carômetro</b><br/><i>[Componente: Spring MVC + Service]</i><br/>ClassRosterController · ClassRosterService<br/><br/>Lista paginada dos alunos da sala com foto<br/>Guarda: roomSecurity"]
+                GROUPS["<b>Grupos</b><br/><i>[Componente: Spring MVC + Service]</i><br/>GroupController · GroupDirectController<br/>GroupService<br/><br/>CRUD de grupos e de membros do grupo<br/>Guarda: roomSecurity (só GroupController)"]
+            end
+
+            subgraph G_PBL["Ciclo PBL"]
+                PROBLEMS["<b>Problemas</b><br/><i>[Componente: Spring MVC + Service]</i><br/>ProblemController · ProblemService<br/><br/>CRUD dos problemas de uma sala<br/>Guarda: roomSecurity"]
+                SESSIONS["<b>Sessões Tutoriais</b><br/><i>[Componente: Spring MVC + Service]</i><br/>TutoringSessionController<br/>TutoringSessionService<br/><br/>Abre, encerra e fecha sessões · notas por aluno<br/>· publicação de notas · resumo do aluno<br/>Guarda: roomSecurity"]
+                ATTEND["<b>Presença</b><br/><i>[Componente: Spring MVC + Service]</i><br/>AttendanceController · AttendanceService<br/><br/>Registra presença do aluno na sessão"]
+                ROLES["<b>Papéis da Sessão</b><br/><i>[Componente: Spring MVC + Service]</i><br/>SessionRoleAssignmentController<br/>SessionRoleAssignmentService<br/><br/>Atribui e remove papéis (coordenador,<br/>secretário de quadro e de mesa) nas sessões"]
+                BEHAV["<b>Registro de Comportamento</b><br/><i>[Componente: Spring MVC + Service]</i><br/>BehaviorRecordController<br/>BehaviorRecordService<br/><br/>Tags de comportamento da sala e<br/>registros por aluno na sessão<br/>Guardas: roomSecurity, tutoringSessionSecurity"]
+            end
+
+            subgraph G_EVAL["Avaliação"]
+                PERF["<b>Tabelas de Desempenho e Critérios</b><br/><i>[Componente: Spring MVC + Service]</i><br/>PerformanceTableController · PerformanceTableService<br/>CriteriaPresetController (acessa repositórios sem Service)<br/><br/>Critérios, pesos e fórmula da nota final<br/>Guardas: performanceTableSecurity, roomSecurity"]
+                RELEASE["<b>Liberação de Avaliações</b><br/><i>[Componente: Spring MVC + Service]</i><br/>AssessmentReleaseController<br/>AssessmentReleaseService<br/><br/>Libera autoavaliação e avaliação por pares<br/>de um problema · consulta status<br/>Guarda: roomSecurity"]
+                STUDASSESS["<b>Autoavaliação e Avaliação por Pares</b><br/><i>[Componente: Spring MVC + Service]</i><br/>SelfAssessmentController · SelfAssessmentService<br/>PeerAssessmentController · PeerAssessmentService<br/><br/>Recebe as avaliações dos alunos, restritas<br/>a membros ativos e ao próprio grupo"]
+                GRADEADJ["<b>Ajuste de Nota</b><br/><i>[Componente: Spring MVC + Service]</i><br/>GradeAdjustmentController<br/>GradeAdjustmentService<br/><br/>Tutor ajusta a nota de uma avaliação"]
+                FEEDBACK["<b>Feedbacks</b><br/><i>[Componente: Spring MVC + Service]</i><br/>FeedbackController · FeedbackService<br/>FeedbackRetrievalController · FeedbackRetrievalService<br/><br/>Envio individual e em lote · consulta<br/>paginada pelo aluno<br/>Guarda: feedbackSecurity (só consulta)"]
+            end
+
+            subgraph G_REP["Relatórios"]
+                REPORTS["<b>Relatórios e Exportação</b><br/><i>[Componente: Spring MVC + Service]</i><br/>ReportController · ClassReportService · ReportExportService<br/>PdfReportGenerator · SpreadsheetReportGenerator<br/><br/>Relatório final, por problema e por sessão · exportação<br/>PDF e XLSX gerada em código próprio, sem biblioteca<br/>externa · bloqueio em memória de 60 s por sala e tutor<br/>Guarda: roomSecurity"]
+            end
+        end
+
+        GUARDS["<b>Guardas de Autorização</b><br/><i>[Componente: Spring Beans · SpEL em @PreAuthorize]</i><br/>RoomSecurity · TutoringSessionSecurity<br/>PerformanceTableSecurity · FeedbackSecurity<br/>EmailVerificationSecurity<br/><br/>Verificam se o usuário é dono ou membro ativo<br/>da sala, sessão, tabela ou feedback e se o<br/>e-mail foi verificado"]
+
+        subgraph SUP["Componentes de suporte"]
+            JWT["<b>Emissão de Token</b><br/><i>[Componente: Service · Nimbus JwtEncoder]</i><br/>JwtService<br/><br/>Gera JWT HS256 com tokenVersion<br/>· validade de 24 h"]
+            SUT["<b>Tokens de Uso Único</b><br/><i>[Componente: Service]</i><br/>SingleUsageTokenService<br/><br/>Cria, valida, expira e invalida<br/>tokens de verificação e redefinição"]
+            EMAIL["<b>Envio de E-mail</b><br/><i>[Componente: Service · JavaMailSender]</i><br/>EmailService · EmailTemplateService<br/><br/>Monta HTML a partir de templates/email/*.html<br/>e envia · sem credenciais, apenas registra em log"]
+            RATE["<b>Limitador de Tentativas</b><br/><i>[Componente: Service · ConcurrentHashMap em memória]</i><br/>RateLimitingService<br/><br/>Bloqueia o IP após tentativas<br/>inválidas de código de sala"]
+            STATIC["<b>Fotos de Perfil Estáticas</b><br/><i>[Componente: Spring MVC ResourceHandler]</i><br/>WebConfig<br/><br/>Serve GET /fotosPerfil/** (rota pública)"]
+            DOCS["<b>Documentação da API</b><br/><i>[Componente: Springdoc OpenAPI 3.1.1]</i><br/>Gerada automaticamente a partir dos controllers<br/><br/>Serve /swagger-ui.html e /v3/api-docs (rotas públicas)"]
+            ERR["<b>Tratamento Global de Erros</b><br/><i>[Componente: @RestControllerAdvice]</i><br/>GlobalExceptionHandler<br/><br/>Componente utilitário aplicado a todos os<br/>controllers · converte exceções em JSON<br/>com o status HTTP correspondente"]
+            UTIL["<b>Utilitários</b><br/><i>[Componente: Spring Bean e classe utilitária]</i><br/>ClockConfig · PaginationUtils<br/><br/>Componente utilitário usado por vários<br/>componentes · relógio injetável e paginação segura"]
+        end
+
+        PERSIST["<b>Repositórios de Dados</b><br/><i>[Componente: Spring Data JPA · Hibernate · HikariCP]</i><br/>User · SingleUsageToken · EmailVerificationToken · PasswordResetToken<br/>Room · RoomMember · Group · GroupMember · Notification<br/>Problem · TutoringSession · Attendance · SessionRoleAssignment<br/>BehaviorRecord · BehaviorTag · SessionStudentEvaluation<br/>PerformanceTable · Criterion · Assessment · Feedback<br/><i>(20 interfaces *Repository em uso)</i><br/><br/>Mapeia as entidades JPA e executa as consultas<br/>· inserções em lote de 50"]
+    end
+
+    %% ===================== CONTAINERS E SISTEMAS DE DESTINO =====================
+    DB[("<b>Banco de Dados</b><br/><i>[Container: PostgreSQL 16]</i><br/>Usuários, salas, problemas, sessões,<br/>avaliações, feedbacks e tokens")]
+    FS[("<b>Armazenamento de Fotos</b><br/><i>[Container: sistema de arquivos · uploads/fotosPerfil]</i><br/>Fotos de perfil JPG/PNG até 5 MB")]
+    SMTP["<b>Servidor de E-mail</b><br/><i>[Sistema externo: Gmail SMTP]</i><br/>Entrega os e-mails aos usuários"]
+
+    %% ===================== RELACIONAMENTOS =====================
+    NEXT -->|"Encaminha /api/* e /fotosPerfil/*<br/>[HTTP · JSON · Bearer JWT]"| FILTER
+    WEB -->|"Login, cadastro e verificação de e-mail<br/>chamados direto via Axios<br/>[HTTP · JSON · CORS]"| FILTER
+
+    FILTER -->|"Repassa requisições autenticadas<br/>ou de rotas públicas"| DOM
+    FILTER -->|"Repassa GET /fotosPerfil/**"| STATIC
+    FILTER -->|"Repassa /swagger-ui e /v3/api-docs"| DOCS
+    FILTER -->|"Lê tokenVersion do usuário"| PERSIST
+
+    DOM -.->|"Avalia @PreAuthorize<br/>(somente os componentes que<br/>indicam 'Guarda' na caixa)"| GUARDS
+    DOM -->|"Lê e grava entidades"| PERSIST
+    GUARDS -->|"Consulta posse e participação"| PERSIST
+
+    AUTH -->|"Gera token no login"| JWT
+    AUTH -->|"Solicita verificação após cadastro<br/>· invalida código ao trocar e-mail"| EMAILVER
+    AUTH -->|"Cria e consome token<br/>de redefinição de senha"| SUT
+    AUTH -->|"Envia e-mail de redefinição"| EMAIL
+    AUTH -->|"Grava a foto do cadastro<br/>[java.nio.file]"| FS
+    EMAILVER -->|"Cria e consome código"| SUT
+    EMAILVER -->|"Envia código de verificação"| EMAIL
+    PROFILE -->|"Grava e remove foto<br/>[java.nio.file]"| FS
+    ROOMS -->|"Registra e consulta tentativas<br/>de entrada por IP"| RATE
+    ROLES -->|"Calcula a nota pela fórmula<br/>da tabela de desempenho"| PERF
+    SUT -->|"Persiste tokens"| PERSIST
+    STATIC -->|"Lê arquivos de imagem"| FS
+    EMAIL -->|"Envia e-mail HTML<br/>[SMTP · porta 587 · STARTTLS]"| SMTP
+    PERSIST -->|"Lê e grava<br/>[JDBC · TCP 5432]"| DB
+
+    %% ===================== NOTAS (REMOVÍVEIS · FORA DO FLUXO) =====================
+    %% Para remover uma nota, apague o nó correspondente abaixo e a linha "class" dela.
+    subgraph NOTES["Notas — não fazem parte do fluxo de execução"]
+        direction LR
+        NOTE_UNUSED["<b>Nota · Classes sem chamadores em produção</b><br/>Existem no código, mas nenhuma classe as utiliza:<br/>· NotificationService (RoomService grava notificações<br/>  direto pelo NotificationRepository)<br/>· TeamRepository (entidade legada Team, ainda lida via<br/>  RoomMember.team por PeerAssessmentService)<br/>· JoinAttemptLimiter (referenciado apenas em teste)"]
+        NOTE_E2E["<b>Nota · Perfil Spring 'e2e'</b><br/>Ativo apenas com SPRING_PROFILES_ACTIVE=e2e<br/>(docker-compose.e2e.yml):<br/>· E2eSecurityConfig substitui o filtro de segurança<br/>· E2eSeedController expõe /api/e2e para popular dados<br/>Omitido do fluxo por não existir na execução normal."]
+    end
+
+    %% ===================== LEGENDA =====================
+    subgraph LEGEND["Legenda"]
+        direction LR
+        L1["Componente de domínio"]
+        L2["Componente de segurança"]
+        L3["Componente de suporte ou utilitário"]
+        L4["Componente de persistência"]
+        L5["Container fora do escopo deste diagrama"]
+        L6["Sistema externo"]
+        L7["Nota removível"]
+        L8["Seta contínua: chamada ou dependência, na direção de quem usa para quem é usado<br/>Seta tracejada: avaliação de regra de autorização<br/>Borda cinza interna: agrupamento visual por área funcional (não existe como pacote no código)<br/>Cilindro: armazenamento de dados"]
+    end
+
+    %% ===================== ESTILOS =====================
+    classDef domain fill:#E8F1FB,stroke:#1F5FA8,color:#0B2545,stroke-width:1px
+    classDef security fill:#FDECEC,stroke:#B42318,color:#4A0F0A,stroke-width:1px
+    classDef support fill:#F2F4F7,stroke:#475467,color:#101828,stroke-width:1px
+    classDef persistence fill:#E7F6EC,stroke:#1E7B3B,color:#0B3B1C,stroke-width:1px
+    classDef container fill:#1F5FA8,stroke:#0B2545,color:#FFFFFF,stroke-width:1px
+    classDef external fill:#8A8F98,stroke:#4B5058,color:#FFFFFF,stroke-width:1px
+    classDef note fill:#FFF8DB,stroke:#B54708,color:#4A2A00,stroke-width:1px,stroke-dasharray:4 3
+    classDef legendText fill:#FFFFFF,stroke:#D0D5DD,color:#101828
+
+    class AUTH,EMAILVER,PROFILE,ROOMS,ROSTER,GROUPS,PROBLEMS,SESSIONS,ATTEND,ROLES,BEHAV,PERF,RELEASE,STUDASSESS,GRADEADJ,FEEDBACK,REPORTS,L1 domain
+    class FILTER,GUARDS,L2 security
+    class JWT,SUT,EMAIL,RATE,STATIC,DOCS,ERR,UTIL,L3 support
+    class PERSIST,L4 persistence
+    class WEB,NEXT,DB,FS,L5 container
+    class SMTP,L6 external
+    class NOTE_UNUSED,NOTE_E2E,L7 note
+    class L8 legendText
+
+    style API fill:#FFFFFF,stroke:#1F5FA8,stroke-width:2px,stroke-dasharray:8 4,color:#1F5FA8
+    style DOM fill:#FAFCFF,stroke:#1F5FA8,stroke-width:1px,color:#1F5FA8
+    style SUP fill:#FCFCFD,stroke:#98A2B3,stroke-width:1px,color:#475467
+    style G_ACC fill:#FFFFFF,stroke:#D0D5DD,color:#475467
+    style G_ROOM fill:#FFFFFF,stroke:#D0D5DD,color:#475467
+    style G_PBL fill:#FFFFFF,stroke:#D0D5DD,color:#475467
+    style G_EVAL fill:#FFFFFF,stroke:#D0D5DD,color:#475467
+    style G_REP fill:#FFFFFF,stroke:#D0D5DD,color:#475467
+    style NOTES fill:#FFFDF5,stroke:#B54708,stroke-dasharray:4 3,color:#B54708
+    style LEGEND fill:#FFFFFF,stroke:#D0D5DD,color:#101828

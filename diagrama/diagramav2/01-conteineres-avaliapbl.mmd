@@ -1,0 +1,77 @@
+---
+title: "AvaliaPBL — Diagrama de Containers (C4 Nível 2)"
+---
+flowchart TB
+
+    %% ===================== PESSOAS (ATORES) =====================
+    TUTOR["<b>Tutor (Professor)</b><br/><i>[Pessoa]</i><br/><br/>Cria salas, problemas, sessões tutoriais, grupos e tabelas<br/>de critérios · registra presenças, papéis, comportamentos,<br/>notas e feedbacks · gera e exporta relatórios"]
+    STUDENT["<b>Estudante (Aluno)</b><br/><i>[Pessoa]</i><br/><br/>Entra em salas via código de acesso · realiza autoavaliação<br/>e avaliação por pares · consulta notas liberadas e<br/>feedbacks recebidos · pode sair da sala"]
+
+    %% ===================== FRONTEIRA DO SISTEMA =====================
+    subgraph SYS["Fronteira do Sistema: AvaliaPBL"]
+        direction TB
+
+        SPA["<b>Aplicação Web no Navegador</b><br/><i>[Container: React 19 · TypeScript · Tailwind CSS v4]</i><br/><br/>Interface responsiva executada no navegador do usuário ·<br/>proteção de rotas privadas (RouteAuthGuard) · armazena<br/>sessão JWT no localStorage · tema claro/escuro"]
+
+        FRONTEND["<b>Servidor Web Frontend (avalia_frontend)</b><br/><i>[Container: Next.js 16.3.5 · Node.js 20 Alpine · porta 3000]</i><br/><br/>Entrega as páginas, bundles JS/CSS e fontes (self-hosted no<br/>build) · atua como proxy reverso (rewrites) encaminhando<br/>/api/* e /fotosPerfil/* para o backend"]
+
+        BACKEND["<b>API Backend (avalia_backend)</b><br/><i>[Container: Java 21 · Spring Boot 4.1.1 · Tomcat embutido · porta 8080]</i><br/><br/>API REST (/api/v1/** e /api/auth/**) · regras de negócio PBL ·<br/>autenticação stateless JWT HS256 e autorização @PreAuthorize ·<br/>geração de relatórios PDF/XLSX · serve /fotosPerfil/**<br/>e documentação Swagger UI (/swagger-ui.html)"]
+
+        DB[("<b>Banco de Dados Relacional (avalia_postgres)</b><br/><i>[Container: PostgreSQL 16 Alpine · porta 5432]</i><br/><br/>Persiste usuários, tokens de uso único, salas, vínculos<br/>(soft-delete), grupos, problemas, sessões, presenças, papéis,<br/>comportamentos, tabelas de desempenho, avaliações,<br/>feedbacks e notificações · volume postgres_data")]
+
+        FS[("<b>Armazenamento de Fotos de Perfil</b><br/><i>[Container: Sistema de Arquivos Local · uploads/fotosPerfil]</i><br/><br/>Armazena imagens de perfil enviadas no cadastro e na<br/>edição de perfil (JPG/JPEG/PNG até 5 MB)")]
+    end
+
+    %% ===================== SISTEMAS EXTERNOS =====================
+    SMTP["<b>Servidor de E-mail (Gmail SMTP)</b><br/><i>[Sistema Externo: smtp.gmail.com · porta 587]</i><br/><br/>Entrega e-mails transacionais de verificação de conta<br/>e redefinição de senha (sem credenciais configuradas,<br/>o backend registra o envio apenas em log)"]
+
+    %% ===================== INTERAÇÕES =====================
+    TUTOR -->|"Usa a interface web para gerir<br/>salas, sessões e avaliações"| SPA
+    STUDENT -->|"Usa a interface web para responder<br/>avaliações e consultar feedbacks"| SPA
+
+    SPA -->|"Carrega páginas e envia maioria das chamadas<br/>de API e imagens via proxy (/api/*, /fotosPerfil/*)<br/>[HTTP · JSON · Bearer JWT · síncrono · porta 3000]"| FRONTEND
+    SPA -->|"Envia login, cadastro e verificação de e-mail<br/>direto via Axios (NEXT_PUBLIC_API_URL)<br/>[HTTP · JSON / multipart · CORS · síncrono · porta 8080]"| BACKEND
+
+    FRONTEND -->|"Encaminha requisições reescritas<br/>(/api/* e /fotosPerfil/*)<br/>[HTTP · JSON · Bearer JWT · síncrono · porta 8080]"| BACKEND
+
+    BACKEND -->|"Lê e grava dados do domínio<br/>[JDBC · HikariCP · TCP · síncrono · porta 5432]"| DB
+    BACKEND -->|"Grava, remove e lê fotos de perfil<br/>[Filesystem I/O · java.nio.file · síncrono]"| FS
+    BACKEND -->|"Envia e-mails HTML transacionais<br/>[SMTP + STARTTLS · síncrono · porta 587]"| SMTP
+
+    %% ===================== NOTAS (REMOVÍVEIS · FORA DO FLUXO) =====================
+    %% Para remover uma nota, apague o nó correspondente abaixo e a linha "class" dela.
+    subgraph NOTES["Notas — não fazem parte do fluxo de execução"]
+        direction LR
+        NOTE_ENV["<b>Nota · Ambiente representado</b><br/>Protocolos (HTTP) e portas (3000, 8080, 5432) refletem<br/>o docker-compose.yml executado diretamente na VPS AWS<br/>(sem proxy reverso externo nem TLS). Detalhes de hardware,<br/>VPS e alocação física pertencem ao Diagrama de Implantação."]
+        NOTE_E2E["<b>Nota · Perfil Spring 'e2e' omitido</b><br/>O arquivo docker-compose.e2e.yml sobe uma instância separada<br/>(avalia_e2e_backend :8081 e avalia_e2e_postgres :5433) com<br/>SPRING_PROFILES_ACTIVE=e2e apenas para testes automatizados,<br/>não compondo a execução normal do sistema."]
+    end
+
+    %% ===================== LEGENDA =====================
+    subgraph LEGEND["Legenda"]
+        direction LR
+        L1["Pessoa (ator externo)"]
+        L2["Container do sistema (executável)"]
+        L3[("Container de armazenamento")]
+        L4["Sistema externo"]
+        L5["Nota removível"]
+        L6["Seta contínua: direção de quem inicia a chamada para quem responde<br/>Borda tracejada azul: fronteira do sistema AvaliaPBL<br/>Instâncias físicas, replicação e infraestrutura de nuvem pertencem ao Diagrama de Implantação"]
+    end
+
+    %% ===================== ESTILOS =====================
+    classDef person fill:#08427B,stroke:#052E56,color:#FFFFFF,stroke-width:1px
+    classDef container fill:#1F5FA8,stroke:#0B2545,color:#FFFFFF,stroke-width:1px
+    classDef storage fill:#1E7B3B,stroke:#0B3B1C,color:#FFFFFF,stroke-width:1px
+    classDef external fill:#8A8F98,stroke:#4B5058,color:#FFFFFF,stroke-width:1px
+    classDef note fill:#FFF8DB,stroke:#B54708,color:#4A2A00,stroke-width:1px,stroke-dasharray:4 3
+    classDef legendText fill:#FFFFFF,stroke:#D0D5DD,color:#101828
+
+    class TUTOR,STUDENT,L1 person
+    class SPA,FRONTEND,BACKEND,L2 container
+    class DB,FS,L3 storage
+    class SMTP,L4 external
+    class NOTE_ENV,NOTE_E2E,L5 note
+    class L6 legendText
+
+    style SYS fill:#FAFCFF,stroke:#1F5FA8,stroke-width:2px,stroke-dasharray:8 4,color:#1F5FA8
+    style NOTES fill:#FFFDF5,stroke:#B54708,stroke-dasharray:4 3,color:#B54708
+    style LEGEND fill:#FFFFFF,stroke:#D0D5DD,color:#101828
