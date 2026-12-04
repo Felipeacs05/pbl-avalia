@@ -101,15 +101,3 @@ flowchart LR
 | SMTP Gmail | `spring-boot-starter-mail` (`JavaMailSender`) | `smtp.gmail.com:587` | Envio de e-mails de verificação de conta (US22) e recuperação de senha (US21), com fallback em log se sem credenciais. |
 | Swagger / OpenAPI | SpringDoc OpenAPI 3.1.1 | `/swagger-ui.html`, `/v3/api-docs` | Documentação interativa e navegável da API REST. |
 | CI / Qualidade (fora do runtime) | GitHub Actions (`backend-ci.yml`, `frontend-ci.yml`), Qodana | GitHub | Execução contínua de testes JUnit (com Postgres 16), Vitest, ESLint e build Next.js a cada PR/push. |
-
----
-
-## 5. Pontos de Comparação para a Apresentação ao Tutor (Fase 2 → Fase 3)
-
-Ao apresentar ao tutor comparando com a arquitetura inicialmente prometida na Fase 2, destaque os seguintes pontos reais consolidados no sistema final:
-
-1. **Separação clara Frontend / Backend / Banco em contêineres isolados (Docker Compose):** build multi-stage no backend (Maven → Temurin JRE 21) e build de produção no frontend (`next build` + `next start`), com `healthcheck` no PostgreSQL antes da subida da API.
-2. **Proxy transparente no Next.js (`next.config.ts`):** rewrites de `/api/*` e `/fotosPerfil/*` para `BACKEND_URL` eliminam acoplamento de URLs absolutas no cliente e simplificam CORS/deploy.
-3. **Evolução de Segurança além do MVP:** além do JWT HS256, o sistema consolidou `UserTokenVersionValidator` (invalidação imediata de sessões após troca de senha), verificação de e-mail (`EmailVerificationSecurity`), `RouteAuthGuard` no frontend, e guards granulares `@PreAuthorize` (`RoomSecurity`, `PerformanceTableSecurity`, `FeedbackSecurity`, `TutoringSessionSecurity`).
-4. **Integridade Histórica (Soft-Delete):** remoção pelo tutor (US24) e saída voluntária (US25) preservam notas, presenças e feedbacks históricos via `active` + `unlinked_at` em `room_members`, refletindo automaticamente em `withdrawnStudents` no relatório final (US20) e limpando vínculos de grupo (`GroupMember`).
-5. **Serviços Externos e Resiliência:** integração SMTP real (Gmail STARTTLS) com `SingleUsageToken` (uso único + expiração + cooldown de reenvio) e degradação graciosa em ambiente local sem credenciais SMTP.
