@@ -3,11 +3,15 @@ package com.uefs.tfs.avaliasystem.service;
 import com.uefs.tfs.avaliasystem.dto.AttendanceRequest;
 import com.uefs.tfs.avaliasystem.dto.AttendanceResponse;
 import com.uefs.tfs.avaliasystem.model.Attendance;
+import com.uefs.tfs.avaliasystem.model.RoomMember;
 import com.uefs.tfs.avaliasystem.model.TutoringSession;
 import com.uefs.tfs.avaliasystem.model.User;
 import com.uefs.tfs.avaliasystem.repository.AttendanceRepository;
+import com.uefs.tfs.avaliasystem.repository.RoomMemberRepository;
 import com.uefs.tfs.avaliasystem.repository.TutoringSessionRepository;
 import com.uefs.tfs.avaliasystem.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,6 +27,9 @@ public class AttendanceService {
     private final TutoringSessionRepository tutoringSessionRepository;
     private final UserRepository userRepository;
     private final Clock clock;
+
+    @Autowired(required = false)
+    private RoomMemberRepository roomMemberRepository;
 
     public AttendanceService(AttendanceRepository attendanceRepository,
                              TutoringSessionRepository tutoringSessionRepository,
@@ -41,6 +48,7 @@ public class AttendanceService {
                 .orElseThrow(() -> new NoSuchElementException("Sessão não encontrada."));
 
         validateTutorOwnership(session, requestingUserId);
+        validateActiveStudentMember(session, studentId);
 
 
         Optional<Attendance> existingOpt = attendanceRepository.findBySessionIdAndStudentId(sessionId, studentId);
@@ -83,6 +91,19 @@ public class AttendanceService {
                 !session.getProblem().getRoom().getTutor().getId().equals(requestingUserId)) {
 
             throw new SecurityException("Apenas o tutor responsável pela sala pode registrar a chamada.");
+        }
+    }
+
+    private void validateActiveStudentMember(TutoringSession session, UUID studentId) {
+        if (roomMemberRepository == null) {
+            return;
+        }
+        boolean isActiveMember = roomMemberRepository
+                .findByRoomIdAndUserId(session.getProblem().getRoom().getId(), studentId)
+                .map(RoomMember::isActive)
+                .orElse(false);
+        if (!isActiveMember) {
+            throw new AccessDeniedException("O aluno não possui vínculo ativo com a sala.");
         }
     }
 

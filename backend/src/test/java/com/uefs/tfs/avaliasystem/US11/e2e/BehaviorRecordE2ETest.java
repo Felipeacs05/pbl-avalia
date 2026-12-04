@@ -259,12 +259,11 @@ class BehaviorRecordE2ETest {
         // O intruso também é tutor, mas de outra sala: a permissão precisa estar ligada a esta sala
         User intruder = persistUser("Tutor Intruso E2E");
         persistRoom("Sala do Intruso E2E", intruder);
-        ResponseEntity<String> attempt = postRecord(
-                intruder, new BehaviorRecordRequest(lateTagId, null), String.class);
+        ResponseEntity<java.util.Map> attempt = postRecord(
+                intruder, new BehaviorRecordRequest(lateTagId, null), java.util.Map.class);
 
         assertEquals(HttpStatus.FORBIDDEN, attempt.getStatusCode());
-        // O 403 do GlobalExceptionHandler é texto puro, não JSON
-        assertEquals(NOT_TUTOR_MESSAGE, attempt.getBody());
+        assertEquals(NOT_TUTOR_MESSAGE, attempt.getBody().get("message"));
         assertEquals(0, behaviorRecordRepository.count());
     }
 

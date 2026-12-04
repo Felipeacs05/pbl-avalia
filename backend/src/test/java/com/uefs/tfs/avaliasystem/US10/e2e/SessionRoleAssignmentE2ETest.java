@@ -182,12 +182,11 @@ class SessionRoleAssignmentE2ETest {
                 putRole(tutor, SessionRole.COORDINATOR, student, 1.0, String.class).getStatusCode());
 
         // Papel e aluno livres: só a posse da sala pode barrar a atribuição
-        ResponseEntity<String> attempt =
-                putRole(intruder, SessionRole.TABLE_SECRETARY, otherStudent, 0.5, String.class);
+        ResponseEntity<Map> attempt =
+                putRole(intruder, SessionRole.TABLE_SECRETARY, otherStudent, 0.5, Map.class);
 
         assertEquals(HttpStatus.FORBIDDEN, attempt.getStatusCode());
-        // O 403 do GlobalExceptionHandler é texto puro, não JSON
-        assertEquals(NOT_TUTOR_MESSAGE, attempt.getBody());
+        assertEquals(NOT_TUTOR_MESSAGE, attempt.getBody().get("message"));
         assertEquals(Map.of(student.getId(), SessionRole.COORDINATOR), rolesInSession());
     }
 

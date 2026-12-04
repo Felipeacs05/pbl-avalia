@@ -110,6 +110,26 @@ public class RoomService {
         return new RoomResponse(room.getId(), room.getName(), room.getAccessCode(), room.getInviteLink(), room.getTutor() != null ? room.getTutor().getName() : null, room.getTutor() != null ? room.getTutor().getId() : null);
     }
 
+
+    @Transactional
+    public RoomResponse updateAccessCode(UUID roomId , UUID tutorId) {
+        Room room = roomRepository.findById(roomId)
+                .orElseThrow(() -> new IllegalArgumentException("Sala não encontrada"));
+
+        if (!room.getTutor().getId().equals(tutorId)) {
+            throw new SecurityException("Apenas o Tutor da sala possui permissão para editá-la.");
+        }
+        String accessCode;
+        do {
+            accessCode = UUID.randomUUID().toString().substring(0, 6).toUpperCase();
+        } while (roomRepository.existsByAccessCode(accessCode));
+        room.setAccessCode(accessCode);
+
+        room.setInviteLink("app/join/" + accessCode);
+
+        room = roomRepository.save(room);
+        return new RoomResponse(room.getId(), room.getName(), room.getAccessCode(), room.getInviteLink(), room.getTutor() != null ? room.getTutor().getName() : null, room.getTutor() != null ? room.getTutor().getId() : null);
+    }
     @Transactional
     public void deleteRoom(UUID roomId, UUID tutorId) {
         Room room = roomRepository.findById(roomId)

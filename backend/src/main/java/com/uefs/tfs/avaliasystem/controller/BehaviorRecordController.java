@@ -12,6 +12,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -32,16 +33,15 @@ public class BehaviorRecordController {
 
     private final BehaviorRecordService behaviorRecordService;
 
-    @GetMapping({"/rooms/{roomId}/behavior-tags", "/behavior-tags"})
+    @GetMapping("/rooms/{roomId}/behavior-tags")
+    @PreAuthorize("@roomSecurity.isRoomMemberOrOwner(#roomId, authentication)")
     @Operation(summary = "Listar tags de comportamento")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Tags listadas com sucesso"),
-            @ApiResponse(responseCode = "401", description = "Usuário não autenticado")
+            @ApiResponse(responseCode = "401", description = "Usuário não autenticado"),
+            @ApiResponse(responseCode = "403", description = "Usuário não pertence à sala")
     })
-    public ResponseEntity<List<BehaviorTagResponse>> listBehaviorTags(@PathVariable(required = false) UUID roomId) {
-        if (roomId == null) {
-            return ResponseEntity.ok(behaviorRecordService.listAllBehaviorTags());
-        }
+    public ResponseEntity<List<BehaviorTagResponse>> listBehaviorTags(@PathVariable UUID roomId) {
         return ResponseEntity.ok(behaviorRecordService.listBehaviorTags(roomId));
     }
 

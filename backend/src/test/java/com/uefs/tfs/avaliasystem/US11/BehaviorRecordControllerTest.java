@@ -6,6 +6,7 @@ import com.uefs.tfs.avaliasystem.controller.BehaviorRecordController;
 import com.uefs.tfs.avaliasystem.dto.BehaviorRecordRequest;
 import com.uefs.tfs.avaliasystem.dto.BehaviorRecordResponse;
 import com.uefs.tfs.avaliasystem.dto.BehaviorTagResponse;
+import com.uefs.tfs.avaliasystem.security.RoomSecurity;
 import com.uefs.tfs.avaliasystem.service.BehaviorRecordService;
 import com.uefs.tfs.avaliasystem.repository.UserRepository;
 import org.junit.jupiter.api.DisplayName;
@@ -54,6 +55,9 @@ class BehaviorRecordControllerTest {
     @MockitoBean
     private BehaviorRecordService behaviorRecordService;
 
+    @MockitoBean(name = "roomSecurity")
+    private RoomSecurity roomSecurity;
+
     private final UUID TUTOR_UUID = UUID.fromString("123e4567-e89b-12d3-a456-426614174000");
     private final UUID OTHER_TUTOR_UUID = UUID.fromString("444e4444-e44b-44d4-a444-444444444444");
     private final UUID STUDENT_UUID = UUID.fromString("999e9999-e99b-99d9-a999-999999999999");
@@ -75,6 +79,7 @@ class BehaviorRecordControllerTest {
     @Test
     @DisplayName("Deve retornar 200 com as tags predefinidas, com id e nome")
     void listBehaviorTags_Returns200WithTags() throws Exception {
+        Mockito.when(roomSecurity.isRoomMemberOrOwner(eq(ROOM_UUID), any())).thenReturn(true);
         Mockito.when(behaviorRecordService.listBehaviorTags(ROOM_UUID)).thenReturn(List.of(
                 new BehaviorTagResponse(TAG_UUID, "Atraso"),
                 new BehaviorTagResponse(OTHER_TAG_UUID, "Celular fora de contexto")));
@@ -178,8 +183,7 @@ class BehaviorRecordControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(new BehaviorRecordRequest(TAG_UUID, null))))
                 .andExpect(status().isForbidden())
-                // O 403 do GlobalExceptionHandler é texto puro, não JSON
-                .andExpect(content().string(NOT_TUTOR_MESSAGE));
+                .andExpect(jsonPath("$.message").value(NOT_TUTOR_MESSAGE));
 
         // A regra de posse é do Service: o usuário do JWT precisa ter chegado até ele
         verify(behaviorRecordService).createBehaviorRecord(

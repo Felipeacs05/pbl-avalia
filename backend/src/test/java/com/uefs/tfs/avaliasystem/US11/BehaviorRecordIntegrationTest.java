@@ -254,8 +254,7 @@ class BehaviorRecordIntegrationTest {
 
         postRecord(intruder, new BehaviorRecordRequest(lateTag.getId(), null))
                 .andExpect(status().isForbidden())
-                // O 403 do GlobalExceptionHandler é texto puro, não JSON
-                .andExpect(content().string(NOT_TUTOR_MESSAGE));
+                .andExpect(jsonPath("$.message").value(NOT_TUTOR_MESSAGE));
 
         entityManager.flush();
         entityManager.clear();

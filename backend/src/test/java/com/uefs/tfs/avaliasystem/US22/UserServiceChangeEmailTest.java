@@ -25,6 +25,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.verifyNoMoreInteractions;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -72,7 +73,8 @@ class UserServiceChangeEmailTest {
         assertEquals("email.certo@uefs.br", response.getEmail(), "O e-mail deve ser normalizado");
         assertFalse(unverifiedUser.isEmailVerified(), "A conta continua não verificada");
         verify(userRepository).save(unverifiedUser);
-        verifyNoInteractions(emailVerificationService);
+        verify(emailVerificationService).invalidateLatestValidToken(unverifiedUser.getId());
+        verifyNoMoreInteractions(emailVerificationService);
     }
 
     @Test

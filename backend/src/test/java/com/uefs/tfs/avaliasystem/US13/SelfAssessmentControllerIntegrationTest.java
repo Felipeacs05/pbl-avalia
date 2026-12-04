@@ -3,10 +3,13 @@ package com.uefs.tfs.avaliasystem.US13;
 import com.uefs.tfs.avaliasystem.TestConfig;
 import com.uefs.tfs.avaliasystem.model.Assessment;
 import com.uefs.tfs.avaliasystem.model.Problem;
+import com.uefs.tfs.avaliasystem.model.Role;
 import com.uefs.tfs.avaliasystem.model.Room;
+import com.uefs.tfs.avaliasystem.model.RoomMember;
 import com.uefs.tfs.avaliasystem.model.User;
 import com.uefs.tfs.avaliasystem.repository.AssessmentRepository;
 import com.uefs.tfs.avaliasystem.repository.ProblemRepository;
+import com.uefs.tfs.avaliasystem.repository.RoomMemberRepository;
 import com.uefs.tfs.avaliasystem.repository.RoomRepository;
 import com.uefs.tfs.avaliasystem.repository.UserRepository;
 import jakarta.persistence.EntityManager;
@@ -61,6 +64,9 @@ class SelfAssessmentControllerIntegrationTest {
     private RoomRepository roomRepository;
 
     @Autowired
+    private RoomMemberRepository roomMemberRepository;
+
+    @Autowired
     private ProblemRepository problemRepository;
 
     @Autowired
@@ -93,6 +99,15 @@ class SelfAssessmentControllerIntegrationTest {
         problem.setPeerAssessmentReleased(false);
         problem.setCreatedAt(Instant.now());
         return problemRepository.save(problem);
+    }
+
+    private RoomMember persistActiveMember(Room room, User student) {
+        RoomMember member = new RoomMember();
+        member.setRoom(room);
+        member.setUser(student);
+        member.setRole(Role.STUDENT);
+        member.setActive(true);
+        return roomMemberRepository.save(member);
     }
 
     private void flushAndClear() {
@@ -143,7 +158,9 @@ class SelfAssessmentControllerIntegrationTest {
             // Dado uma autoavaliação já registrada enquanto o período estava aberto
             User tutor = persistUser("Tutor Release", "tutor.rel2");
             User student = persistUser("Aluno Release", "aluno.rel2");
-            Problem problem = persistProblem(persistRoom(tutor), true);
+            Room room = persistRoom(tutor);
+            persistActiveMember(room, student);
+            Problem problem = persistProblem(room, true);
             flushAndClear();
 
             mockMvc.perform(post(SELF_ASSESSMENT_URL, problem.getId())
@@ -228,7 +245,9 @@ class SelfAssessmentControllerIntegrationTest {
             // Dado um problema com a autoavaliação liberada
             User tutor = persistUser("Tutor Release", "tutor.rel5");
             User student = persistUser("Aluno Release", "aluno.rel5");
-            Problem problem = persistProblem(persistRoom(tutor), true);
+            Room room = persistRoom(tutor);
+            persistActiveMember(room, student);
+            Problem problem = persistProblem(room, true);
             flushAndClear();
 
             // Quando o aluno submete a autoavaliação

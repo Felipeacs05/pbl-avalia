@@ -2,6 +2,7 @@ package com.uefs.tfs.avaliasystem.security;
 
 import com.uefs.tfs.avaliasystem.repository.ProblemRepository;
 import com.uefs.tfs.avaliasystem.repository.RoomRepository;
+import com.uefs.tfs.avaliasystem.repository.TutoringSessionRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Component;
@@ -14,6 +15,7 @@ public class RoomSecurity {
 
     private final RoomRepository roomRepository;
     private final ProblemRepository problemRepository;
+    private final TutoringSessionRepository tutoringSessionRepository;
 
     public boolean isOwner(UUID roomId, Authentication authentication) {
         //pega o subject to jwt(o qual contem o id do usuario)
@@ -32,10 +34,20 @@ public class RoomSecurity {
         return problemRepository.existsByIdAndRoomTutorOrActiveMember(problemId, userId);
     }
 
-    public boolean isProblemOrRoomMemberOrOwner(UUID targetId, Authentication authentication) {
+    public boolean isProblemOrRoomMemberOrOwner(UUID id, Authentication authentication) {
         UUID userId = UUID.fromString(authentication.getName());
-        return roomRepository.existsByIdAndTutorOrActiveMember(targetId, userId)
-                || problemRepository.existsByIdAndRoomTutorOrActiveMember(targetId, userId);
+        return problemRepository.existsByIdAndRoomTutorOrActiveMember(id, userId)
+                || roomRepository.existsByIdAndTutorOrActiveMember(id, userId);
+    }
+
+    public boolean isSessionRoomOwner(UUID sessionId, Authentication authentication) {
+        UUID userId = UUID.fromString(authentication.getName());
+        return tutoringSessionRepository.existsByIdAndProblemRoomTutorId(sessionId, userId);
+    }
+
+    public boolean isSessionRoomMemberOrOwner(UUID sessionId, Authentication authentication) {
+        UUID userId = UUID.fromString(authentication.getName());
+        return tutoringSessionRepository.existsByIdAndProblemRoomTutorOrActiveMember(sessionId, userId);
     }
 
 }

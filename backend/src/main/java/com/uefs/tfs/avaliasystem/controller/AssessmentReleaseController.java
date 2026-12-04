@@ -5,6 +5,7 @@ import com.uefs.tfs.avaliasystem.dto.EvaluationStatusResponse;
 import com.uefs.tfs.avaliasystem.service.AssessmentReleaseService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
@@ -17,6 +18,7 @@ public class AssessmentReleaseController {
     private final AssessmentReleaseService service;
 
     @GetMapping("/evaluation-status")
+    @PreAuthorize("@roomSecurity.isProblemRoomMemberOrOwner(#problemId, authentication)")
     public ResponseEntity<EvaluationStatusResponse> getEvaluationStatus(@PathVariable UUID problemId) {
         return ResponseEntity.ok(service.getEvaluationStatus(problemId));
     }

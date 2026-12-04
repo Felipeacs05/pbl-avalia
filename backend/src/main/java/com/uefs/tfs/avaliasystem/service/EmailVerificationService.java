@@ -2,6 +2,7 @@ package com.uefs.tfs.avaliasystem.service;
 
 import com.uefs.tfs.avaliasystem.exception.EmailAlreadyVerifiedException;
 import com.uefs.tfs.avaliasystem.exception.ResourceNotFoundException;
+import com.uefs.tfs.avaliasystem.exception.TooManyAttemptsException;
 import com.uefs.tfs.avaliasystem.model.*;
 import com.uefs.tfs.avaliasystem.repository.EmailVerificationTokenRepository;
 import com.uefs.tfs.avaliasystem.repository.UserRepository;
@@ -18,6 +19,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -184,7 +186,7 @@ public class EmailVerificationService {
                     .plus(RESEND_COOLDOWN_MINUTES, ChronoUnit.MINUTES);
 
             if (Instant.now().isBefore(blockedUntil)) {
-                throw new IllegalStateException("Tente novamente em " +
+                throw new TooManyAttemptsException("Tente novamente em " +
                         Duration.between(Instant.now(), blockedUntil).toSeconds() +
                         " segundos.");
             }
@@ -208,6 +210,19 @@ public class EmailVerificationService {
         );
 
         emailService.sendEmail(user.getEmail(), subject, body, true);
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<EmailVerificationToken> findLatestValidTokenByUser(UUID userId) {
+        return emailVerificationTokenRepository
+                .findFirstByUser_IdOrderByIdDesc(userId)
+                .filter(token -> token.getToken() != null && token.getToken().isValid());
+    }
+
+    @Transactional
+    public void invalidateLatestValidToken(UUID userId) {
+        findLatestValidTokenByUser(userId)
+                .ifPresent(token -> singleUsageTokenService.invalidate(token.getToken()));
     }
 
 }

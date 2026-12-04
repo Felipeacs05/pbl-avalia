@@ -9,6 +9,7 @@ import com.uefs.tfs.avaliasystem.exception.InvalidCredentialsException;
 import com.uefs.tfs.avaliasystem.exception.InvalidRegisterException;
 import com.uefs.tfs.avaliasystem.exception.ResourceConflictException;
 import com.uefs.tfs.avaliasystem.exception.UserNotFoundException;
+import com.uefs.tfs.avaliasystem.model.EmailVerificationToken;
 import com.uefs.tfs.avaliasystem.model.User;
 import com.uefs.tfs.avaliasystem.repository.UserRepository;
 import jakarta.mail.MessagingException;
@@ -226,6 +227,10 @@ public class UserServiceImpl implements UserService {
 
         user.setEmail(normalizedEmail);
         user.setEmailVerified(false);
+
+        if (emailChanged && emailVerificationService != null) {
+            emailVerificationService.invalidateLatestValidToken(userId);
+        }
 
         return UserResponse.fromUser(userRepository.save(user));
     }

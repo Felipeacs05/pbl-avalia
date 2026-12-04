@@ -1,6 +1,7 @@
 package com.uefs.tfs.avaliasystem.service;
 
 import com.uefs.tfs.avaliasystem.model.SingleUsageToken;
+import com.uefs.tfs.avaliasystem.model.User;
 import com.uefs.tfs.avaliasystem.repository.SingleUsageTokenRepository;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
@@ -46,7 +47,6 @@ public class SingleUsageTokenService {
                         )
                 );
     }
-
     @Transactional
     public SingleUsageToken findValidTokenForUpdate(String token) {
         SingleUsageToken singleUsageToken = repository.findByTokenForUpdate(token)
