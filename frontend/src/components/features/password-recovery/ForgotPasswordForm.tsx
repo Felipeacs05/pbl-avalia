@@ -56,7 +56,7 @@ export function ForgotPasswordForm({ successMessage, error = null, isSubmitting 
       <LoginButton text={isSubmitting ? "Enviando..." : "Enviar link"} type="submit" disabled={isSubmitting} />
 
       <div className="text-center pt-2">
-        <Link href="/" className="text-sm font-semibold text-accent hover:text-accent hover:underline">
+        <Link href="/login" className="text-sm font-semibold text-accent hover:text-accent hover:underline">
           Voltar para o login
         </Link>
       </div>

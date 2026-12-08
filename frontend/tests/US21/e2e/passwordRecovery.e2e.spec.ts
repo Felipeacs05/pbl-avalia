@@ -88,7 +88,7 @@ test("[E2E][US21] Usuário redefine a senha pelo link, entra com a nova senha e 
 
   // As sessões anteriores foram invalidadas no backend: o caminho é entrar de novo
   await page.getByRole("link", { name: /login/i }).click();
-  await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveURL(/\/login$/);
 
   // Mesmo link, senha diferente: se a segunda gravação acontecesse, ela passaria a valer no login
   const otherPassword = `OutraSenha-${Date.now()}`;

@@ -23,7 +23,7 @@ export function ProfilePanel() {
       sessionStorage.removeItem("avalia:lastRole");
       sessionStorage.removeItem("pendingJoinCode");
     } catch {}
-    router.replace("/");
+    router.replace("/login");
   };
 
   return (

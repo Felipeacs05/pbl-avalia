@@ -166,7 +166,7 @@ describe("[US02] useAuth", () => {
     expect(result.current.isLoading).toBe(false);
   });
 
-  it("Deve remover o token do localStorage e redirecionar para '/' ao chamar a função logout", () => {
+  it("Deve remover o token do localStorage e redirecionar para '/login' ao chamar a função logout", () => {
     localStorage.setItem("token", "jwt-token-ativo");
 
     const { result } = renderHook(() => useAuth());
@@ -180,6 +180,6 @@ describe("[US02] useAuth", () => {
 
     // Redirecionamento para a página inicial de autenticação
     expect(mockPush).toHaveBeenCalledTimes(1);
-    expect(mockPush).toHaveBeenCalledWith("/");
+    expect(mockPush).toHaveBeenCalledWith("/login");
   });
 });

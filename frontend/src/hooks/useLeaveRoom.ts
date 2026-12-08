@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { roomService } from "../services/roomService";
 
 const STUDENT_ROOMS_ROUTE = "/student-rooms";
-const LOGIN_ROUTE = "/";
+const LOGIN_ROUTE = "/login";
 const DEFAULT_LEAVE_ERROR = "Não foi possível sair da sala. Tente novamente.";
 
 function parseLeaveError(err: unknown): { status?: number; message: string } {
