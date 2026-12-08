@@ -37,10 +37,10 @@ describe("[US05] ProblemCard", () => {
         expect(onDelete).not.toHaveBeenCalled();
     });
 
-    it("Deve acionar só onViewStats pelo botão \"Statistics\", sem navegar", async () => {
+    it("Deve acionar só onViewStats pelo botão \"Relatório do problema\", sem navegar", async () => {
         const { user, onClick, onViewStats, onEdit, onDelete } = renderCard();
 
-        await user.click(screen.getByRole("button", { name: "Statistics" }));
+        await user.click(screen.getByRole("button", { name: "Relatório do problema" }));
 
         expect(onViewStats).toHaveBeenCalledTimes(1);
         expect(onEdit).not.toHaveBeenCalled();
@@ -49,10 +49,10 @@ describe("[US05] ProblemCard", () => {
         expect(onClick).not.toHaveBeenCalled();
     });
 
-    it("Deve acionar só onEdit pelo botão \"Edit problem\", sem navegar", async () => {
+    it("Deve acionar só onEdit pelo botão \"Editar problema\", sem navegar", async () => {
         const { user, onClick, onViewStats, onEdit, onDelete } = renderCard();
 
-        await user.click(screen.getByRole("button", { name: "Edit problem" }));
+        await user.click(screen.getByRole("button", { name: "Editar problema" }));
 
         expect(onEdit).toHaveBeenCalledTimes(1);
         expect(onViewStats).not.toHaveBeenCalled();
@@ -60,10 +60,10 @@ describe("[US05] ProblemCard", () => {
         expect(onClick).not.toHaveBeenCalled();
     });
 
-    it("Deve acionar só onDelete pelo botão \"Delete problem\", sem navegar", async () => {
+    it("Deve acionar só onDelete pelo botão \"Excluir problema\", sem navegar", async () => {
         const { user, onClick, onViewStats, onEdit, onDelete } = renderCard();
 
-        await user.click(screen.getByRole("button", { name: "Delete problem" }));
+        await user.click(screen.getByRole("button", { name: "Excluir problema" }));
 
         expect(onDelete).toHaveBeenCalledTimes(1);
         expect(onViewStats).not.toHaveBeenCalled();
@@ -75,9 +75,9 @@ describe("[US05] ProblemCard", () => {
         const user = userEvent.setup();
         render(<ProblemCard problem={makeProblem()} />);
 
-        await user.click(screen.getByRole("button", { name: "Statistics" }));
-        await user.click(screen.getByRole("button", { name: "Edit problem" }));
-        await user.click(screen.getByRole("button", { name: "Delete problem" }));
+        await user.click(screen.getByRole("button", { name: "Relatório do problema" }));
+        await user.click(screen.getByRole("button", { name: "Editar problema" }));
+        await user.click(screen.getByRole("button", { name: "Excluir problema" }));
         await user.click(screen.getByRole("heading", { name: makeProblem().title }));
 
         expect(screen.getByRole("heading", { name: makeProblem().title })).toBeInTheDocument();
