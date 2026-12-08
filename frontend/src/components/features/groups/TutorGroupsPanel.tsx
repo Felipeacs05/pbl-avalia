@@ -79,18 +79,18 @@ export function TutorGroupsPanel({ roomId }: { roomId: string }) {
         />
       )}
 
-      {/* HEADER DE GESTÃO DE GRUPOS */}
+      {/* CABEÇALHO DOS GRUPOS */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
         <div>
-          <h2 className="text-2xl md:text-3xl font-bold text-on-surface tracking-tight">Gestão de Grupos</h2>
-          <p className="text-xs md:text-sm text-on-surface-variant mt-1">
-            Organize os estudantes da turma em equipes para as avaliações semestrais.
+          <h2 className="text-2xl md:text-3xl font-bold text-on-surface tracking-tight">Grupos</h2>
+          <p className="text-sm text-on-surface-variant mt-1">
+            Organize os alunos da sala nos grupos tutoriais.
           </p>
         </div>
 
         <button
           onClick={() => setIsCreateOpen(true)}
-          className="bg-primary hover:bg-primary-hover text-on-primary px-5 py-2.5 rounded-xl font-semibold text-sm shadow-sm transition-all flex items-center gap-2 cursor-pointer"
+          className="min-h-11 bg-primary hover:bg-primary-hover text-on-primary px-5 py-2.5 rounded-full font-semibold text-sm shadow-sm transition-all flex items-center gap-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           <Plus size={18} strokeWidth={2.5} />
           Criar grupo

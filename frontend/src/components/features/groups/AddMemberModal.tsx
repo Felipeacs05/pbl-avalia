@@ -50,9 +50,9 @@ export function AddMemberModal({ students, onSubmit, onClose }: AddMemberModalPr
           <X size={20} />
         </button>
 
-        <h2 className="text-xl font-bold mb-1 pr-10 text-on-surface">Adicionar Aluno</h2>
+        <h2 className="text-xl font-bold mb-1 pr-10 text-on-surface">Adicionar aluno</h2>
         <p className="text-xs text-on-surface-variant mb-4">
-          Selecione um aluno disponível.
+          Escolha um aluno que já entrou na sala.
         </p>
 
         {error && (
@@ -84,16 +84,19 @@ export function AddMemberModal({ students, onSubmit, onClose }: AddMemberModalPr
               </label>
             ))}
             {students.length === 0 && (
-              <p className="text-sm text-on-surface-variant text-center py-4">
-                Nenhum aluno disponível.
-              </p>
+              <div className="text-center py-4">
+                <p className="text-sm font-semibold text-on-surface">Nenhum aluno entrou na sala ainda</p>
+                <p className="text-xs text-on-surface-variant mt-1">
+                  Envie o código ou o link de convite da sala para os alunos.
+                </p>
+              </div>
             )}
           </div>
 
           <button
             type="submit"
             disabled={!selectedStudentId || isSubmitting}
-            className="w-full min-h-11 bg-primary hover:bg-primary-hover-hover text-on-primary py-3 rounded-xl font-bold text-sm shadow-sm transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed mt-2"
+            className="w-full min-h-11 bg-primary hover:bg-primary-hover text-on-primary py-3 rounded-full font-bold text-sm shadow-sm transition-colors cursor-pointer disabled:bg-surface-highest disabled:text-on-surface-variant disabled:shadow-none disabled:cursor-not-allowed mt-2"
             aria-label="Adicionar"
           >
             {isSubmitting ? "Adicionando..." : "Adicionar"}

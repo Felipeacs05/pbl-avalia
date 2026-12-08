@@ -10,7 +10,10 @@ import { ProblemCard } from "../../../../components/features/disciplines/Problem
 import { DisciplineTabBar } from "../../../../components/features/disciplines/DisciplineTabBar";
 import { BottomTabBar } from "../../../../components/features/navigation/BottomTabBar";
 import { PhotoRosterList } from "../../../../components/PhotoRoster/PhotoRosterList";
-import { ArrowLeft, Share2, BookOpen, Table2 } from "lucide-react";
+import { ArrowLeft, BookOpen, Table2, Copy, Link2, Edit, Trash2 } from "lucide-react";
+import { IconButton } from "../../../../components/ui/IconButton";
+import { EditRoomModal } from "../../../../components/features/rooms/EditRoomModal";
+import { EmptyIllustration } from "../../../../components/ui/EmptyIllustration";
 import { CreateProblemModal } from "../../../../components/features/disciplines/CreateProblemModal";
 import { ReportExportPanel } from "../../../../components/features/reports/ReportExportPanel";
 import { ReportExportModal } from "../../../../components/features/reports/ReportExportModal";
@@ -29,7 +32,7 @@ function DisciplinesContent() {
   const router = useRouter();
   const roomId = String(params.id);
 
-  const { rooms, isLoading: isLoadingRooms } = useRooms();
+  const { rooms, isLoading: isLoadingRooms, updateRoom, deleteRoom } = useRooms();
   // (refetch, para atualizar a lista depois de excluir)
   const { disciplines, isLoading: isLoadingDisciplines, refetch, notFound } =
     useDisciplines(roomId);
@@ -105,6 +108,32 @@ function DisciplinesContent() {
     },
   }[pendingAction.type];
 
+  // Ações da sala no cabeçalho (as mesmas do card na lista de salas)
+  const [isEditRoomOpen, setIsEditRoomOpen] = useState(false);
+  const [isDeleteRoomOpen, setIsDeleteRoomOpen] = useState(false);
+
+  const copyToClipboard = async (text: string, successMessage: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setToastMessage(successMessage);
+    } catch {
+      setToastMessage("Não foi possível copiar.");
+    }
+  };
+
+  const handleEditRoom = async (newName: string) => {
+    if (!room) return;
+    await updateRoom(room.id, newName);
+    setIsEditRoomOpen(false);
+    setToastMessage("Sala atualizada com sucesso!");
+  };
+
+  const handleDeleteRoom = async () => {
+    if (!room) return;
+    await deleteRoom(room.id);
+    router.push("/teacher-rooms");
+  };
+
   const handleTabChange = (tab: "subject" | "groups" | "people") => {
     if (tab === "groups") {
       router.push(`/teacher-rooms/${roomId}/groups`);
@@ -136,25 +165,41 @@ function DisciplinesContent() {
           >
             <ArrowLeft size={20} className="text-accent lg:text-on-surface" aria-hidden="true" />
           </button>
-          <span className="text-xs sm:text-sm lg:text-[13px] font-semibold lg:font-bold text-on-primary-container bg-primary-container border border-outline/60 lg:border-0 px-3.5 sm:px-4 lg:px-2.5 py-1.5 lg:py-[5px] rounded-xl lg:rounded-lg tracking-wide lg:tracking-[0.04em] select-none">
-            {isLoading
-              ? "..."
-              : room
-                ? `${room.code} ${room.semester ?? ""}`.trim()
-                : "Sala"}
-          </span>
+          <div className="flex flex-col leading-tight">
+            <span className="text-xs font-medium text-on-surface-variant">Código da sala</span>
+            <span className="font-mono text-sm font-semibold text-on-surface tracking-[0.08em] select-all">
+              {isLoading ? "..." : room ? room.code : "—"}
+            </span>
+          </div>
         </div>
-        <button
-          onClick={() => {
-            if (navigator.clipboard) {
-              navigator.clipboard.writeText(window.location.href);
-            }
-          }}
-          className="min-w-11 min-h-11 w-11 h-11 rounded-full bg-surface-high lg:bg-primary-container border border-outline lg:border-0 flex items-center justify-center hover:bg-primary-container lg:hover:brightness-110 transition-colors active:scale-95 cursor-pointer text-accent lg:text-on-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          aria-label="Compartilhar"
-        >
-          <Share2 size={18} aria-hidden="true" />
-        </button>
+        {room && (
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <IconButton
+              desktopTonal
+              aria-label="Copiar código"
+              icon={<Copy size={18} />}
+              onClick={() => copyToClipboard(room.code, "Código copiado!")}
+            />
+            <IconButton
+              desktopTonal
+              aria-label="Copiar link de convite"
+              icon={<Link2 size={18} />}
+              onClick={() => copyToClipboard(`${window.location.origin}/app/join/${room.code}`, "Link copiado!")}
+            />
+            <IconButton
+              desktopTonal
+              aria-label="Editar sala"
+              icon={<Edit size={18} />}
+              onClick={() => setIsEditRoomOpen(true)}
+            />
+            <IconButton
+              desktopTonal
+              aria-label="Excluir sala"
+              icon={<Trash2 size={18} className="text-danger" />}
+              onClick={() => setIsDeleteRoomOpen(true)}
+            />
+          </div>
+        )}
       </div>
 
       {/* Top tabs on desktop (lg:), fixed bottom tab bar on mobile/tablet (< lg) */}
@@ -178,7 +223,7 @@ function DisciplinesContent() {
             <PhotoRosterList roomId={roomId} />
           </div>
         ) : (
-          /* ===== MATÉRIA (PROBLEMAS) VIEW ===== */
+          /* ===== PROBLEMAS VIEW ===== */
           <div className="space-y-6 w-full animate-in fade-in duration-200">
             {isLoading ? (
               <div className="mt-20 text-center">
@@ -209,10 +254,10 @@ function DisciplinesContent() {
                   {/* Problem list (left column on xl:) */}
                   <div className="space-y-4 w-full">
                     {discipline.problems.length === 0 ? (
-                      <div className="bg-surface rounded-2xl border border-dashed border-outline-strong p-8 text-center">
-                        <BookOpen size={36} className="mx-auto text-on-surface-variant mb-2" />
-                        <p className="text-sm font-semibold text-on-surface">Nenhum problema criado ainda.</p>
-                        <p className="text-xs text-on-surface-variant mt-1">Toque no botão &quot;+ Novo Problema&quot; abaixo para cadastrar seu primeiro problema PBL.</p>
+                      <div className="bg-surface rounded-2xl border border-outline p-8 flex flex-col items-center text-center gap-2">
+                        <EmptyIllustration variant="problems" />
+                        <p className="text-base font-semibold text-on-surface">Nenhum problema criado ainda</p>
+                        <p className="text-sm text-on-surface-variant max-w-sm">Toque em “Novo problema” para cadastrar o primeiro problema PBL desta sala.</p>
                       </div>
                     ) : (
                       <ol className="space-y-4 w-full list-none p-0 m-0">
@@ -244,7 +289,7 @@ function DisciplinesContent() {
                       className="w-full min-h-11 lg:h-12 lg:min-h-12 py-3.5 lg:py-0 px-5 lg:px-6 rounded-2xl lg:rounded-full font-semibold text-sm lg:text-[15px] shadow-sm lg:shadow-none transition-all flex items-center justify-center gap-2 bg-surface lg:bg-transparent border border-outline-strong text-on-surface hover:bg-primary-container hover:text-on-primary-container lg:hover:bg-surface-high lg:hover:text-on-surface active:scale-[0.98] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       <Table2 size={18} className="lg:hidden" aria-hidden="true" />
-                      <span>Ver Relatório Final da Turma</span>
+                      <span>Ver relatório final da turma</span>
                     </button>
 
                     {/* Painel de Exportação do Relatório Final da Turma (US19) */}
@@ -262,7 +307,7 @@ function DisciplinesContent() {
                   className="w-full min-h-11 py-3.5 px-5 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 bg-surface border border-outline-strong text-on-surface hover:bg-primary-container hover:text-on-primary-container active:scale-[0.98] cursor-pointer"
                 >
                   <Table2 size={18} aria-hidden="true" />
-                  <span>Ver Relatório Final da Turma</span>
+                  <span>Ver relatório final da turma</span>
                 </button>
                 <ReportExportPanel scope={{ type: "class", roomId }} />
               </>
@@ -282,6 +327,29 @@ function DisciplinesContent() {
         />
       )}
       {toastMessage && <Toast message={toastMessage} type="success" onClose={clearToast} />}
+
+      {isEditRoomOpen && room && (
+        <EditRoomModal
+          initialName={room.name}
+          onClose={() => setIsEditRoomOpen(false)}
+          onSubmit={handleEditRoom}
+        />
+      )}
+
+      {isDeleteRoomOpen && room && (
+        <ConfirmModal
+          title="Excluir sala"
+          message={
+            <>
+              Tem certeza que deseja excluir a sala <strong>{room.name}</strong> ({room.code})? Essa ação não pode ser desfeita.
+            </>
+          }
+          confirmLabel="Excluir"
+          variant="danger"
+          onConfirm={handleDeleteRoom}
+          onClose={() => setIsDeleteRoomOpen(false)}
+        />
+      )}
 
       {extractingProblem && (
         <ReportExportModal
