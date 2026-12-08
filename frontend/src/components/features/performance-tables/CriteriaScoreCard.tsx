@@ -31,11 +31,8 @@ export function CriteriaScoreCard({
   min = 0,
   max = 100,
   step = 1,
-  tone = "blue",
   scorePrefix = "",
 }: CriteriaScoreCardProps) {
-  const isBlue = tone === "blue";
-
   // soma/subtrai "step" sem passar dos limites
   const clamp = (value: number) => Math.min(max, Math.max(min, value));
   const changeScore = (delta: number) => {
@@ -57,9 +54,7 @@ export function CriteriaScoreCard({
   const stepButtonClass =
     "min-w-9 min-h-9 w-9 h-9 rounded-full flex items-center justify-center bg-surface-high border border-outline-strong text-on-surface hover:bg-primary-container hover:text-accent transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:bg-surface-high";
 
-  const cardTone = isBlue
-    ? "bg-surface border-outline border-l-4 border-l-primary"
-    : "bg-surface border-outline";
+  const cardTone = "bg-surface border-outline";
 
   const badgeTone = "bg-surface-high border-outline-strong focus-within:border-accent";
 

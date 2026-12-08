@@ -13,20 +13,12 @@ interface SessionCardProps {
   onExport?: () => void; // abre a extração de relatório desta sessão
 }
 
-const ACCENT_VARIANTS = [
-  "border-l-primary",
-  "border-l-accent",
-  "border-l-secondary",
-] as const;
-
 export function SessionCard({
   session,
-  index,
   onSelectSession,
   onEvaluate,
   onExport,
 }: SessionCardProps) {
-  const accentClass = ACCENT_VARIANTS[index % ACCENT_VARIANTS.length];
   const isInProgress = session.status === "in_progress";
 
   return (
@@ -43,7 +35,7 @@ export function SessionCard({
       }}
       aria-label={`Sessão ${session.displayDate} - ${session.statusLabel}`}
       data-testid={`past-session-card-${session.id}`}
-      className={`w-full text-left bg-surface border border-outline border-l-4 ${accentClass} text-on-surface rounded-3xl lg:rounded-[20px] p-5 lg:px-6 lg:py-5 shadow-sm transition-all hover:bg-surface-high hover:border-outline-strong active:scale-[0.99] cursor-pointer group lg:flex lg:items-center lg:gap-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`}
+      className={`w-full text-left bg-surface border border-outline text-on-surface rounded-3xl lg:rounded-[20px] p-5 lg:px-6 lg:py-5 shadow-sm transition-all hover:bg-surface-high hover:border-outline-strong active:scale-[0.99] cursor-pointer group lg:flex lg:items-center lg:gap-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`}
     >
       {/* Top row: Date + Status chip */}
       <div className="flex items-center justify-between gap-3 mb-4 lg:mb-0 lg:justify-start lg:gap-4 lg:flex-1">

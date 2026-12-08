@@ -7,6 +7,7 @@
 import React from "react";
 import { useParams, useRouter } from "next/navigation";
 import { CriteriaPresetPage } from "@/components/features/performance-tables/CriteriaPresetPage";
+import { BottomTabBar } from "@/components/features/navigation/BottomTabBar";
 
 export default function ProblemCriteriaPresetPage() {
   const params = useParams();
@@ -17,15 +18,18 @@ export default function ProblemCriteriaPresetPage() {
   const problemPath = `/teacher-rooms/${roomId}/problems/${problemId}`;
 
   return (
-    <CriteriaPresetPage
-      roomId={roomId}
-      presetId={problemId}
-      // O problema já existe (foi criado no modal); sem salvar, ele fica com o pré-set padrão
-      allowSaveWithoutChanges
-      // Voltar sobe um nível, como no resto do app: tela do problema
-      onBack={() => router.push(problemPath)}
-      // replace: o voltar do navegador na tela do problema não reabre o Pré-set
-      onSaved={() => router.replace(problemPath)}
-    />
+    <div className="lg:pl-[264px]">
+      <BottomTabBar activeTab="teacher" desktopOnly />
+      <CriteriaPresetPage
+        roomId={roomId}
+        presetId={problemId}
+        // O problema já existe (foi criado no modal); sem salvar, ele fica com o pré-set padrão
+        allowSaveWithoutChanges
+        // Voltar sobe um nível, como no resto do app: tela do problema
+        onBack={() => router.push(problemPath)}
+        // replace: o voltar do navegador na tela do problema não reabre o Pré-set
+        onSaved={() => router.replace(problemPath)}
+      />
+    </div>
   );
 }

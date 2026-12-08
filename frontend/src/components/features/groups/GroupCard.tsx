@@ -22,7 +22,7 @@ export function GroupCard({
   return (
     <section 
       aria-label={group.name} 
-      className="bg-surface border border-outline border-l-4 border-l-primary text-on-surface rounded-3xl p-5 md:p-6 shadow-sm transition-all hover:border-outline-strong flex flex-col justify-between"
+      className="bg-surface border border-outline text-on-surface rounded-3xl p-5 md:p-6 shadow-sm transition-all hover:border-outline-strong flex flex-col justify-between"
     >
       <div>
         {/* CABEÇALHO DO CARD */}

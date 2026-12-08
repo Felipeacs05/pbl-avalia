@@ -12,7 +12,7 @@ interface HeaderBackButtonProps {
 
 export function HeaderBackButton({
   onBack,
-  ariaLabel = "Go back",
+  ariaLabel = "Voltar",
   className = "",
 }: HeaderBackButtonProps) {
   return (
@@ -21,6 +21,7 @@ export function HeaderBackButton({
       type="button"
       className={`min-w-11 min-h-11 w-11 h-11 rounded-full flex items-center justify-center hover:bg-surface-high transition-colors active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${className}`}
       aria-label={ariaLabel}
+      title={ariaLabel}
     >
       <ArrowLeft size={20} className="text-on-surface" aria-hidden="true" />
     </button>
@@ -70,7 +71,8 @@ export function ProblemDetailsHeader({
             ? "lg:bg-primary-container lg:text-on-primary-container lg:hover:brightness-110"
             : ""
         }`}
-        aria-label="Share"
+        aria-label="Compartilhar"
+        title="Compartilhar"
       >
         <Share2
           size={18}

@@ -12,9 +12,6 @@ import { useDisciplines } from "../../../hooks/useDiscipline";
 import { useLeaveRoom } from "../../../hooks/useLeaveRoom";
 import { useStudentRoomAccess } from "../../../hooks/useStudentRoomAccess";
 
-// Cores de acento lateral dos cards de problema (elevação escura M3)
-const PROBLEM_ACCENTS = ["border-l-primary", "border-l-accent"];
-
 export default function StudentRoomDetailsPage() {
   const params = useParams();
   const router = useRouter();
@@ -99,12 +96,12 @@ export default function StudentRoomDetailsPage() {
             </h2>
 
             {problems.length === 0 && <p className="text-sm text-on-surface-variant">{emptyMessage}</p>}
-            {problems.map((problem, index) => (
+            {problems.map((problem) => (
               <button
                 key={problem.id}
                 type="button"
                 onClick={() => handleOpenProblem(problem.id)}
-                className={`w-full text-left bg-surface border border-outline border-l-4 ${PROBLEM_ACCENTS[index % PROBLEM_ACCENTS.length]} text-on-surface rounded-3xl p-5 shadow-sm transition-all hover:bg-surface-high hover:border-outline-strong active:scale-[0.98] cursor-pointer group`}
+                className={`w-full text-left bg-surface border border-outline text-on-surface rounded-3xl p-5 shadow-sm transition-all hover:bg-surface-high hover:border-outline-strong active:scale-[0.98] cursor-pointer group`}
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0 flex-1 space-y-1.5">
@@ -170,12 +167,12 @@ export default function StudentRoomDetailsPage() {
           </h2>
 
           {problems.length === 0 && <p className="text-sm text-on-surface-variant">{emptyMessage}</p>}
-          {problems.map((problem, index) => (
+          {problems.map((problem) => (
             <button
               key={problem.id}
               type="button"
               onClick={() => handleOpenProblem(problem.id)}
-              className={`w-full text-left bg-surface border border-outline border-l-4 ${PROBLEM_ACCENTS[index % PROBLEM_ACCENTS.length]} text-on-surface rounded-3xl lg:rounded-[20px] p-5 lg:px-6 lg:py-5 shadow-sm transition-all hover:bg-surface-high hover:border-outline-strong active:scale-[0.99] cursor-pointer group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`}
+              className={`w-full text-left bg-surface border border-outline text-on-surface rounded-3xl lg:rounded-[20px] p-5 lg:px-6 lg:py-5 shadow-sm transition-all hover:bg-surface-high hover:border-outline-strong active:scale-[0.99] cursor-pointer group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`}
             >
               <div className="flex items-start lg:items-center justify-between gap-4">
                 <div className="min-w-0 flex-1 space-y-1.5">

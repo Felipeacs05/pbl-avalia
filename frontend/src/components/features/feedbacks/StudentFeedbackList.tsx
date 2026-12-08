@@ -79,7 +79,7 @@ export function StudentFeedbackList({
           <li
             key={`${safeProblemTitle}-${item.createdAt}-${index}`}
             role="listitem"
-            className="rounded-2xl bg-surface-high border border-outline border-l-4 border-l-primary p-4 text-on-surface shadow-sm"
+            className="rounded-2xl bg-surface-high border border-outline p-4 text-on-surface shadow-sm"
           >
             <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-outline">
               <div className="flex items-center gap-2">

@@ -39,8 +39,8 @@ export function EvaluationReviewView({
 
   const room = roomId ? rooms.find((r) => r.id === roomId) : null;
   const roomCodeTag = room
-    ? `${room.code} - ${room.semester ?? "2026.2"}`
-    : "TEC498 - 2026.2";
+    ? `Código ${room.code}`
+    : "...";
 
   return (
     <div className="w-full min-h-screen bg-bg text-on-surface flex flex-col font-sans">

@@ -59,8 +59,8 @@ export function StudentPerformanceTableView({
 
   const room = roomId ? rooms.find((r) => r.id === roomId) : null;
   const roomCodeTag = room
-    ? `${room.code} - ${room.semester ?? "2026.2"}`
-    : "TEC499 - 2026.2";
+    ? `Código ${room.code}`
+    : "...";
 
   const handleShare = () => {
     if (typeof window !== "undefined") {

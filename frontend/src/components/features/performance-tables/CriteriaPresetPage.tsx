@@ -16,7 +16,7 @@ import { PresetToggleCard } from "./PresetToggleCard";
 import { CriterionFormModal } from "./CriterionFormModal";
 
 interface CriteriaPresetPageProps {
-  roomId: string;                    // usado no selo do cabeçalho (ex.: "TEC499 - 2026.2")
+  roomId: string;                    // usado no selo do cabeçalho (ex.: "Código TEC499")
   presetId?: string;                 // de quem é o pré-set; sem ele, usa o da sala
   onBack?: () => void;
   onSaved?: () => void;              // chamado depois de salvar com sucesso (ex.: ir para o problema)
@@ -64,9 +64,9 @@ export function CriteriaPresetPage({
     if (ok) onSaved?.();
   };
 
-  // Mesmo selo de sala das outras telas (ex.: "TEC499 - 2026.2")
+  // Mesmo selo de sala das outras telas (ex.: "Código TEC499")
   const room = rooms.find((r) => r.id === roomId);
-  const roomCodeTag = room ? `${room.code} - ${room.semester ?? "2026.2"}` : "TEC499 - 2026.2";
+  const roomCodeTag = room ? `Código ${room.code}` : "...";
 
   // Soma dos pesos (%): só informativa, quem recusa total diferente de 100% é o back-end (422), como na US08
   // Auto Avaliação e Avaliação em pares são toggles: ficam fora da lista de critérios e da soma

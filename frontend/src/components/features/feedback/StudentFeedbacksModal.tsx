@@ -64,11 +64,7 @@ export function StudentFeedbacksModal({
               <article
                 key={item.id}
                 data-testid={`feedback-item-${item.id}`}
-                className={`rounded-2xl p-4 border transition-all ${
-                  isClass
-                    ? "bg-surface-high border-outline"
-                    : "bg-surface-high border-l-4 border-outline border-l-primary"
-                }`}
+                className="rounded-2xl p-4 border transition-all bg-surface-high border-outline"
               >
                 <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-outline">
                   <span
