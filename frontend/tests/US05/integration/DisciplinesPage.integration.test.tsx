@@ -202,7 +202,7 @@ describe("[US05] Integração da página de disciplinas (CRUD de problemas)", ()
         await fillAndCreate(user, "Problema Invasor", "Tentativa de IDOR");
 
         expect(await screen.findByRole("alert")).toHaveTextContent(CREATE_FAILURE_MESSAGE);
-        expect(screen.getByRole("dialog", { name: "Criar Problema" })).toBeInTheDocument();
+        expect(screen.getByRole("dialog", { name: "Criar problema" })).toBeInTheDocument();
         expect(push).not.toHaveBeenCalled();
         // A tentativa chegou ao backend, que recusou sem gravar
         expect(requestsWithMethod("POST")).toHaveLength(1);

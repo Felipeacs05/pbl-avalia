@@ -43,10 +43,10 @@ function renderModal(props: Partial<ComponentProps<typeof CreateProblemModal>> =
 }
 
 describe("[US05] CreateProblemModal", () => {
-    it("Deve abrir como diálogo \"Criar Problema\" com título e descrição vazios", () => {
+    it("Deve abrir como diálogo \"Criar problema\" com título e descrição vazios", () => {
         const { titleInput, descriptionInput } = renderModal();
 
-        expect(screen.getByRole("dialog", { name: "Criar Problema" })).toBeInTheDocument();
+        expect(screen.getByRole("dialog", { name: "Criar problema" })).toBeInTheDocument();
         expect(titleInput).toHaveValue("");
         expect(descriptionInput).toHaveValue("");
         // O pré-set só é oferecido na edição
@@ -181,11 +181,11 @@ describe("[US05] CreateProblemModal", () => {
 
     // --- EDIÇÃO ---
 
-    it("Deve abrir preenchido como \"Editar Problema\", com o botão Salvar e acesso ao pré-set", async () => {
+    it("Deve abrir preenchido como \"Editar problema\", com o botão Salvar e acesso ao pré-set", async () => {
         const onEditPreset = vi.fn();
         const { user, titleInput, descriptionInput } = renderModal({ problem: makeProblem(), onEditPreset });
 
-        expect(screen.getByRole("dialog", { name: "Editar Problema" })).toBeInTheDocument();
+        expect(screen.getByRole("dialog", { name: "Editar problema" })).toBeInTheDocument();
         expect(titleInput).toHaveValue(makeProblem().title);
         expect(descriptionInput).toHaveValue(makeProblem().description);
 
