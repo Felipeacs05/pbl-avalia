@@ -316,11 +316,11 @@ export default function ProblemDetailsPage() {
                 <div
                   className={`lg:col-span-full lg:row-start-1 lg:rounded-3xl lg:border-0 lg:px-8 lg:py-7 lg:min-h-[148px] lg:flex lg:flex-col lg:justify-end ${bannerLgBgClass}`}
                 >
-                  <h1 className="text-xl lg:text-[32px] font-bold text-on-surface lg:text-on-primary leading-tight lg:leading-[1.15] mb-2 lg:mb-1.5">
+                  <h1 className="text-xl lg:text-[32px] font-bold text-on-surface lg:text-on-room leading-tight lg:leading-[1.15] mb-2 lg:mb-1.5">
                     {problem.title}
                   </h1>
                   <div className="w-full h-px bg-outline mb-3 lg:hidden" />
-                  <p className="text-sm lg:text-[15px] text-on-surface-variant lg:text-on-primary-subtle leading-relaxed mb-5 lg:mb-0">
+                  <p className="text-sm lg:text-[15px] text-on-surface-variant lg:text-on-room-subtle leading-relaxed mb-5 lg:mb-0">
                     {problem.description}
                   </p>
                 </div>

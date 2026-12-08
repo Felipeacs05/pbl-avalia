@@ -58,7 +58,7 @@ export function ClassReportTable({ report, isLoading, error }: ClassReportTableP
       ) : (
         <div className="w-full overflow-x-auto rounded-2xl border border-outline bg-surface shadow-sm">
           <table aria-label="Alunos ativos" className="min-w-full divide-y divide-outline">
-            <thead className="bg-primary">
+            <thead className="bg-surface-high">
               <tr>
                 <th scope="col" className={TH}>Aluno</th>
                 {report.problems.map((problem) => (

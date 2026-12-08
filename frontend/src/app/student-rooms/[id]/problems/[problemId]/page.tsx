@@ -14,9 +14,9 @@ import { useStudentRoomAccess } from "../../../../../hooks/useStudentRoomAccess"
 
 // Cores alternadas dos cards de sessão
 const SESSION_GRADIENTS = [
-  "from-primary to-primary-container",
-  "from-primary to-primary-container",
-  "from-primary to-primary-container",
+  "from-brand to-primary-container",
+  "from-brand to-primary-container",
+  "from-brand to-primary-container",
 ];
 
 export default function StudentProblemSessionsPage() {

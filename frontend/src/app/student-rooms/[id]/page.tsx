@@ -144,11 +144,11 @@ export default function StudentRoomDetailsPage() {
           <div
             className={`bg-surface rounded-3xl shadow-sm border border-outline p-6 w-full lg:col-span-full lg:row-start-1 lg:border-0 lg:px-8 lg:py-7 lg:min-h-[148px] lg:flex lg:flex-col lg:justify-end ${bannerLgBgClass}`}
           >
-            <h1 className="text-2xl lg:text-[32px] font-bold text-on-surface lg:text-on-primary leading-tight lg:leading-[1.15] mb-2 lg:mb-1.5">
+            <h1 className="text-2xl lg:text-[32px] font-bold text-on-surface lg:text-on-room leading-tight lg:leading-[1.15] mb-2 lg:mb-1.5">
               {room?.name ?? "Sala"}
             </h1>
             <div className="w-full h-px bg-outline/60 mb-3 lg:hidden" />
-            <p className="text-sm lg:text-[15px] text-on-surface-variant lg:text-on-primary-subtle leading-relaxed">
+            <p className="text-sm lg:text-[15px] text-on-surface-variant lg:text-on-room-subtle leading-relaxed">
               {disciplines.map((d) => d.name).join(" · ") || "Disciplinas da sala"}
             </p>
           </div>

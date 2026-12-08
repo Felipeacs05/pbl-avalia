@@ -25,7 +25,7 @@ export function StudentRoomCard({ room, index, onEnter }: StudentRoomCardProps) 
       className="rounded-3xl lg:rounded-[20px] border border-outline overflow-hidden shadow-sm hover:border-outline-strong cursor-pointer transition-all active:scale-[0.99]"
     >
       <div className="bg-surface text-on-surface h-full flex flex-col justify-between">
-        <div className={`${headerHue} text-on-primary p-5 pb-7 lg:px-6 lg:py-5 relative min-h-[104px] lg:min-h-[96px] lg:flex lg:flex-col lg:justify-end`}>
+        <div className={`${headerHue} text-on-room p-5 pb-7 lg:px-6 lg:py-5 relative min-h-[104px] lg:min-h-[96px] lg:flex lg:flex-col lg:justify-end`}>
           <h2 className="text-xl font-bold leading-snug tracking-tight pr-14 line-clamp-2">
             {room.name}
           </h2>

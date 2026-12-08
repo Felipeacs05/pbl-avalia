@@ -58,7 +58,7 @@ export function ProfilePhotoUpload({ name, photoUrl, isUploading = false, onChan
           // eslint-disable-next-line @next/next/no-img-element
           <img src={shownUrl} alt="Foto de perfil" className="w-full h-full object-cover" />
         ) : (
-          <span className="text-3xl lg:text-[32px] font-bold text-white lg:text-on-primary">{getInitials(name)}</span>
+          <span className="text-3xl lg:text-[32px] font-bold text-on-primary">{getInitials(name)}</span>
         )}
         {isUploading && (
           <div

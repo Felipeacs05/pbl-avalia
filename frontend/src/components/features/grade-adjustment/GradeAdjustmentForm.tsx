@@ -74,7 +74,7 @@ export function GradeAdjustmentForm({
       data-testid="grade-adjustment-form"
     >
       {/* Card superior do aluno no padrão visual azul/índigo do Avalia */}
-      <div className="w-full rounded-[2rem] bg-gradient-to-r from-primary to-primary-container border-[3px] border-outline-strong p-3 sm:p-4 text-white shadow-md flex flex-col gap-3">
+      <div className="w-full rounded-[2rem] bg-gradient-to-r from-brand to-primary-container border-[3px] border-outline-strong p-3 sm:p-4 text-white shadow-md flex flex-col gap-3">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <Avatar
@@ -87,7 +87,7 @@ export function GradeAdjustmentForm({
                 {assessment.studentName}
               </p>
               {assessment.comment && (
-                <p className="text-xs text-white/80 line-clamp-2 mt-0.5">
+                <p className="text-xs text-white/90 line-clamp-2 mt-0.5">
                   {assessment.comment}
                 </p>
               )}

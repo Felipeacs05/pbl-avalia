@@ -24,7 +24,7 @@ export function RoomCard({ room, onEnter, onEdit, onShare, onCopyLink, onDelete 
       role="listitem"
       className="bg-surface text-on-surface rounded-3xl lg:rounded-[20px] border border-outline overflow-hidden shadow-sm hover:border-outline-strong transition-all active:scale-[0.99] cursor-pointer list-none flex flex-col justify-between"
     >
-      <div className={`${headerHue} text-on-primary p-5 lg:px-6 lg:py-5 min-h-[104px] lg:min-h-[96px] flex flex-col justify-between lg:justify-end`}>
+      <div className={`${headerHue} text-on-room p-5 lg:px-6 lg:py-5 min-h-[104px] lg:min-h-[96px] flex flex-col justify-between lg:justify-end`}>
         <h2 className="text-xl font-bold leading-snug tracking-tight line-clamp-2">
           {room.name}
         </h2>
