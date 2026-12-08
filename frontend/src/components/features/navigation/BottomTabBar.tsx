@@ -6,7 +6,8 @@ import { PrimaryButton } from "../../ui/PrimaryButton";
 import { AvaliaMark } from "../../ui/AvaliaLogo";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { authFetch } from "../../../services/authFetch";
+import { authFetch, getLoggedUserProfile } from "../../../services/authFetch";
+import { Avatar } from "../../ui/Avatar";
 import { IS_TEST, USE_REAL_API } from "../../../services/apiMode";
 import { getRoomHueBgClass } from "../../../utils/roomColor";
 import type { Room } from "../../../types/room";
@@ -32,6 +33,28 @@ export function BottomTabBar({
   const [sidebarRooms, setSidebarRooms] = useState<Room[]>([]);
   const [sidebarRole, setSidebarRole] = useState<"teacher" | "student">(
     isStudent ? "student" : "teacher"
+  );
+  const [footerUser, setFooterUser] = useState<{ name: string; photo?: string } | null>(null);
+
+  // Nome e foto do rodapé do menu, lidos depois de montar (o servidor não tem o localStorage)
+  useEffect(() => {
+    const name = getLoggedUserProfile()?.name;
+    if (!name) return;
+    let photo: string | undefined;
+    try {
+      photo = JSON.parse(localStorage.getItem("user") ?? "{}")?.profilePictureUrl || undefined;
+    } catch {}
+    setFooterUser({ name, photo });
+  }, []);
+
+  const desktopProfile = (
+    <span className="hidden lg:flex items-center gap-3 min-w-0">
+      <Avatar name={footerUser?.name} src={footerUser?.photo} sizeClassName="w-9 h-9" />
+      <span className="flex flex-col min-w-0 text-left leading-tight">
+        <span className="text-[15px] font-semibold text-on-surface truncate">{footerUser?.name ?? "Perfil"}</span>
+        <span className="text-xs font-medium text-on-surface-variant">Meu perfil</span>
+      </span>
+    </span>
   );
 
   useEffect(() => {
@@ -164,8 +187,8 @@ export function BottomTabBar({
 
         {sidebarRooms.length > 0 && (
           <div className="hidden lg:flex lg:flex-col lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:pr-0.5">
-            <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-on-surface-variant px-4 mb-2 shrink-0">
-              Suas Salas
+            <span className="text-xs font-semibold text-on-surface-variant px-4 mb-2 shrink-0">
+              Suas salas
             </span>
             <ul className="flex flex-col gap-1 list-none p-0 m-0">
               {sidebarRooms.map((room) => {
@@ -211,13 +234,8 @@ export function BottomTabBar({
             <div className="w-16 h-8 lg:hidden bg-primary-container rounded-full flex items-center justify-center mb-0.5">
               <User size={18} aria-hidden="true" />
             </div>
-            <span
-              aria-hidden="true"
-              className="hidden lg:flex w-9 h-9 rounded-full bg-primary text-on-primary items-center justify-center shrink-0"
-            >
-              <User size={18} aria-hidden="true" />
-            </span>
-            <span className="text-xs lg:text-[15px] font-bold">Perfil</span>
+            {desktopProfile}
+            <span className="text-xs font-bold lg:hidden">Perfil</span>
           </button>
         ) : (
           <button
@@ -226,13 +244,8 @@ export function BottomTabBar({
             className="min-h-11 lg:min-h-14 lg:h-14 lg:shrink-0 flex flex-col lg:flex-row items-center lg:justify-start justify-center lg:gap-3 lg:px-3.5 lg:py-0 lg:rounded-full text-on-surface-variant hover:text-on-surface lg:hover:bg-surface-high transition-colors cursor-pointer lg:mt-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <User size={20} className="mb-1 lg:hidden shrink-0" aria-hidden="true" />
-            <span
-              aria-hidden="true"
-              className="hidden lg:flex w-9 h-9 rounded-full bg-primary text-on-primary items-center justify-center shrink-0"
-            >
-              <User size={18} aria-hidden="true" />
-            </span>
-            <span className="text-xs lg:text-[15px] font-semibold lg:font-medium">Perfil</span>
+            {desktopProfile}
+            <span className="text-xs font-semibold lg:hidden">Perfil</span>
           </button>
         )}
       </div>

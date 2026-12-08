@@ -7,6 +7,7 @@ import { StudentRoomCard } from "../../components/features/rooms-student/Student
 import { useRouter, useSearchParams } from "next/navigation";
 import { EnterRoomModal } from "../../components/features/rooms-student/EnterRoomModal";
 import { Toast } from "../../components/ui/Toast";
+import { EmptyIllustration } from "../../components/ui/EmptyIllustration";
 import { attemptEnterRoom } from "../../mocks/roomCode.mock";
 import { IS_TEST, USE_REAL_API } from "../../services/apiMode";
 import { authFetch, getLoggedUserProfile } from "../../services/authFetch";
@@ -99,14 +100,25 @@ function StudentContent() {
   return (
     <main className="w-full min-h-screen bg-bg text-on-surface font-sans relative flex flex-col lg:pl-[264px]">
       <div className="flex-1 px-5 sm:px-8 pt-10 pb-36 lg:px-10 lg:py-8 overflow-y-auto w-full max-w-6xl lg:max-w-[1200px] mx-auto">
-        <h1 className="text-2xl sm:text-3xl lg:text-[32px] lg:leading-[48px] font-bold text-center lg:text-left text-on-surface mb-8 lg:mb-7 tracking-tight lg:pr-52">
+        <h1 className="text-2xl sm:text-3xl lg:text-[32px] lg:leading-[48px] font-bold text-center lg:text-left text-on-surface mb-2 tracking-tight lg:pr-52">
           Avalia - Suas Salas
         </h1>
+        <p className="text-sm lg:text-[15px] text-on-surface-variant text-center lg:text-left mb-8 lg:mb-7 lg:pr-52">
+          Entre com o código que o seu tutor passou.
+        </p>
 
         {isLoading ? (
           <p className="mt-10 text-center text-sm text-on-surface-variant animate-pulse">
             Carregando salas...
           </p>
+        ) : rooms.length === 0 ? (
+          <section className="mt-6 flex flex-col items-center text-center gap-3 rounded-3xl border border-outline bg-surface px-6 py-10">
+            <EmptyIllustration variant="rooms" />
+            <h2 className="text-lg font-bold text-on-surface">Você ainda não entrou em nenhuma sala</h2>
+            <p className="text-sm text-on-surface-variant max-w-md leading-relaxed">
+              Peça o código da sala ao seu tutor e toque em “Entrar em sala”.
+            </p>
+          </section>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[repeat(auto-fill,minmax(320px,1fr))] gap-5 lg:gap-6">
             {rooms.map((room, index) => (

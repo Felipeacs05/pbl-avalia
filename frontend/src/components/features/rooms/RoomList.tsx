@@ -10,10 +10,11 @@ interface RoomListProps {
     onEdit?: (room: Room) => void;
     onShare?: (room: Room) => void;
     onCopyLink?: (room: Room) => void;
+    onCopyCode?: (room: Room) => void;
     onDelete?: (room: Room) => void; 
 }
 
-export function RoomList({ rooms, onEnter, onEdit, onShare, onCopyLink, onDelete }: RoomListProps) {
+export function RoomList({ rooms, onEnter, onEdit, onShare, onCopyLink, onCopyCode, onDelete }: RoomListProps) {
     const router = useRouter();
     const handleCopy = onCopyLink || onShare;
 
@@ -36,6 +37,7 @@ export function RoomList({ rooms, onEnter, onEdit, onShare, onCopyLink, onDelete
             onEdit={() => onEdit && onEdit(room)}
             onCopyLink={() => handleCopy && handleCopy(room)}
             onShare={() => handleCopy && handleCopy(room)}
+            onCopyCode={onCopyCode && (() => onCopyCode(room))}
             onDelete={() => onDelete && onDelete(room)}
         />
         ))}
