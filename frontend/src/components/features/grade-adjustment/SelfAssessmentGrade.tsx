@@ -40,28 +40,28 @@ export function SelfAssessmentGrade({
       data-testid="self-assessment-grade"
     >
       <div className="flex flex-col items-start gap-1 min-w-0">
-        <p className="text-sm sm:text-base font-bold text-on-surface uppercase tracking-tight">
-          SUA NOTA DA SESSÃO
+        <p className="text-sm sm:text-base font-bold text-on-surface">
+          Sua nota nesta sessão
         </p>
 
         {!hasPublishedGrade ? (
           <span className="inline-flex items-center gap-1.5 text-xs font-medium text-on-surface-variant">
             <Clock size={13} className="text-on-surface-variant shrink-0" aria-hidden="true" />
-            <span>Nota pendente de publicação</span>
+            <span>Aguardando publicação do tutor</span>
           </span>
         ) : isModified ? (
           <span
             role="img"
-            aria-label="Nota Modificada pelo Tutor"
+            aria-label="Nota modificada pelo tutor"
             title={
               justification
-                ? `Nota Modificada pelo Tutor — Justificativa: ${justification}`
-                : "Nota Modificada pelo Tutor"
+                ? `Nota modificada pelo tutor — Justificativa: ${justification}`
+                : "Nota modificada pelo tutor"
             }
             className="inline-flex items-center gap-1.5 rounded-full bg-warning-container border border-warning/40 px-3 py-0.5 text-xs font-semibold text-on-warning-container"
           >
             <AlertCircle size={14} className="text-on-warning-container shrink-0" aria-hidden="true" />
-            <span>Nota Modificada pelo Tutor</span>
+            <span>Nota modificada pelo tutor</span>
           </span>
         ) : (
           <span className="text-xs font-medium text-success font-semibold">

@@ -164,19 +164,17 @@ export default function StudentSessionDashboardPage() {
       {/* ===== MOBILE LAYOUT (< md — proporção 9:16) ===== */}
       <div className="flex-1 flex flex-col md:hidden px-5 pt-5 pb-10 space-y-5">
         <div>
-          <h1 className="text-2xl font-bold text-on-surface leading-snug underline decoration-gray-200 underline-offset-4">
-            {problemTitle}
-          </h1>
-          <div className="flex items-center gap-2 mt-1">
-            <p className="text-lg font-bold text-on-surface">
+          <div className="flex items-center gap-2">
+            <h1 className="text-2xl font-bold text-on-surface leading-snug">
               {sessionHeading}
-            </p>
+            </h1>
             {sessionSummary?.isClosed && (
               <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-surface-high text-on-surface">
                 Encerrada
               </span>
             )}
           </div>
+          <p className="mt-1 text-sm text-on-surface-variant">{problemTitle}</p>
         </div>
 
         <SelfAssessmentGrade
@@ -237,20 +235,18 @@ export default function StudentSessionDashboardPage() {
         {/* Coluna Esquerda: Resumo da Sessão + Nota + Ações */}
         <div className="w-1/2 flex flex-col gap-5">
           <div className="bg-surface rounded-2xl shadow-sm border border-outline p-6 w-full">
-            <h1 className="text-2xl font-bold text-on-surface leading-tight mb-2">
-              {problemTitle}
-            </h1>
-            <div className="w-full h-px bg-surface-high mb-3" />
-            <div className="flex items-center justify-between">
-              <p className="text-sm font-semibold text-accent">
+            <div className="flex items-center justify-between gap-3 mb-2">
+              <h1 className="text-2xl font-bold text-on-surface leading-tight">
                 {sessionHeading}
-              </p>
+              </h1>
               {sessionSummary?.isClosed && (
                 <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-surface-high text-on-surface">
                   Encerrada
                 </span>
               )}
             </div>
+            <div className="w-full h-px bg-surface-high mb-3" />
+            <p className="text-sm text-on-surface-variant">{problemTitle}</p>
           </div>
 
           <SelfAssessmentGrade
@@ -306,7 +302,7 @@ export default function StudentSessionDashboardPage() {
         </div>
       </div>
 
-      {/* Modal escuro "Meus Feedbacks" */}
+      {/* Modal "Meu feedback" */}
       {isFeedbacksModalOpen && (
         <StudentFeedbacksModal
           feedbacks={feedbacks}

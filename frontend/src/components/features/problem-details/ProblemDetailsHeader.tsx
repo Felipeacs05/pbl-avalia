@@ -51,15 +51,17 @@ export function ProblemDetailsHeader({
     >
       <HeaderBackButton onBack={onBack} />
 
-      <span
-        className={`text-xs sm:text-sm font-semibold text-on-primary-container bg-primary-container px-4 py-1.5 rounded-xl select-none ${
-          desktopShell
-            ? "lg:rounded-lg lg:px-2.5 lg:py-[5px] lg:text-[13px] lg:font-bold lg:tracking-[0.04em]"
-            : ""
-        }`}
-      >
-        {disciplineTag}
-      </span>
+      {disciplineTag && (
+        <span
+          className={`text-xs sm:text-sm font-semibold text-on-primary-container bg-primary-container px-4 py-1.5 rounded-xl select-none ${
+            desktopShell
+              ? "lg:rounded-lg lg:px-2.5 lg:py-[5px] lg:text-[13px] lg:font-bold lg:tracking-[0.04em]"
+              : ""
+          }`}
+        >
+          {disciplineTag}
+        </span>
+      )}
 
       {desktopShell && <div className="hidden lg:block lg:flex-1" aria-hidden="true" />}
 

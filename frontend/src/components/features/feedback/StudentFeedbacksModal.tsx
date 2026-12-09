@@ -33,10 +33,10 @@ export function StudentFeedbacksModal({
         <div className="bg-surface-high border border-outline rounded-2xl p-4 mb-4 flex items-center justify-between">
           <div>
             <h2 id="student-feedbacks-title" className="text-lg font-bold text-on-surface">
-              Meus Feedbacks
+              Meu feedback
             </h2>
             <p className="text-xs text-on-surface-variant">
-              Mensagens recebidas do tutor
+              Mensagens do tutor para você e para a turma
             </p>
           </div>
           <button
@@ -89,7 +89,7 @@ export function StudentFeedbacksModal({
                 {hasGradeAdjustment && (
                   <div
                     className="mt-3 pt-2 text-center text-sm font-bold tracking-wide"
-                    aria-label="Nota Modificada pelo Tutor"
+                    aria-label="Nota modificada pelo tutor"
                   >
                     <span
                       className={
@@ -113,8 +113,11 @@ export function StudentFeedbacksModal({
           })}
 
           {feedbacks.length === 0 && (
-            <div className="text-center py-10 text-sm text-on-surface-variant">
-              Nenhum feedback registrado até o momento.
+            <div className="text-center py-10 px-4">
+              <p className="text-base font-semibold text-on-surface">Nenhum feedback ainda</p>
+              <p className="mt-1 text-sm text-on-surface-variant">
+                Quando o tutor enviar um feedback para você, ele aparece aqui.
+              </p>
             </div>
           )}
         </div>
