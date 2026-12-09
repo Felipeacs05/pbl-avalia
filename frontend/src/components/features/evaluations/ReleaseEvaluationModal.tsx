@@ -68,7 +68,7 @@ export function ReleaseEvaluationModal({
               Liberar avaliações
             </h2>
             <p className="text-sm text-on-surface-variant mt-1 leading-snug">
-              Selecione a avaliação para ser liberada para os alunos.
+              Escolha o que fica disponível para os alunos neste problema.
             </p>
           </div>
 
@@ -89,7 +89,7 @@ export function ReleaseEvaluationModal({
           <EvaluationToggleCard
             id="evaluation-option-self"
             title="Autoavaliação"
-            description="Aluno lança nota nos mesmos critérios da Tabela de Desempenho"
+            description="O aluno lança nota nos mesmos critérios da tabela de desempenho."
             isChecked={isSelected("self_evaluation")}
             onToggle={() => onToggleType("self_evaluation")}
             disabled={isSubmitting}
@@ -119,7 +119,7 @@ export function ReleaseEvaluationModal({
             type="button"
             onClick={onConfirm}
             disabled={isSubmitting}
-            className="w-full min-h-11 bg-primary hover:bg-primary-hover-hover active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed text-on-primary py-3.5 rounded-2xl font-semibold text-base shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent"
+            className="w-full min-h-11 bg-primary hover:bg-primary-hover active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed text-on-primary py-3.5 rounded-2xl font-semibold text-base shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent"
           >
             {isSubmitting ? (
               <>

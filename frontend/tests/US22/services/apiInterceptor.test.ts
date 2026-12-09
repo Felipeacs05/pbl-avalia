@@ -108,7 +108,7 @@ describe("[US22] api (axios) — interceptor de usuário pendente de verificaç�
     await caughtError(api.post("/rooms", { name: "Sala A" }));
 
     expect(localStorage.getItem("token")).toBeNull();
-    expect(window.location.href).toBe("/");
+    expect(window.location.href).toBe("/login");
   });
 
   it("Não deve redirecionar quando a resposta é de sucesso", async () => {

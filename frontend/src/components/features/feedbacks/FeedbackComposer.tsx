@@ -74,7 +74,7 @@ export function FeedbackComposer({
       <div
         role="tablist"
         aria-label="Modo de envio"
-        className="grid grid-cols-2 gap-2 bg-primary p-1.5 rounded-xl"
+        className="grid grid-cols-2 gap-2 bg-surface-high border border-outline p-1.5 rounded-xl"
       >
         <button
           type="button"

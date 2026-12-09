@@ -22,7 +22,7 @@ export function useChangePassword() {
     setTimeout(() => {
       localStorage.removeItem("token");
       localStorage.removeItem("user");
-      router.push("/");
+      router.push("/login");
     }, delay);
   }
 

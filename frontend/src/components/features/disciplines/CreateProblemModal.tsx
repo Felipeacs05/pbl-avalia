@@ -1,6 +1,6 @@
 // src/components/features/disciplines/CreateProblemModal.tsx
 
-// Modal "Criar Problema" (e "Editar Problema", quando recebe `problem`)
+// Modal "Criar problema" (e "Editar problema", quando recebe `problem`)
 // Não chama a API sozinho: avisa a página pelo onSubmit, e a página cria/salva e navega.
 // Na edição, também dá acesso ao Pré-set de Critérios do problema.
 "use client";
@@ -74,12 +74,12 @@ export function CreateProblemModal({ problem, onClose, onSubmit, onEditPreset }:
         </button>
 
         <h2 id="create-problem-title" className="text-xl font-bold mb-1 pr-10 text-on-surface">
-          {isEditing ? "Editar Problema" : "Criar Problema"}
+          {isEditing ? "Editar problema" : "Criar problema"}
         </h2>
         <p className="text-xs text-on-surface-variant mb-4">
           {isEditing
             ? "Altere o nome do problema ou o pré-set de critérios."
-            : "O problema nasce com o preset de critérios, que você ajusta na Tabela de Desempenho."}
+            : "O problema começa com os critérios padrão. Você ajusta depois em Critérios e pesos."}
         </p>
 
         {error && (
@@ -90,9 +90,14 @@ export function CreateProblemModal({ problem, onClose, onSubmit, onEditPreset }:
 
         <div className="space-y-4 mb-6">
           <div>
-            <label htmlFor="problem-title" className="block text-sm font-semibold mb-1 text-on-surface">
-              Título
-            </label>
+            <div className="flex items-center justify-between mb-1">
+              <label htmlFor="problem-title" className="block text-sm font-semibold text-on-surface">
+                Título
+              </label>
+              <span className="text-xs text-on-surface-variant tabular-nums" aria-hidden="true">
+                {title.length}/{TITLE_MAX_LENGTH}
+              </span>
+            </div>
             <input
               id="problem-title"
               type="text"

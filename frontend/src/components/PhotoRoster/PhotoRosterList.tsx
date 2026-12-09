@@ -65,6 +65,9 @@ export function PhotoRosterList({ roomId }: PhotoRosterListProps) {
         <h2 className="text-2xl sm:text-3xl lg:text-[32px] lg:leading-[1.15] font-bold text-on-surface tracking-tight">
           Carômetro
         </h2>
+        <p className="text-sm text-on-surface-variant mt-1">
+          Fotos e nomes de quem participa da sala, para ajudar a reconhecer a turma.
+        </p>
       </div>
 
       {/* 2. Conteúdo / Lista de Alunos */}
@@ -93,10 +96,10 @@ export function PhotoRosterList({ roomId }: PhotoRosterListProps) {
         <div className="w-full max-w-md text-center py-12 px-4 bg-surface/60 border border-outline rounded-3xl">
           <Users size={44} className="mx-auto text-on-surface-variant mb-3" />
           <p className="text-base font-semibold text-on-surface">
-            Nenhum aluno cadastrado
+            Nenhum aluno na sala ainda
           </p>
-          <p className="text-xs text-on-surface-variant mt-1">
-            Os alunos matriculados nesta sala aparecerão aqui.
+          <p className="text-sm text-on-surface-variant mt-1">
+            Os alunos aparecem aqui depois de entrar na sala com o código ou o link de convite.
           </p>
         </div>
       ) : (

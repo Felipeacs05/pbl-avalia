@@ -149,7 +149,7 @@ function EditGradeModalContent({
           </div>
 
           {/* Barra do aluno com input de nota editável à direita */}
-          <div className="w-full rounded-full bg-gradient-to-r from-primary to-primary-container border-[3px] border-outline-strong p-2 pr-3 text-white shadow-md flex items-center justify-between gap-3">
+          <div className="w-full rounded-full bg-gradient-to-r from-brand to-primary-container border-[3px] border-outline-strong p-2 pr-3 text-white shadow-md flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <Avatar
                 src={student.avatarUrl}

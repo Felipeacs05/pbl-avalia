@@ -33,9 +33,9 @@ interface AssignRoleModalProps {
 }
 
 const ROLE_DESCRIPTIONS: Record<SessionRole, string> = {
-  COORDINATOR: "Conduz os passos do PBL, incentiva a participação de todos e mantém o foco no problema.",
-  BOARD_SECRETARY: "Registra no quadro os termos desconhecidos, hipóteses levantadas e objetivos de aprendizagem.",
-  TABLE_SECRETARY: "Controla o tempo de cada etapa da discussão, auxilia o coordenador e organiza anotações.",
+  COORDINATOR: "Conduz os passos do PBL, incentiva a participação e mantém o foco no problema.",
+  BOARD_SECRETARY: "Registra no quadro termos, hipóteses e objetivos de aprendizagem.",
+  TABLE_SECRETARY: "Controla o tempo das etapas e organiza as anotações.",
 };
 
 export function AssignRoleModal({
@@ -104,17 +104,13 @@ export function AssignRoleModal({
           </div>
           <div>
             <h2 id="assign-role-title" className="text-xl font-bold text-on-surface leading-tight">
-              Papel na Sessão
+              Papel de {studentName}
             </h2>
             <p className="text-xs text-on-surface-variant font-medium">
-              Definir função para <strong className="text-on-surface">{studentName}</strong>
+              Cada sessão tem apenas um aluno em cada papel.
             </p>
           </div>
         </div>
-
-        <p className="text-xs text-on-surface-variant mb-4 mt-2">
-          Na metodologia PBL, cada sessão tutorial possui <strong>apenas um</strong> de cada papel. Veja os papéis disponíveis:
-        </p>
 
         {/* aluno ausente só pode ficar sem papel*/}
         {!canReceiveRole && (
@@ -127,7 +123,7 @@ export function AssignRoleModal({
           </div>
         )}
 
-        <div className="space-y-2.5 mb-4">
+        <div className="space-y-2.5 mb-4 mt-4">
           {SESSION_ROLES.map((role) => {
             const isSelected = selectedRole === role;
             const occupant = occupiedRoles[role];
@@ -190,16 +186,24 @@ export function AssignRoleModal({
             }`}
           >
             <UserCheck size={18} className="text-on-surface-variant shrink-0 ml-1" />
-            <span className="text-xs">Sem papel específico (Membro comum da equipe)</span>
+            <span className="flex flex-col">
+              <span className="text-sm font-bold text-on-surface">Sem papel específico</span>
+              <span className="text-xs font-normal text-on-surface-variant">Participa como membro do grupo.</span>
+            </span>
           </button>
         </div>
 
         {/* Nota extra pelo papel (US10): só aparece quando há papel escolhido */}
         {selectedRole && (
           <div className="mb-4 flex items-center justify-between gap-3">
-            <label htmlFor="assign-role-extra-grade" className="text-sm font-semibold text-on-surface">
-              Nota extra <span className="font-normal text-on-surface-variant">(0 a 10)</span>
-            </label>
+            <div>
+              <label htmlFor="assign-role-extra-grade" className="text-sm font-semibold text-on-surface">
+                Nota extra do papel
+              </label>
+              <p id="assign-role-extra-grade-hint" className="text-xs text-on-surface-variant">
+                De 0 a 10, somada à nota da sessão (máximo 10).
+              </p>
+            </div>
             <input
               id="assign-role-extra-grade"
               type="text"
@@ -211,6 +215,7 @@ export function AssignRoleModal({
                 setGradeError(null);
               }}
               aria-invalid={Boolean(gradeError)}
+              aria-describedby="assign-role-extra-grade-hint"
               className={`w-24 px-3 py-2 text-center rounded-xl border text-sm font-bold text-on-surface focus:outline-none focus:ring-2 ${
                 gradeError ? "border-red-400 focus:ring-red-300" : "border-outline-strong focus:ring-accent"
               }`}
@@ -249,7 +254,7 @@ export function AssignRoleModal({
             disabled={unchanged}
             className="flex-1 py-3 px-4 rounded-xl bg-primary hover:bg-primary-hover text-on-primary font-semibold text-sm shadow-sm transition-colors cursor-pointer text-center disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            Confirmar Papel
+            Confirmar papel
           </button>
         </div>
       </div>

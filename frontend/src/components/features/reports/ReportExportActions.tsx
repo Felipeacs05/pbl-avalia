@@ -11,6 +11,7 @@ export interface ReportExportActionsProps {
   error: string | null;
   variant?: "panel" | "modal";
   desktopSidebar?: boolean;
+  disabled?: boolean; // true: nada para exportar ainda (ex.: relatório final sem alunos)
 }
 
 export function ReportExportActions({
@@ -19,9 +20,10 @@ export function ReportExportActions({
   error,
   variant = "panel",
   desktopSidebar = false,
+  disabled = false,
 }: ReportExportActionsProps) {
   const handleSelectFormat = (format: ExportFormat) => {
-    if (isGenerating) return;
+    if (isGenerating || disabled) return;
     void onExport(format);
   };
 
@@ -60,7 +62,7 @@ export function ReportExportActions({
       >
         <button
           type="button"
-          disabled={isGenerating}
+          disabled={isGenerating || disabled}
           onClick={() => handleSelectFormat("PDF")}
           className={
             isModal
@@ -77,12 +79,12 @@ export function ReportExportActions({
             aria-hidden="true"
             className={`shrink-0 ${desktopSidebar ? "lg:hidden" : ""}`}
           />
-          <span>Exportar Relatório em PDF</span>
+          <span>Exportar em PDF</span>
         </button>
 
         <button
           type="button"
-          disabled={isGenerating}
+          disabled={isGenerating || disabled}
           onClick={() => handleSelectFormat("XLSX")}
           className={`w-full min-h-[46px] bg-surface-high hover:bg-primary-container text-on-surface hover:text-on-primary-container border border-outline-strong py-3 px-4 rounded-xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
             desktopSidebar
@@ -95,7 +97,7 @@ export function ReportExportActions({
             aria-hidden="true"
             className={`shrink-0 ${desktopSidebar ? "lg:hidden" : ""}`}
           />
-          <span>Exportar Planilha (Excel)</span>
+          <span>Exportar planilha (Excel)</span>
         </button>
       </div>
     </div>

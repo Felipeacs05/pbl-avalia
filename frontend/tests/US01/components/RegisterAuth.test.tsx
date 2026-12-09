@@ -96,12 +96,12 @@ describe("[US01] RegisterAuth", () => {
     expect(submitButton).toBeEnabled();
   });
 
-  it("Deve renderizar o link 'Faça login' apontando para a página raiz ('/')", () => {
+  it("Deve renderizar o link 'Faça login' apontando para '/login'", () => {
     const { loginLink } = renderRegisterAuth();
 
     // O usuário que já possui conta deve conseguir navegar de volta para o login
     expect(loginLink).toBeInTheDocument();
-    expect(loginLink).toHaveAttribute("href", "/");
+    expect(loginLink).toHaveAttribute("href", "/login");
   });
 
   it("Deve exibir o texto 'Imagem selecionada com sucesso' ao escolher arquivo de imagem válido", async () => {

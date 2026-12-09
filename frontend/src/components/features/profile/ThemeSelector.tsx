@@ -50,7 +50,7 @@ export function ThemeSelector() {
       <div className="mb-4 lg:mb-0">
         <h2 className="text-lg font-bold text-on-surface">Aparência</h2>
         <p className="text-xs text-on-surface-variant mt-0.5">
-          Escolha entre o tema escuro ou o tema claro clássico do Avalia.
+          Escolha entre o tema escuro e o tema claro.
         </p>
       </div>
 

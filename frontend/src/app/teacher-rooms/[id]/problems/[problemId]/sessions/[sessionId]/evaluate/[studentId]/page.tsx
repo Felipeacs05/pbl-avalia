@@ -4,6 +4,7 @@
 import React from "react";
 import { useParams, useRouter } from "next/navigation";
 import { StudentPerformanceTableView } from "@/components/features/performance-tables/StudentPerformanceTableView";
+import { BottomTabBar } from "@/components/features/navigation/BottomTabBar";
 
 export default function StudentPerformanceTablePage() {
   const params = useParams();
@@ -21,12 +22,15 @@ export default function StudentPerformanceTablePage() {
   };
 
   return (
-    <StudentPerformanceTableView
-      roomId={roomId}
-      problemId={problemId}
-      sessionId={sessionId}
-      studentId={studentId}
-      onBack={handleBack}
-    />
+    <div className="lg:pl-[264px]">
+      <BottomTabBar activeTab="teacher" desktopOnly />
+      <StudentPerformanceTableView
+        roomId={roomId}
+        problemId={problemId}
+        sessionId={sessionId}
+        studentId={studentId}
+        onBack={handleBack}
+      />
+    </div>
   );
 }

@@ -25,7 +25,7 @@ export function StudentRoomCard({ room, index, onEnter }: StudentRoomCardProps) 
       className="rounded-3xl lg:rounded-[20px] border border-outline overflow-hidden shadow-sm hover:border-outline-strong cursor-pointer transition-all active:scale-[0.99]"
     >
       <div className="bg-surface text-on-surface h-full flex flex-col justify-between">
-        <div className={`${headerHue} text-on-primary p-5 pb-7 lg:px-6 lg:py-5 relative min-h-[104px] lg:min-h-[96px] lg:flex lg:flex-col lg:justify-end`}>
+        <div className={`${headerHue} text-on-room p-5 pb-7 lg:px-6 lg:py-5 relative min-h-[104px] lg:min-h-[96px] lg:flex lg:flex-col lg:justify-end`}>
           <h2 className="text-xl font-bold leading-snug tracking-tight pr-14 line-clamp-2">
             {room.name}
           </h2>
@@ -41,11 +41,13 @@ export function StudentRoomCard({ room, index, onEnter }: StudentRoomCardProps) 
         </div>
 
         <div className="p-5 pt-4 lg:px-6 lg:py-4 flex flex-col gap-3 lg:gap-2.5">
-          <div>
-            <span className="inline-block bg-primary-container text-on-primary-container text-xs lg:text-[13px] font-semibold lg:font-bold px-3 py-1 lg:px-2.5 lg:py-[5px] rounded-xl lg:rounded-lg tracking-wide lg:tracking-[0.04em] select-none">
-              {room.code}
-            </span>
-          </div>
+          {room.code && (
+            <div>
+              <span className="inline-block bg-primary-container text-on-primary-container text-xs lg:text-[13px] font-semibold lg:font-bold px-3 py-1 lg:px-2.5 lg:py-[5px] rounded-xl lg:rounded-lg tracking-wide lg:tracking-[0.04em] select-none">
+                {room.code}
+              </span>
+            </div>
+          )}
 
           <div className="text-sm text-on-surface-variant leading-relaxed space-y-0.5 lg:space-y-1.5">
             {room.semester && <p>Semestre: {room.semester}</p>}

@@ -5,18 +5,20 @@ import React, { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { ProblemDetailsHeader } from "../../../../../components/features/problem-details/ProblemDetailsHeader";
 import { BottomTabBar } from "../../../../../components/features/navigation/BottomTabBar";
-import { BarChart3, UserCheck, Users } from "lucide-react";
+import { UserCheck, Users } from "lucide-react";
 import { StudentSelfEvaluationModal } from "../../../../../components/features/evaluations/StudentSelfEvaluationModal";
 import { StudentPeerEvaluationModal } from "../../../../../components/features/evaluations/StudentPeerEvaluationModal";
 import { Toast } from "../../../../../components/ui/Toast";
 import { useProblemDetails } from "../../../../../hooks/useProblemDetails";
 import { useStudentRoomAccess } from "../../../../../hooks/useStudentRoomAccess";
+import { useEvaluationManager } from "../../../../../hooks/useEvaluationManager";
+import { isEvaluationTypeReleased } from "../../../../../types/evaluation";
 
 // Cores alternadas dos cards de sessão
 const SESSION_GRADIENTS = [
-  "from-primary to-primary-container",
-  "from-primary to-primary-container",
-  "from-primary to-primary-container",
+  "from-brand to-primary-container",
+  "from-brand to-primary-container",
+  "from-brand to-primary-container",
 ];
 
 export default function StudentProblemSessionsPage() {
@@ -46,6 +48,19 @@ export default function StudentProblemSessionsPage() {
     statusLabel: session.statusLabel,
     gradient: SESSION_GRADIENTS[index % SESSION_GRADIENTS.length],
   }));
+
+  // Autoavaliação e avaliação por pares só abrem depois que o tutor libera (GET evaluation-status)
+  const { evaluationStatus, isLoading: isLoadingRelease } = useEvaluationManager(problemId);
+  const isSelfReleased = isEvaluationTypeReleased(evaluationStatus, "self_evaluation");
+  const isPeerReleased = isEvaluationTypeReleased(evaluationStatus, "peer_evaluation");
+  const releaseHint =
+    isLoadingRelease || (isSelfReleased && isPeerReleased)
+      ? null
+      : !isSelfReleased && !isPeerReleased
+        ? "Aguardando o tutor liberar as avaliações deste problema."
+        : !isSelfReleased
+          ? "Aguardando o tutor liberar a autoavaliação."
+          : "Aguardando o tutor liberar a avaliação por pares.";
 
   // Autoavaliação e avaliação por pares abrem como modal, sem trocar de tela
   const [activeModal, setActiveModal] = useState<"self" | "peer" | null>(null);
@@ -92,11 +107,13 @@ export default function StudentProblemSessionsPage() {
             <p className="text-sm text-on-surface-variant leading-relaxed mb-4">
               {problemSubtitle}
             </p>
+            <h2 className="text-sm font-semibold text-on-surface mb-2">Avaliações</h2>
             <div className="grid grid-cols-2 gap-2.5">
               <button
                 type="button"
                 onClick={() => setActiveModal("self")}
-                className="w-full min-h-11 bg-primary hover:bg-primary-hover active:scale-[0.98] text-on-primary py-2.5 px-3 rounded-xl font-semibold text-xs shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                disabled={!isSelfReleased}
+                className="w-full min-h-11 bg-primary hover:bg-primary-hover active:scale-[0.98] text-on-primary py-2.5 px-3 rounded-xl font-semibold text-xs shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100"
               >
                 <UserCheck size={16} />
                 <span>Autoavaliação</span>
@@ -104,18 +121,20 @@ export default function StudentProblemSessionsPage() {
               <button
                 type="button"
                 onClick={() => setActiveModal("peer")}
-                className="w-full min-h-11 bg-primary hover:bg-primary-hover active:scale-[0.98] text-on-primary py-2.5 px-3 rounded-xl font-semibold text-xs shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                disabled={!isPeerReleased}
+                className="w-full min-h-11 bg-primary hover:bg-primary-hover active:scale-[0.98] text-on-primary py-2.5 px-3 rounded-xl font-semibold text-xs shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100"
               >
                 <Users size={16} />
                 <span>Avaliação por pares</span>
               </button>
             </div>
+            {releaseHint && <p className="mt-3 text-xs text-on-surface-variant">{releaseHint}</p>}
           </div>
 
-          {/* Sessões realizadas */}
+          {/* Sessões */}
           <div className="space-y-4">
             <h2 className="text-lg font-bold text-on-surface tracking-tight">
-              Sessões realizadas
+              Sessões
             </h2>
 
             {sessions.length === 0 && !isLoading && (
@@ -137,9 +156,9 @@ export default function StudentProblemSessionsPage() {
                   <span className="text-sm text-white/85 font-medium leading-snug flex-1 mr-2">
                     {session.statusLabel}
                   </span>
-                  <div className="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center shrink-0 group-hover:bg-white/20 transition-colors">
-                    <BarChart3 size={18} className="text-white/75" aria-hidden="true" />
-                  </div>
+                  <span className="shrink-0 rounded-full bg-white/15 px-3 py-1.5 text-xs font-semibold text-white group-hover:bg-white/25 transition-colors">
+                    Ver sessão
+                  </span>
                 </div>
               </button>
             ))}
@@ -160,11 +179,13 @@ export default function StudentProblemSessionsPage() {
               {problemSubtitle}
             </p>
 
+            <h2 className="text-sm font-semibold text-on-surface mb-2">Avaliações</h2>
             <div className="grid grid-cols-2 gap-3">
               <button
                 type="button"
                 onClick={() => setActiveModal("self")}
-                className="w-full bg-primary hover:bg-primary-hover active:scale-[0.98] text-on-primary py-3 px-4 rounded-xl font-semibold text-xs sm:text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+                disabled={!isSelfReleased}
+                className="w-full bg-primary hover:bg-primary-hover active:scale-[0.98] text-on-primary py-3 px-4 rounded-xl font-semibold text-xs sm:text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100"
               >
                 <UserCheck size={17} />
                 <span>Autoavaliação</span>
@@ -173,19 +194,21 @@ export default function StudentProblemSessionsPage() {
               <button
                 type="button"
                 onClick={() => setActiveModal("peer")}
-                className="w-full bg-primary hover:bg-primary-hover active:scale-[0.98] text-on-primary py-3 px-4 rounded-xl font-semibold text-xs sm:text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+                disabled={!isPeerReleased}
+                className="w-full bg-primary hover:bg-primary-hover active:scale-[0.98] text-on-primary py-3 px-4 rounded-xl font-semibold text-xs sm:text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100"
               >
                 <Users size={17} />
                 <span>Avaliação por pares</span>
               </button>
             </div>
+            {releaseHint && <p className="mt-3 text-xs text-on-surface-variant">{releaseHint}</p>}
           </div>
         </div>
 
-        {/* Coluna Direita: Sessões realizadas */}
+        {/* Coluna Direita: Sessões */}
         <div className="w-1/2 min-w-0 space-y-4">
           <h2 className="text-lg font-bold text-on-surface tracking-tight">
-            Sessões realizadas
+            Sessões
           </h2>
 
           {sessions.length === 0 && !isLoading && (
@@ -207,9 +230,9 @@ export default function StudentProblemSessionsPage() {
                 <span className="text-sm text-white/85 font-medium leading-snug flex-1 mr-2">
                   {session.statusLabel}
                 </span>
-                <div className="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center shrink-0 group-hover:bg-white/20 transition-colors">
-                  <BarChart3 size={18} className="text-white/75" aria-hidden="true" />
-                </div>
+                <span className="shrink-0 rounded-full bg-white/15 px-3 py-1.5 text-xs font-semibold text-white group-hover:bg-white/25 transition-colors">
+                  Ver sessão
+                </span>
               </div>
             </button>
           ))}

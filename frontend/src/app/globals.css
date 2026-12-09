@@ -3,42 +3,51 @@
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
-  --avalia-bg: #1C1814;
-  --avalia-surface: #26211B;
-  --avalia-surface-high: #2E2821;
-  --avalia-surface-highest: #3A3229;
-  --avalia-primary: #864633;
-  --avalia-primary-hover: #9A543E;
-  --avalia-on-primary: #F6EDDD;
-  --avalia-on-primary-subtle: #F0DCCB;
-  --avalia-primary-container: #3A2F27;
-  --avalia-on-primary-container: #F0C9A8;
-  --avalia-on-surface: #E8DFD0;
-  --avalia-on-surface-variant: #B3A793;
-  --avalia-outline: #38312A;
-  --avalia-outline-strong: #7A6A58;
-  --avalia-accent: #E0A66B;
-  --avalia-on-accent: #2A1D10;
-  --avalia-error: #E58B7E;
-  --avalia-danger-outline: #9E5B52;
-  --avalia-error-container: #442622;
-  --avalia-on-error-container: #F6C8C1;
-  --avalia-success: #86B892;
-  --avalia-success-container: #233528;
-  --avalia-on-success-container: #CBE6D1;
-  --avalia-warning: #E0B46B;
-  --avalia-warning-container: #3D301C;
-  --avalia-on-warning-container: #F4DCB0;
+  /* Tema escuro azul (marinho + azul claro), alinhado à identidade do tema claro */
+  --avalia-bg: #0D1320;
+  --avalia-surface: #141C2B;
+  --avalia-surface-high: #101828;
+  --avalia-surface-highest: #22304A;
+  --avalia-primary: #6AA5FF;
+  --avalia-primary-hover: #8FBAFF;
+  --avalia-on-primary: #0B1220;
+  --avalia-on-primary-subtle: #1C2740;
+  --avalia-primary-container: #1C2740;
+  --avalia-on-primary-container: #EEF2F8;
+  --avalia-on-surface: #EEF2F8;
+  --avalia-on-surface-variant: #9AA6BA;
+  --avalia-outline: #22304A;
+  --avalia-outline-strong: #2A3650;
+  --avalia-accent: #8FBAFF;
+  --avalia-on-accent: #0B1220;
+  --avalia-error: #FF8F8F;
+  --avalia-danger-outline: #92575D;
+  --avalia-error-container: #342732;
+  --avalia-on-error-container: #FFCDCD;
+  --avalia-success: #6EE7A8;
+  --avalia-success-container: #0F3B2A;
+  --avalia-on-success-container: #6EE7A8;
+  --avalia-warning: #F5B55C;
+  --avalia-warning-container: #322D2A;
+  --avalia-on-warning-container: #FAD6A5;
 
-  /* 8 matizes determinísticos de salas (todos >= 5.4:1 com --avalia-on-primary) */
-  --avalia-room-0: #864633;
-  --avalia-room-1: #7A5A22;
-  --avalia-room-2: #55612E;
-  --avalia-room-3: #3F6650;
-  --avalia-room-4: #2F626A;
-  --avalia-room-5: #46598A;
-  --avalia-room-6: #6E4569;
-  --avalia-room-7: #8A4452;
+  /* Fundo do logo e de destaques com texto claro */
+  --avalia-brand: #2F5BD3;
+  --avalia-on-brand: #F4F7FD;
+
+  /* Texto por cima da cor da sala (cards, banners e iniciais do menu) */
+  --avalia-on-room: #FFFFFF;
+  --avalia-on-room-subtle: #E6ECF7;
+
+  /* 8 matizes determinísticos de salas (todos >= 5.5:1 com --avalia-on-room) */
+  --avalia-room-0: #B83E0B;
+  --avalia-room-1: #1C754F;
+  --avalia-room-2: #1A708A;
+  --avalia-room-3: #B7356A;
+  --avalia-room-4: #7748D8;
+  --avalia-room-5: #2F5BD3;
+  --avalia-room-6: #B83E0B;
+  --avalia-room-7: #B7356A;
 
   scrollbar-color: var(--avalia-outline-strong) var(--avalia-bg);
   accent-color: var(--avalia-accent);
@@ -73,6 +82,10 @@
   --avalia-warning: #B45309;
   --avalia-warning-container: #FEF3C7;
   --avalia-on-warning-container: #78350F;
+  --avalia-brand: #3B4C9B;
+  --avalia-on-brand: #FFFFFF;
+  --avalia-on-room: #FFFFFF;
+  --avalia-on-room-subtle: #F5F7FC;
 
   /* 8 matizes determinísticos clássicos (todos >= 4.5:1 com branco) */
   --avalia-room-0: #3F4A9A;
@@ -115,6 +128,10 @@
   --color-warning: var(--avalia-warning);
   --color-warning-container: var(--avalia-warning-container);
   --color-on-warning-container: var(--avalia-on-warning-container);
+  --color-brand: var(--avalia-brand);
+  --color-on-brand: var(--avalia-on-brand);
+  --color-on-room: var(--avalia-on-room);
+  --color-on-room-subtle: var(--avalia-on-room-subtle);
   --color-room-0: var(--avalia-room-0);
   --color-room-1: var(--avalia-room-1);
   --color-room-2: var(--avalia-room-2);
@@ -124,7 +141,7 @@
   --color-room-6: var(--avalia-room-6);
   --color-room-7: var(--avalia-room-7);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-mono: var(--font-jetbrains-mono);
 }
 
 body {
@@ -141,6 +158,6 @@ dialog:modal {
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background: rgb(16 12 9 / 0.72);
+  background: rgb(5 9 18 / 0.72);
   backdrop-filter: blur(4px);
 }

@@ -13,6 +13,7 @@ export interface ReportExportPanelProps {
   description?: string;
   className?: string;
   desktopSidebar?: boolean;
+  disabled?: boolean;
 }
 
 function getDefaultScopeHeading(scope: ReportScope): {
@@ -22,21 +23,18 @@ function getDefaultScopeHeading(scope: ReportScope): {
   switch (scope.type) {
     case "class":
       return {
-        title: "Exportar Relatório Final da Turma",
-        description:
-          "Baixe o consolidado de notas por problema e a média ponderada geral da disciplina em PDF ou Planilha.",
+        title: "Exportar relatório final da turma",
+        description: "Notas por problema e média ponderada da disciplina, em PDF ou planilha.",
       };
     case "problem":
       return {
-        title: "Exportar Relatório Parcial do Problema",
-        description:
-          "Baixe o desempenho compilado dos alunos neste problema em PDF ou Planilha.",
+        title: "Exportar relatório do problema",
+        description: "Desempenho dos alunos neste problema, em PDF ou planilha.",
       };
     case "session":
       return {
-        title: "Exportar Relatório da Sessão",
-        description:
-          "Baixe a lista de presença, funções e notas desta sessão em PDF ou Planilha.",
+        title: "Exportar relatório da sessão",
+        description: "Presença, papéis e notas desta sessão, em PDF ou planilha.",
       };
   }
 }
@@ -47,6 +45,7 @@ export function ReportExportPanel({
   description,
   className = "",
   desktopSidebar = false,
+  disabled = false,
 }: ReportExportPanelProps) {
   const { isGenerating, error, isSuccess, exportReport } =
     useReportExport(scope);
@@ -109,6 +108,7 @@ export function ReportExportPanel({
         error={error}
         variant="panel"
         desktopSidebar={desktopSidebar}
+        disabled={disabled}
       />
     </section>
   );

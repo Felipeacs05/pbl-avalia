@@ -93,13 +93,13 @@ export function FeedbackFormModal({
         </button>
 
         <h2 id="feedback-modal-title" className="text-xl font-bold mb-1 pr-10 text-on-surface">
-          Enviar Feedback
+          Enviar feedback
         </h2>
         <p className="text-xs text-on-surface-variant mb-5">
           Direcione orientações qualitativas para um aluno ou para toda a turma.
         </p>
 
-        {/* Seletor de Abas: Individual vs Toda a Turma */}
+        {/* Seletor de abas: Individual ou Toda a turma */}
         <div
           role="tablist"
           aria-label="Tipo de destinatário do feedback"
@@ -134,7 +134,7 @@ export function FeedbackFormModal({
             }`}
           >
             <Users size={15} />
-            <span>Toda a Turma</span>
+            <span>Toda a turma</span>
           </button>
         </div>
 
@@ -180,7 +180,7 @@ export function FeedbackFormModal({
               htmlFor="feedback-textarea"
               className="block text-xs font-semibold mb-1.5 text-on-surface"
             >
-              Mensagem de Feedback
+              Mensagem
             </label>
             <textarea
               id="feedback-textarea"
@@ -206,7 +206,7 @@ export function FeedbackFormModal({
             className="w-full min-h-11 bg-primary hover:bg-primary-hover-hover text-on-primary py-3 rounded-xl font-bold text-sm shadow-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
           >
             <Send size={16} />
-            <span>{isSubmitting ? "Enviando..." : "Enviar Feedback"}</span>
+            <span>{isSubmitting ? "Enviando..." : "Enviar feedback"}</span>
           </button>
         </form>
       </div>

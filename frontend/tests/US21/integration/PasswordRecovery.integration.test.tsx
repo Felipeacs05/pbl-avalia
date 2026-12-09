@@ -144,7 +144,7 @@ describe("[US21] Integração da recuperação de senha", () => {
     expect(postBodiesTo(RESET_ROUTE)).toEqual([{ token: issued.token, newPassword: NEW_PASSWORD }]);
     expect(storedUser().password).toBe(NEW_PASSWORD);
     // As sessões anteriores foram invalidadas no backend: o caminho é entrar de novo
-    expect(screen.getByRole("link", { name: /login/i })).toHaveAttribute("href", "/");
+    expect(screen.getByRole("link", { name: /login/i })).toHaveAttribute("href", "/login");
     // O token é de uso único: depois do sucesso não há o que reenviar
     expect(screen.queryByRole("button", { name: /redefinir senha/i })).not.toBeInTheDocument();
   });

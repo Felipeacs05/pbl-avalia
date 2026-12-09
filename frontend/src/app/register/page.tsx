@@ -11,9 +11,7 @@ export default function RegisterPage() {
         aria-hidden="true"
         className="hidden lg:flex items-center justify-center gap-5 bg-surface border-r border-outline p-12"
       >
-        <div className="w-[88px] h-[88px] rounded-[25px] bg-primary text-on-primary flex items-center justify-center shrink-0">
-          <AvaliaMark size={54} />
-        </div>
+        <AvaliaMark size={88} />
         <span className="text-[64px] font-bold leading-none tracking-[-0.02em] text-on-surface">
           Avalia
         </span>
@@ -21,9 +19,7 @@ export default function RegisterPage() {
 
       <div className="bg-surface p-8 rounded-2xl shadow-lg flex flex-col items-center w-full max-w-md lg:bg-transparent lg:shadow-none lg:rounded-none lg:max-w-[520px] lg:p-10 lg:m-auto lg:items-start">
         <div className="hidden lg:flex items-center gap-2.5 mb-5">
-          <div className="w-8 h-8 rounded-[9px] bg-primary text-on-primary flex items-center justify-center shrink-0">
-            <AvaliaMark size={20} />
-          </div>
+          <AvaliaMark size={32} />
           <span className="text-xl font-bold text-on-surface tracking-tight">Avalia</span>
         </div>
 

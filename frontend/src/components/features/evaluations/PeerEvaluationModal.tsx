@@ -139,7 +139,7 @@ export function PeerEvaluationModal({ isOpen, onClose, isEvaluationOpen, peers, 
               </div>
               <h3 className="text-base font-bold mb-1">Período de avaliação entre pares encerrado/inativo</h3>
               <p className="text-xs text-on-surface-variant leading-relaxed">
-                A avaliação entre pares deste problema não está disponível no momento. Se achar que isso é um erro, fale com seu tutor.
+                O tutor libera a avaliação entre pares quando for a hora. Se o prazo já passou e você acha que é um engano, fale com o seu tutor.
               </p>
             </div>
             <button

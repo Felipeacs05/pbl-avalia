@@ -104,7 +104,15 @@ export default function ProblemDetailsPage() {
         : problem.disciplineCode
       : "...";
 
+  // Sessão aberta: continua nela em vez de abrir outra
+  const openSession = problem?.sessions.find((s) => s.status === "in_progress");
+  const startLabel = isStartingSession ? "Iniciando..." : openSession ? "Continuar sessão" : "Iniciar sessão";
+
   const handleStartSession = async () => {
+    if (openSession) {
+      router.push(`/teacher-rooms/${roomId}/problems/${problemId}/sessions/${openSession.id}`);
+      return;
+    }
     const result = await startSession();
     if (result && result.sessionId) {
       router.push(
@@ -128,7 +136,7 @@ export default function ProblemDetailsPage() {
   const handleOpenProblemExport = () => {
     setExportModalState({
       scope: { type: "problem", roomId, problemId },
-      title: `Exportar Relatório — ${problem?.title ?? "Problema"}`,
+      title: `Exportar relatório — ${problem?.title ?? "Problema"}`,
       subtitle:
         "Extraia o consolidado parcial de notas e frequência de todas as sessões deste problema.",
     });
@@ -137,7 +145,7 @@ export default function ProblemDetailsPage() {
   const handleOpenSessionExport = (session: Session) => {
     setExportModalState({
       scope: { type: "session", roomId, sessionId: session.id },
-      title: `Exportar Sessão (${session.displayDate})`,
+      title: `Exportar sessão (${session.displayDate})`,
       subtitle:
         "Extraia a chamada, as funções desempenhadas e as avaliações desta sessão específica.",
     });
@@ -193,7 +201,7 @@ export default function ProblemDetailsPage() {
         onShare={() => {
           if (navigator.share) {
             navigator.share({
-              title: problem?.title ?? "Problem",
+              title: problem?.title ?? "Problema",
               url: window.location.href,
             });
           } else {
@@ -230,28 +238,30 @@ export default function ProblemDetailsPage() {
                 description={problem.description}
                 onStartSession={handleStartSession}
                 isStartingSession={isStartingSession}
+                startLabel={startLabel}
               />
 
               {/* Status Badge when an evaluation is released */}
               {evaluationStatus.isReleased && (
-                <div className="bg-primary-container border border-outline-strong/30 rounded-2xl p-4 flex items-center justify-between shadow-sm">
-                  <div className="flex items-center gap-3">
-                    <CheckCircle2 className="text-accent" size={20} />
-                    <div>
-                      <p className="text-xs text-on-surface-variant font-medium">
+                <div className="bg-success-container border border-success/40 rounded-2xl p-4 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <CheckCircle2 className="text-success shrink-0" size={20} aria-hidden="true" />
+                    <div className="min-w-0">
+                      <p className="text-xs font-medium text-on-success-container">
                         Status da Avaliação
                       </p>
-                      <p className="text-[11px] font-bold uppercase tracking-wide text-on-success-container">
+                      <p className="text-sm font-bold text-on-success-container">
                         Avaliações Abertas
                       </p>
-                      <p className="text-sm font-semibold text-accent">
+                      <p className="text-xs text-on-success-container">
                         {releasedLabel}
                       </p>
                     </div>
                   </div>
                   <button
+                    type="button"
                     onClick={openModal}
-                    className="text-xs font-semibold text-accent hover:text-accent underline cursor-pointer"
+                    className="min-h-11 px-3 shrink-0 rounded-full text-sm font-semibold text-accent hover:underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     Alterar
                   </button>
@@ -284,7 +294,7 @@ export default function ProblemDetailsPage() {
                   className="w-full min-h-11 py-3 px-3 rounded-2xl font-semibold text-xs sm:text-sm shadow-sm transition-all flex items-center justify-center gap-2 bg-surface-high border border-outline-strong text-on-surface hover:bg-primary-container hover:text-on-primary-container active:scale-[0.98] cursor-pointer"
                 >
                   <MessageSquarePlus size={16} aria-hidden="true" />
-                  <span>Enviar Feedback</span>
+                  <span>Enviar feedback</span>
                 </button>
                 <button
                   type="button"
@@ -293,7 +303,7 @@ export default function ProblemDetailsPage() {
                   className="w-full min-h-11 py-3 px-3 rounded-2xl font-semibold text-xs sm:text-sm shadow-sm transition-all flex items-center justify-center gap-2 bg-surface-high border border-outline-strong text-on-surface hover:bg-primary-container hover:text-on-primary-container active:scale-[0.98] cursor-pointer"
                 >
                   <BarChart3 size={16} aria-hidden="true" />
-                  <span>Extrair Relatório do Problema</span>
+                  <span>Exportar relatório do problema</span>
                 </button>
               </div>
               <button
@@ -303,7 +313,7 @@ export default function ProblemDetailsPage() {
                 className="w-full min-h-11 py-2.5 px-3 rounded-2xl font-semibold text-xs sm:text-sm shadow-sm transition-all flex items-center justify-center gap-2 bg-surface-high border border-outline-strong text-on-surface hover:bg-primary-container hover:text-on-primary-container active:scale-[0.98] cursor-pointer"
               >
                 <SlidersHorizontal size={16} aria-hidden="true" />
-                <span>Critérios e Pesos</span>
+                <span>Critérios e pesos</span>
               </button>
             </div>
           </div>
@@ -316,11 +326,11 @@ export default function ProblemDetailsPage() {
                 <div
                   className={`lg:col-span-full lg:row-start-1 lg:rounded-3xl lg:border-0 lg:px-8 lg:py-7 lg:min-h-[148px] lg:flex lg:flex-col lg:justify-end ${bannerLgBgClass}`}
                 >
-                  <h1 className="text-xl lg:text-[32px] font-bold text-on-surface lg:text-on-primary leading-tight lg:leading-[1.15] mb-2 lg:mb-1.5">
+                  <h1 className="text-xl lg:text-[32px] font-bold text-on-surface lg:text-on-room leading-tight lg:leading-[1.15] mb-2 lg:mb-1.5">
                     {problem.title}
                   </h1>
                   <div className="w-full h-px bg-outline mb-3 lg:hidden" />
-                  <p className="text-sm lg:text-[15px] text-on-surface-variant lg:text-on-primary-subtle leading-relaxed mb-5 lg:mb-0">
+                  <p className="text-sm lg:text-[15px] text-on-surface-variant lg:text-on-room-subtle leading-relaxed mb-5 lg:mb-0">
                     {problem.description}
                   </p>
                 </div>
@@ -334,7 +344,7 @@ export default function ProblemDetailsPage() {
                     <span className="w-8 h-8 rounded-full bg-on-primary/15 flex items-center justify-center group-hover:bg-on-primary/25 transition-colors lg:hidden">
                       <Play size={16} className="text-on-primary fill-on-primary ml-0.5" aria-hidden="true" />
                     </span>
-                    {isStartingSession ? "Iniciando..." : "Iniciar Sessão"}
+                    {startLabel}
                   </button>
                 </div>
               </div>
@@ -342,24 +352,25 @@ export default function ProblemDetailsPage() {
               <div className="flex flex-col gap-5 lg:gap-3 xl:col-start-2 xl:row-start-3 lg:bg-surface lg:border-x lg:border-b lg:border-outline lg:rounded-b-[20px] lg:px-5 lg:pb-5 lg:-mt-6">
                 {/* Status Badge when an evaluation is released */}
                 {evaluationStatus.isReleased && (
-                  <div className="bg-primary-container border border-outline-strong/30 rounded-2xl p-4 flex items-center justify-between shadow-sm">
-                    <div className="flex items-center gap-3">
-                      <CheckCircle2 className="text-accent" size={20} />
-                      <div>
-                        <p className="text-xs text-on-surface-variant font-medium">
+                  <div className="bg-success-container border border-success/40 rounded-2xl p-4 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <CheckCircle2 className="text-success shrink-0" size={20} aria-hidden="true" />
+                      <div className="min-w-0">
+                        <p className="text-xs font-medium text-on-success-container">
                           Status da Avaliação
                         </p>
-                        <p className="text-[11px] font-bold uppercase tracking-wide text-on-success-container">
+                        <p className="text-sm font-bold text-on-success-container">
                           Avaliações Abertas
                         </p>
-                        <p className="text-sm font-semibold text-accent">
+                        <p className="text-xs text-on-success-container">
                           {releasedLabel}
                         </p>
                       </div>
                     </div>
                     <button
+                      type="button"
                       onClick={openModal}
-                      className="text-xs font-semibold text-accent hover:text-accent underline cursor-pointer"
+                      className="min-h-11 px-3 shrink-0 rounded-full text-sm font-semibold text-accent hover:underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       Alterar
                     </button>
@@ -382,7 +393,7 @@ export default function ProblemDetailsPage() {
                   className="w-full min-h-11 lg:h-12 lg:min-h-12 py-3.5 lg:py-0 px-5 lg:px-6 rounded-2xl lg:rounded-full font-semibold text-sm lg:text-[15px] shadow-sm lg:shadow-none transition-all flex items-center justify-center gap-2 bg-surface lg:bg-transparent border border-outline-strong text-on-surface hover:bg-primary-container hover:text-on-primary-container lg:hover:bg-surface-high lg:hover:text-on-surface active:scale-[0.98] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   <MessageSquarePlus size={18} className="lg:hidden" aria-hidden="true" />
-                  <span>Enviar Feedback</span>
+                  <span>Enviar feedback</span>
                 </button>
 
                 <button
@@ -392,7 +403,7 @@ export default function ProblemDetailsPage() {
                   className="w-full min-h-11 lg:h-12 lg:min-h-12 py-3.5 lg:py-0 px-5 lg:px-6 rounded-2xl lg:rounded-full font-semibold text-sm lg:text-[15px] shadow-sm lg:shadow-none transition-all flex items-center justify-center gap-2 bg-surface lg:bg-transparent border border-outline-strong text-on-surface hover:bg-primary-container hover:text-on-primary-container lg:hover:bg-surface-high lg:hover:text-on-surface active:scale-[0.98] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   <BarChart3 size={18} className="lg:hidden" aria-hidden="true" />
-                  <span>Extrair Relatório do Problema</span>
+                  <span>Exportar relatório do problema</span>
                 </button>
 
                 <button
@@ -402,7 +413,7 @@ export default function ProblemDetailsPage() {
                   className="w-full min-h-11 lg:h-12 lg:min-h-12 py-3.5 lg:py-0 px-5 lg:px-6 rounded-2xl lg:rounded-full font-semibold text-sm lg:text-[15px] shadow-sm lg:shadow-none transition-all flex items-center justify-center gap-2 bg-surface lg:bg-transparent border border-outline-strong text-on-surface hover:bg-primary-container hover:text-on-primary-container lg:hover:bg-surface-high lg:hover:text-on-surface active:scale-[0.98] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   <SlidersHorizontal size={18} className="lg:hidden" aria-hidden="true" />
-                  <span>Critérios e Pesos</span>
+                  <span>Critérios e pesos</span>
                 </button>
               </div>
             </div>

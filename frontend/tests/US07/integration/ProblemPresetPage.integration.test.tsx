@@ -40,7 +40,7 @@ describe("[US07] Página do Pré-set do problema", () => {
 
         expect(await screen.findByRole("region", { name: "Critérios" }, WAIT)).toBeInTheDocument();
         expect(screen.getByText("Papel")).toBeInTheDocument();
-        expect(await screen.findByText("TEC499 - 2026.2")).toBeInTheDocument();
+        expect(await screen.findByText("Código TEC499")).toBeInTheDocument();
     });
 
     it("Deve voltar para a tela do problema pelo botão Voltar", async () => {

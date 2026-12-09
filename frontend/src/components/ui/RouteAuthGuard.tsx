@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 
 const PUBLIC_EXACT_ROUTES = new Set([
   "/",
+  "/login",
   "/register",
   "/forgot-password",
   "/reset-password",
@@ -24,7 +25,7 @@ export function isPublicAppRoute(pathname: string | null | undefined): boolean {
 /**
  * Proteção global de rotas privadas no cliente:
  * impede renderização de telas autenticadas quando não há token salvo no navegador,
- * redirecionando imediatamente para a tela de login ("/").
+ * redirecionando imediatamente para a tela de login ("/login").
  */
 export function RouteAuthGuard() {
   const pathname = usePathname();
@@ -35,7 +36,7 @@ export function RouteAuthGuard() {
     if (isPublicAppRoute(pathname)) return;
     const token = localStorage.getItem("token");
     if (!token) {
-      router.replace("/");
+      router.replace("/login");
     }
   }, [pathname, router]);
 

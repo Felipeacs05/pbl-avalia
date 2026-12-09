@@ -6,7 +6,7 @@ import { ClipboardCheck, Tags } from "lucide-react";
 import { Avatar } from "../../ui/Avatar";
 import type { AttendanceRow, AttendanceStatus } from "../../../types/attendance";
 import type { SessionRole } from "../../../types/sessionRole";
-import type { StudentRoleState } from "./AttendanceStudentRow";
+import { formatRecordedTime, type StudentRoleState } from "./AttendanceStudentRow";
 import { AssignRoleModal, type OccupiedRoleInfo } from "./AssignRoleModal";
 import { AttendanceStatusModal } from "./AttendanceStatusModal";
 import { StudentTagsModal } from "./StudentTagsModal";
@@ -78,6 +78,9 @@ export function AttendanceTableView({
     : undefined;
   const selectedCanOpenRoleModal = selectedIsPresentLike || selectedRole !== null;
   const selectedTags = selectedStudent?.tags ?? [];
+  const presentCount = students.filter(
+    (s) => s.status !== null && PRESENT_LIKE_STATUSES.includes(s.status),
+  ).length;
 
   const handleChairKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
     if (students.length === 0) return;
@@ -122,7 +125,7 @@ export function AttendanceTableView({
       {/* Palco quadrado escalável da mesa redonda */}
       <div className="w-full flex flex-col items-center">
         <p className="text-xs sm:text-sm text-on-surface-variant mb-3 select-none">
-          Toque em um lugar para acompanhar o aluno
+          Toque no lugar de um aluno para registrar presença, papel e marcações.
         </p>
 
         <div className="relative w-full max-w-[358px] sm:max-w-[540px] lg:max-w-[660px] aspect-square mx-auto">
@@ -181,14 +184,13 @@ export function AttendanceTableView({
 
           {/* Centro da mesa */}
           <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center px-6">
-            <span className="text-base sm:text-2xl lg:text-3xl font-bold text-on-surface tracking-tight">
-              Sessão
-            </span>
-            <span className="text-xs sm:text-sm lg:text-base text-on-surface-variant font-medium mt-0.5">
-              Dia {dateLabel || "24/03"}
-            </span>
-            <span className="text-xs text-on-surface-variant/85 mt-0.5">
-              {students.length} {students.length === 1 ? "aluno" : "alunos"}
+            {dateLabel && (
+              <span className="text-base sm:text-2xl lg:text-3xl font-bold text-on-surface tracking-tight">
+                {dateLabel}
+              </span>
+            )}
+            <span className="text-xs sm:text-sm text-on-surface-variant font-medium mt-0.5">
+              {presentCount} {presentCount === 1 ? "aluno presente" : "alunos presentes"}
             </span>
           </div>
 
@@ -287,6 +289,7 @@ export function AttendanceTableView({
                 {selectedStatusOption && (
                   <span className="font-semibold text-on-surface">
                     {selectedStatusOption.label}
+                    {selectedStudent.recordedAt ? ` ${formatRecordedTime(selectedStudent.recordedAt)}` : null}
                   </span>
                 )}
               </div>

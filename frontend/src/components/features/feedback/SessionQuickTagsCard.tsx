@@ -48,10 +48,10 @@ export function SessionQuickTagsCard({ tags }: SessionQuickTagsCardProps) {
   return (
     <section
       aria-label="Marcações rápidas de feedback da sessão"
-      className="w-full rounded-3xl bg-surface border border-outline border-l-4 border-l-primary p-6 text-on-surface shadow-sm relative overflow-hidden"
+      className="w-full rounded-3xl bg-surface border border-outline p-6 text-on-surface shadow-sm relative overflow-hidden"
     >
       <h2 className="text-xl sm:text-2xl font-bold text-center text-on-surface mb-5 tracking-tight">
-        Feedback
+        Marcações da sessão
       </h2>
 
       <div className="flex flex-wrap gap-2.5 justify-center">

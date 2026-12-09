@@ -38,7 +38,7 @@ export async function authFetch(input: RequestInfo | URL, init?: RequestInit): P
     localStorage.removeItem('token');
     localStorage.removeItem('user');
     // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-    window.location.href = '/';
+    window.location.href = '/login';
     return response;
   }
   // 403 de e-mail não verificado (US22). Lê uma cópia: o corpo original continua para quem chamou

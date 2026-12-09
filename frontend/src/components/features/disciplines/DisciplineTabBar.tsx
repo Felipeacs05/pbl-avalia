@@ -78,7 +78,7 @@ export function DisciplineTabBar({
                     : ""
                 }
               >
-                Novo Problema
+                Novo problema
               </PrimaryButton>
             </div>
           </div>
@@ -89,7 +89,7 @@ export function DisciplineTabBar({
             isTopTabs ? "lg:flex lg:items-center lg:gap-1 lg:max-w-none lg:mx-0 lg:text-left" : ""
           }`}
         >
-          {/* Aba Matéria */}
+          {/* Aba Problemas */}
           <button
             type="button"
             aria-current={activeTab === "subject" ? "page" : undefined}
@@ -134,7 +134,7 @@ export function DisciplineTabBar({
                   : ""
               }`}
             >
-              Matéria
+              Problemas
             </span>
           </button>
 

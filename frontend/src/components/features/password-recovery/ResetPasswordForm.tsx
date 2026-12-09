@@ -39,7 +39,7 @@ export function ResetPasswordForm({ token, successMessage, error, isSubmitting =
         <div role="status" className="p-3 text-sm text-on-success-container bg-success-container rounded-lg border border-success/40">
           {successMessage}
         </div>
-        <Link href="/" className="inline-block text-sm font-semibold text-accent hover:text-accent hover:underline">
+        <Link href="/login" className="inline-block text-sm font-semibold text-accent hover:text-accent hover:underline">
           Ir para o login
         </Link>
       </div>

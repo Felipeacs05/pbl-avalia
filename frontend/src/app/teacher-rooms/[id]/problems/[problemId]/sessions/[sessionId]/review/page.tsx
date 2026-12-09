@@ -4,6 +4,7 @@
 import React from "react";
 import { useParams, useRouter } from "next/navigation";
 import { EvaluationReviewView } from "../../../../../../../../components/features/evaluations/EvaluationReviewView";
+import { BottomTabBar } from "@/components/features/navigation/BottomTabBar";
 
 export default function SessionSelfEvaluationReviewPage() {
   const params = useParams();
@@ -14,13 +15,16 @@ export default function SessionSelfEvaluationReviewPage() {
   const sessionId = String(params.sessionId ?? "session_01");
 
   return (
-    <EvaluationReviewView
-      roomId={roomId}
-      problemId={problemId}
-      sessionId={sessionId}
-      onBack={() =>
-        router.push(`/teacher-rooms/${roomId}/problems/${problemId}`)
-      }
-    />
+    <div className="lg:pl-[264px]">
+      <BottomTabBar activeTab="teacher" desktopOnly />
+      <EvaluationReviewView
+        roomId={roomId}
+        problemId={problemId}
+        sessionId={sessionId}
+        onBack={() =>
+          router.push(`/teacher-rooms/${roomId}/problems/${problemId}`)
+        }
+      />
+    </div>
   );
 }

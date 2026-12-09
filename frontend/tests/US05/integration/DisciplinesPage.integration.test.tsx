@@ -158,7 +158,7 @@ describe("[US05] Integração da página de disciplinas (CRUD de problemas)", ()
     it("Deve abrir o problema ao tocar no card, mas não ao tocar no botão de excluir", async () => {
         const { user } = await renderPage();
 
-        await user.click(cardOf(makeProblem().title).getByRole("button", { name: "Delete problem" }));
+        await user.click(cardOf(makeProblem().title).getByRole("button", { name: "Excluir problema" }));
         expect(push).not.toHaveBeenCalled();
 
         await user.click(screen.getByRole("button", { name: /^cancelar$/i }));
@@ -202,7 +202,7 @@ describe("[US05] Integração da página de disciplinas (CRUD de problemas)", ()
         await fillAndCreate(user, "Problema Invasor", "Tentativa de IDOR");
 
         expect(await screen.findByRole("alert")).toHaveTextContent(CREATE_FAILURE_MESSAGE);
-        expect(screen.getByRole("dialog", { name: "Criar Problema" })).toBeInTheDocument();
+        expect(screen.getByRole("dialog", { name: "Criar problema" })).toBeInTheDocument();
         expect(push).not.toHaveBeenCalled();
         // A tentativa chegou ao backend, que recusou sem gravar
         expect(requestsWithMethod("POST")).toHaveLength(1);
@@ -214,7 +214,7 @@ describe("[US05] Integração da página de disciplinas (CRUD de problemas)", ()
     it("Deve pedir confirmação, excluir com DELETE, refazer a lista e avisar com toast", async () => {
         const { user } = await renderPage();
 
-        await user.click(cardOf(makeProblem().title).getByRole("button", { name: "Delete problem" }));
+        await user.click(cardOf(makeProblem().title).getByRole("button", { name: "Excluir problema" }));
 
         const dialog = screen.getByRole("alertdialog", { name: "Excluir problema" });
         expect(dialog).toHaveTextContent(makeProblem().title);
@@ -237,7 +237,7 @@ describe("[US05] Integração da página de disciplinas (CRUD de problemas)", ()
         networkIsSlow = true;
         const { user } = await renderPage();
 
-        await user.click(cardOf(makeProblem().title).getByRole("button", { name: "Delete problem" }));
+        await user.click(cardOf(makeProblem().title).getByRole("button", { name: "Excluir problema" }));
         const dialog = screen.getByRole("alertdialog");
         await user.click(within(dialog).getByRole("button", { name: /^excluir$/i }));
 
@@ -255,7 +255,7 @@ describe("[US05] Integração da página de disciplinas (CRUD de problemas)", ()
     it("Deve fechar o modal sem excluir quando o tutor cancela", async () => {
         const { user } = await renderPage();
 
-        await user.click(cardOf(makeOtherProblem().title).getByRole("button", { name: "Delete problem" }));
+        await user.click(cardOf(makeOtherProblem().title).getByRole("button", { name: "Excluir problema" }));
         await user.click(screen.getByRole("button", { name: /^cancelar$/i }));
 
         expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
@@ -268,7 +268,7 @@ describe("[US05] Integração da página de disciplinas (CRUD de problemas)", ()
         requesterIsRoomTutor = false;
         const { user } = await renderPage();
 
-        await user.click(cardOf(makeOtherProblem().title).getByRole("button", { name: "Delete problem" }));
+        await user.click(cardOf(makeOtherProblem().title).getByRole("button", { name: "Excluir problema" }));
         const dialog = screen.getByRole("alertdialog");
         await user.click(within(dialog).getByRole("button", { name: /^excluir$/i }));
 

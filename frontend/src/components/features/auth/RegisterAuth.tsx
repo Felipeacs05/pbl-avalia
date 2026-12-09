@@ -125,7 +125,7 @@ export function RegisterAuth() {
         <div className="text-center pt-2">
             <p className="text-sm text-on-surface-variant">
             Já tem uma conta?{" "}
-            <Link href="/" className="font-semibold lg:font-bold text-accent hover:text-accent hover:underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded">
+            <Link href="/login" className="font-semibold lg:font-bold text-accent hover:text-accent hover:underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded">
                 Faça login
             </Link>
             </p>

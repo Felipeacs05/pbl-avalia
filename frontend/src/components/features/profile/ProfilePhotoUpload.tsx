@@ -53,12 +53,12 @@ export function ProfilePhotoUpload({ name, photoUrl, isUploading = false, onChan
 
   return (
     <div className="flex flex-col items-center gap-2 lg:grid lg:grid-cols-[96px_1fr] lg:items-center lg:justify-items-start lg:gap-x-5 lg:gap-y-2 lg:mb-2">
-      <div className="relative w-28 h-28 lg:w-24 lg:h-24 lg:row-span-2 rounded-full overflow-hidden bg-primary flex items-center justify-center shrink-0">
+      <div className="relative w-28 h-28 lg:w-24 lg:h-24 lg:row-span-2 rounded-full overflow-hidden border-2 border-outline-strong/70 bg-primary-container flex items-center justify-center shrink-0">
         {shownUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={shownUrl} alt="Foto de perfil" className="w-full h-full object-cover" />
         ) : (
-          <span className="text-3xl lg:text-[32px] font-bold text-white lg:text-on-primary">{getInitials(name)}</span>
+          <span className="text-3xl lg:text-[32px] font-bold text-on-primary-container">{getInitials(name)}</span>
         )}
         {isUploading && (
           <div
@@ -90,7 +90,7 @@ export function ProfilePhotoUpload({ name, photoUrl, isUploading = false, onChan
         disabled={isUploading}
         className="sr-only"
       />
-      <p className="text-xs text-on-surface-variant lg:self-start">JPG ou PNG, até 5MB</p>
+      <p className="text-xs text-on-surface-variant lg:self-start">JPG ou PNG, até 5 MB</p>
 
       {error && (
         <div role="alert" className="p-3 text-xs text-danger bg-danger-container rounded-lg border border-danger/40 lg:col-span-2 lg:w-full">

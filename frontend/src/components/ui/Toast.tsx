@@ -5,9 +5,10 @@ interface ToastProps {
   message: string;
   type?: "success" | "error";
   onClose: () => void;
+  inline?: boolean; // true: fica no fluxo da página, acima do título, em vez de flutuar por cima
 }
 
-export function Toast({ message, type = "error", onClose }: ToastProps) {
+export function Toast({ message, type = "error", onClose, inline = false }: ToastProps) {
   useEffect(() => {
     const timer = setTimeout(onClose, 3000);
     return () => clearTimeout(timer);
@@ -19,7 +20,7 @@ export function Toast({ message, type = "error", onClose }: ToastProps) {
     <div
       role={isError ? "alert" : "status"}
       aria-live={isError ? "assertive" : "polite"}
-      className="fixed top-6 left-1/2 -translate-x-1/2 z-50 animate-[bounce_0.3s_ease-in-out]"
+      className={inline ? "w-full flex justify-center mb-4" : "fixed top-6 left-1/2 -translate-x-1/2 z-50 animate-[bounce_0.3s_ease-in-out]"}
     >
       <div className="bg-surface-high px-5 py-3 rounded-2xl shadow-xl border border-outline flex items-center gap-3 min-w-[300px]">
         {isError ? (

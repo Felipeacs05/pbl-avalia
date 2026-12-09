@@ -46,7 +46,7 @@ const RECORDED_TIME_FORMAT = new Intl.DateTimeFormat("pt-BR", {
   timeZone: "America/Sao_Paulo",
 });
 
-function formatRecordedTime(recordedAt: string): string {
+export function formatRecordedTime(recordedAt: string): string {
   return `às ${RECORDED_TIME_FORMAT.format(new Date(recordedAt))}`;
 }
 

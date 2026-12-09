@@ -48,7 +48,7 @@ describe("[US21] ResetPasswordForm", () => {
 
     expect(screen.getByRole("status")).toHaveTextContent(RESET_SUCCESS_MESSAGE);
     // As sessões anteriores foram invalidadas no backend: o caminho é entrar de novo
-    expect(screen.getByRole("link", { name: /login/i })).toHaveAttribute("href", "/");
+    expect(screen.getByRole("link", { name: /login/i })).toHaveAttribute("href", "/login");
     // O token é de uso único: depois do sucesso não há o que reenviar
     expect(screen.queryByRole("button", { name: /redefinir senha/i })).not.toBeInTheDocument();
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();

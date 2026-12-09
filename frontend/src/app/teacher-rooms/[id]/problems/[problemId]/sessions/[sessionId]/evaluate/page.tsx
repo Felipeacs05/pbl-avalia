@@ -6,6 +6,7 @@ import { useParams, useRouter } from "next/navigation";
 import { EvaluationSessionView } from "@/components/features/attendance/EvaluationSessionView";
 import { CriteriaPresetPage } from "@/components/features/performance-tables/CriteriaPresetPage";
 import type { SessionStudent } from "@/types/attendance";
+import { BottomTabBar } from "@/components/features/navigation/BottomTabBar";
 
 export default function SessionEvaluationPage() {
   const params = useParams();
@@ -33,24 +34,30 @@ export default function SessionEvaluationPage() {
 
   if (isEditingPreset) {
     return (
-      <CriteriaPresetPage
-        roomId={roomId}
-        presetId={problemId}
-        onBack={() => setIsEditingPreset(false)}
-        onSaved={() => setIsEditingPreset(false)}
-      />
+      <div className="lg:pl-[264px]">
+        <BottomTabBar activeTab="teacher" desktopOnly />
+        <CriteriaPresetPage
+          roomId={roomId}
+          presetId={problemId}
+          onBack={() => setIsEditingPreset(false)}
+          onSaved={() => setIsEditingPreset(false)}
+        />
+      </div>
     );
   }
 
   return (
-    <EvaluationSessionView
-      roomId={roomId}
-      problemId={problemId}
-      sessionId={sessionId}
-      onBack={handleBack}
-      onCloseSession={handleCloseSession}
-      onConfigureEvaluation={handleConfigureEvaluation}
-      onEditPreset={() => setIsEditingPreset(true)}
-    />
+    <div className="lg:pl-[264px]">
+      <BottomTabBar activeTab="teacher" desktopOnly />
+      <EvaluationSessionView
+        roomId={roomId}
+        problemId={problemId}
+        sessionId={sessionId}
+        onBack={handleBack}
+        onCloseSession={handleCloseSession}
+        onConfigureEvaluation={handleConfigureEvaluation}
+        onEditPreset={() => setIsEditingPreset(true)}
+      />
+    </div>
   );
 }

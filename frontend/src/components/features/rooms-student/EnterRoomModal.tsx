@@ -47,8 +47,8 @@ export function EnterRoomModal({ name, email, initialCode = "", onClose, onEnter
 
         <hr className="border-t border-outline mb-4" />
 
-        <p className="text-xs text-center text-on-surface-variant mb-4">
-          Insira aqui o código da turma informado pelo professor.
+        <p className="text-sm text-center text-on-surface-variant mb-4">
+          Digite o código da sala para participar como aluno.
         </p>
 
         <input
@@ -56,8 +56,12 @@ export function EnterRoomModal({ name, email, initialCode = "", onClose, onEnter
           value={code}
           onChange={(e) => setCode(e.target.value)}
           placeholder="Código da sala"
-          className="w-full min-h-11 bg-surface-high border border-outline-strong text-on-surface placeholder:text-on-surface-variant text-center rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-accent mb-3"
+          className="w-full min-h-11 bg-surface-high border border-outline-strong text-on-surface placeholder:text-on-surface-variant text-center rounded-xl px-4 py-3 text-base font-mono tracking-[0.08em] placeholder:font-sans placeholder:tracking-normal outline-none focus:ring-2 focus:ring-accent"
+          aria-describedby="enter-room-code-hint"
         />
+        <p id="enter-room-code-hint" className="text-xs text-center text-on-surface-variant mt-2 mb-3">
+          São 6 letras e números, informados pelo tutor.
+        </p>
 
         <PrimaryButton onClick={handleConfirm}>Entrar em Sala PBL</PrimaryButton>
       </div>

@@ -3,7 +3,7 @@
 
 import React from "react";
 import { Avatar } from "../../ui/Avatar";
-import { Check, Settings } from "lucide-react";
+import { Check } from "lucide-react";
 import type { SessionStudent } from "../../../types/attendance";
 import type { SessionRole } from "../../../types/sessionRole";
 import { SESSION_ROLE_LABELS } from "../session-roles/sessionRoleOptions";
@@ -98,16 +98,15 @@ export function EvaluationStudentRow({
         </p>
       </div>
 
-      {/* Apenas o ícone da engrenagem à direita, conforme o Figma */}
+      {/* Botão "Avaliar" à direita; o nome acessível "Avaliar {nome}" é usado pelo e2e da US19 */}
       <div className="flex items-center shrink-0">
         <button
           type="button"
           onClick={() => onConfigureEvaluation?.(student)}
           aria-label={`Avaliar ${student.name}`}
-          title={`Avaliação individual de ${student.name}`}
-          className={`min-h-11 min-w-11 w-11 h-11 rounded-full flex items-center justify-center transition-all active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-white ${actionButtonTone}`}
+          className={`min-h-11 px-4 rounded-full text-sm font-semibold flex items-center justify-center transition-all active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-accent ${actionButtonTone}`}
         >
-          <Settings size={20} />
+          Avaliar
         </button>
       </div>
     </li>

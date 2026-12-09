@@ -89,7 +89,7 @@ export const OTHER_ROOM = {
 export const MY_ROOMS_ROUTE = /\/api\/v1\/rooms$/;
 export const LEAVE_ROUTE = new RegExp(`/api/v1/rooms/${ROOM_ID}/leave$`);
 export const STUDENT_ROOMS_ROUTE = "/student-rooms";
-export const LOGIN_PAGE = "/";
+export const LOGIN_PAGE = "/login";
 
 // Textos do backend (RoomService.leaveRoom / GlobalExceptionHandler); o front repassa exatamente o que recebe
 export const TUTOR_CANNOT_LEAVE_TEXT = "Tutor não pode sair da própria sala";

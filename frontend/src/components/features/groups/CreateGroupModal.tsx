@@ -49,7 +49,7 @@ export function CreateGroupModal({ onSubmit, onClose }: CreateGroupModalProps) {
           <X size={20} />
         </button>
 
-        <h2 className="text-xl font-bold mb-1 pr-10 text-on-surface">Criar Grupo</h2>
+        <h2 className="text-xl font-bold mb-1 pr-10 text-on-surface">Criar grupo</h2>
         <p className="text-xs text-on-surface-variant mb-4">
           Organize sua turma criando um novo grupo.
         </p>

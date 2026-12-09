@@ -9,8 +9,8 @@ describe("[US02][Blindagem] 401 no /auth/login não deve recarregar a tela de lo
   beforeEach(() => {
     delete (window as unknown as { location: unknown }).location;
     window.location = {
-      href: "http://localhost:3000/",
-      pathname: "/",
+      href: "http://localhost:3000/login",
+      pathname: "/login",
     } as unknown as Location;
   });
 
@@ -34,6 +34,6 @@ describe("[US02][Blindagem] 401 no /auth/login não deve recarregar a tela de lo
       api.post("/auth/login", { email: "user@uefs.br", password: "wrong" })
     ).rejects.toThrow();
 
-    expect(window.location.href).toBe("http://localhost:3000/");
+    expect(window.location.href).toBe("http://localhost:3000/login");
   });
 });

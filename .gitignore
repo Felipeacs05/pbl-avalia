@@ -53,3 +53,4 @@ frontend/.env.production.local
 docs/local/
 ignore_tests/
 backend/ignore_tests/
+criar-alunos-fake.ps1

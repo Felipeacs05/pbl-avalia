@@ -1,12 +1,14 @@
 // src/components/features/attendance/AttendanceSessionView.tsx
 "use client";
 
-import React, { useMemo } from "react";
-import { ArrowLeft } from "lucide-react";
+import React, { useCallback, useMemo, useState } from "react";
+import { ArrowLeft, Link2 } from "lucide-react";
 import { useRooms } from "../../../hooks/useRooms";
 import { useSessionRoster } from "../../../hooks/useSessionRoster";
 import { AttendancePanel } from "./AttendancePanel";
 import { SessionTitle } from "./SessionTitle";
+import { EmptyIllustration } from "../../ui/EmptyIllustration";
+import { Toast } from "../../ui/Toast";
 import { useSessionRoles } from "../../../hooks/useSessionRoles";
 import type { SessionRoster } from "../../../types/session";
 import type { SessionRole } from "../../../types/sessionRole";
@@ -32,11 +34,26 @@ export function AttendanceSessionView({
 
   const room = roomId ? rooms.find((r) => r.id === roomId) : null;
   const roomCodeTag = room
-    ? `${room.code} - ${room.semester ?? "2026.2"}`
-    : "TEC499 - 2026.2";
+    ? `Código ${room.code}`
+    : "...";
+
+  const [toast, setToast] = useState<{ type: "success" | "error"; message: string } | null>(null);
+  const clearToast = useCallback(() => setToast(null), []); // função estável: o Toast reinicia o timer se ela mudar
+
+  // Sessão sem alunos: o tutor manda o link de convite da sala
+  const handleCopyInvite = async () => {
+    if (!room) return;
+    try {
+      await navigator.clipboard.writeText(`${window.location.origin}/app/join/${room.code}`);
+      setToast({ type: "success", message: "Link copiado!" });
+    } catch {
+      setToast({ type: "error", message: "Não foi possível copiar." });
+    }
+  };
 
   return (
     <div className="w-full min-h-screen bg-bg text-on-surface flex flex-col justify-between font-sans">
+      {toast && <Toast message={toast.message} type={toast.type} onClose={clearToast} />}
       {/* Top Header (modo foco no desktop, sem sidebar) */}
       <header className="w-full bg-surface/90 backdrop-blur-md border-b border-outline sticky top-0 z-40 px-4 sm:px-6 py-3 flex items-center justify-between">
         <button
@@ -58,7 +75,7 @@ export function AttendanceSessionView({
           onClick={onEndSession}
           className="hidden lg:inline-flex min-h-11 items-center justify-center bg-primary hover:brightness-110 active:scale-[0.99] text-on-primary px-5 py-2.5 rounded-2xl font-semibold text-sm shadow-sm transition-all cursor-pointer"
         >
-          Encerrar Sessão
+          Encerrar sessão
         </button>
 
         {/* Espaçador para balancear o cabeçalho no mobile */}
@@ -67,10 +84,7 @@ export function AttendanceSessionView({
 
       {/* Main Content Area */}
       <main className="flex-1 w-full max-w-md md:max-w-3xl lg:max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col gap-6">
-        {/* Título exibido quando não há alunos ou quando está em modo lista (> 12) */}
-        {(!roster || roster.students.length === 0 || roster.students.length > 12) && (
-          <SessionTitle dateLabel={dateLabel} />
-        )}
+        <SessionTitle dateLabel={dateLabel} />
 
         {/* Content State: Loading, Error or Roster */}
         {isLoading ? (
@@ -87,6 +101,24 @@ export function AttendanceSessionView({
           >
             {error}
           </div>
+        ) : roster && roster.students.length === 0 ? (
+          <div className="w-full bg-surface rounded-2xl border border-outline p-8 flex flex-col items-center text-center gap-2">
+            <EmptyIllustration variant="session" />
+            <p className="text-base font-semibold text-on-surface">Nenhum aluno na sala ainda</p>
+            <p className="text-sm text-on-surface-variant max-w-sm">
+              Os alunos aparecem aqui depois de entrar na sala{room ? ` com o código ${room.code}` : ""}.
+            </p>
+            {room && (
+              <button
+                type="button"
+                onClick={handleCopyInvite}
+                className="mt-2 min-h-11 inline-flex items-center gap-2 px-5 rounded-full border border-outline-strong text-on-surface font-semibold text-sm hover:bg-surface-high transition-colors cursor-pointer"
+              >
+                <Link2 size={18} aria-hidden="true" />
+                Copiar link de convite
+              </button>
+            )}
+          </div>
         ) : roster ? (
           <div className="w-full flex-1">
             {/* conteúdo com papéis e alternância automática mesa (<=12) / lista (>12) */}
@@ -101,7 +133,7 @@ export function AttendanceSessionView({
             onClick={onEndSession}
             className="w-full min-h-11 bg-primary hover:brightness-110 active:scale-[0.99] text-on-primary py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all text-center cursor-pointer"
           >
-            Encerrar Sessão
+            Encerrar sessão
           </button>
         </div>
       </main>

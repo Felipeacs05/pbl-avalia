@@ -16,7 +16,7 @@ import { PresetToggleCard } from "./PresetToggleCard";
 import { CriterionFormModal } from "./CriterionFormModal";
 
 interface CriteriaPresetPageProps {
-  roomId: string;                    // usado no selo do cabeçalho (ex.: "TEC499 - 2026.2")
+  roomId: string;                    // usado no selo do cabeçalho (ex.: "Código TEC499")
   presetId?: string;                 // de quem é o pré-set; sem ele, usa o da sala
   onBack?: () => void;
   onSaved?: () => void;              // chamado depois de salvar com sucesso (ex.: ir para o problema)
@@ -64,9 +64,9 @@ export function CriteriaPresetPage({
     if (ok) onSaved?.();
   };
 
-  // Mesmo selo de sala das outras telas (ex.: "TEC499 - 2026.2")
+  // Mesmo selo de sala das outras telas (ex.: "Código TEC499")
   const room = rooms.find((r) => r.id === roomId);
-  const roomCodeTag = room ? `${room.code} - ${room.semester ?? "2026.2"}` : "TEC499 - 2026.2";
+  const roomCodeTag = room ? `Código ${room.code}` : "...";
 
   // Soma dos pesos (%): só informativa, quem recusa total diferente de 100% é o back-end (422), como na US08
   // Auto Avaliação e Avaliação em pares são toggles: ficam fora da lista de critérios e da soma
@@ -114,8 +114,10 @@ export function CriteriaPresetPage({
       </header>
 
       <main className="flex-1 w-full max-w-md md:max-w-xl mx-auto px-4 sm:px-6 py-6 flex flex-col gap-5">
-        <div className="w-full bg-surface rounded-3xl border border-outline/80 shadow-xs py-3.5 px-6 text-center">
-          <h1 className="text-2xl sm:text-3xl font-bold text-on-surface tracking-tight">Pre-set de Critérios</h1>
+        {/* Título solto (não em caixa com borda, que parecia botão) */}
+        <div>
+          <h1 className="text-2xl sm:text-3xl font-bold text-on-surface tracking-tight">Critérios e pesos</h1>
+          <p className="text-sm text-on-surface-variant mt-1">Critérios usados na tabela de desempenho deste problema.</p>
         </div>
 
         {isLoading ? (
@@ -127,7 +129,7 @@ export function CriteriaPresetPage({
           <>
             {toggleCriteria.length > 0 && (
               <section className="flex flex-col gap-2.5" aria-labelledby="toggles-title">
-                <h2 id="toggles-title" className="text-xs font-bold text-on-surface-variant tracking-wider uppercase px-1">
+                <h2 id="toggles-title" className="text-sm font-semibold text-on-surface-variant px-1">
                   Avaliações
                 </h2>
                 <ul className="flex flex-col gap-2.5 list-none p-0">
@@ -145,7 +147,7 @@ export function CriteriaPresetPage({
             )}
 
             <section className="flex flex-col gap-2.5" aria-labelledby="criteria-title">
-              <h2 id="criteria-title" className="text-xs font-bold text-on-surface-variant tracking-wider uppercase px-1">
+              <h2 id="criteria-title" className="text-sm font-semibold text-on-surface-variant px-1">
                 Critérios
               </h2>
               {weightedCriteria.length === 0 ? (
@@ -157,15 +159,15 @@ export function CriteriaPresetPage({
               <button
                 type="button"
                 onClick={() => setModal({ mode: "add" })}
-                className="w-full bg-primary hover:bg-primary-hover active:scale-[0.99] text-on-primary py-2.5 px-6 rounded-xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full min-h-11 bg-surface border border-outline-strong hover:bg-surface-high active:scale-[0.99] text-on-surface py-2.5 px-6 rounded-full font-semibold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
-                <Plus size={18} />
+                <Plus size={18} aria-hidden="true" />
                 <span>Adicionar Critério</span>
               </button>
             </section>
 
             <div className="w-full bg-surface rounded-2xl border border-outline p-4 flex items-center justify-between shadow-xs">
-              <span className="text-sm font-bold text-on-surface">Soma Total:</span>
+              <span className="text-sm font-bold text-on-surface">Soma dos pesos</span>
               <span
                 role="status"
                 className={`font-bold text-base transition-colors ${is100 ? "text-green-400" : "text-red-400"}`}
@@ -194,9 +196,9 @@ export function CriteriaPresetPage({
                 type="button"
                 onClick={handleSave}
                 disabled={!canSave}
-                className="w-full bg-primary hover:bg-primary-hover active:scale-[0.99] text-on-primary py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100"
+                className="w-full min-h-11 bg-primary hover:bg-primary-hover active:scale-[0.99] text-on-primary py-3.5 px-6 rounded-full font-semibold text-base shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:bg-surface-highest disabled:text-on-surface-variant disabled:shadow-none disabled:cursor-not-allowed disabled:active:scale-100"
               >
-                {isSaving ? <Loader2 size={20} className="animate-spin" /> : <Plus size={20} />}
+                {isSaving && <Loader2 size={20} className="animate-spin" aria-hidden="true" />}
                 <span>{isSaving ? "Salvando..." : "Salvar Pre-set"}</span>
               </button>
             </div>

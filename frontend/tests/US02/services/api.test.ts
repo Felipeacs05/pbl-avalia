@@ -69,7 +69,7 @@ describe("[US02] api interceptors", () => {
     expect(capturedConfig?.headers?.Authorization).toBeUndefined();
   });
 
-  it("Deve remover o token do localStorage e redirecionar window.location para '/' quando a API retornar 401 (token expirado/inválido)", async () => {
+  it("Deve remover o token do localStorage e redirecionar window.location para '/login' quando a API retornar 401 (token expirado/inválido)", async () => {
     localStorage.setItem("token", VALID_JWT_TOKEN);
 
     api.defaults.adapter = async (config) => {
@@ -85,9 +85,9 @@ describe("[US02] api interceptors", () => {
 
     await expect(api.get("/protected")).rejects.toThrow();
 
-    // Interceptor de 401 deve limpar a sessão e redirecionar para a raiz de login
+    // Interceptor de 401 deve limpar a sessão e redirecionar para a tela de login
     expect(localStorage.getItem("token")).toBeNull();
-    expect(window.location.href).toBe("/");
+    expect(window.location.href).toBe("/login");
   });
 
   it("Deve sobrescrever data.message com o aviso amigável de bloqueio temporário quando a API retornar 429 (Too Many Requests)", async () => {
@@ -141,6 +141,6 @@ describe("[US02] api interceptors", () => {
     expect(caughtError?.response?.data?.message).toBe(originalErrorMessage);
     // Token deve permanecer preservado para erros não relacionados a autenticação
     expect(localStorage.getItem("token")).toBe(VALID_JWT_TOKEN);
-    expect(window.location.href).not.toBe("/");
+    expect(window.location.href).not.toBe("/login");
   });
 });

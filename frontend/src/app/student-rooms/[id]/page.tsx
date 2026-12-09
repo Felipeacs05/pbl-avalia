@@ -12,9 +12,6 @@ import { useDisciplines } from "../../../hooks/useDiscipline";
 import { useLeaveRoom } from "../../../hooks/useLeaveRoom";
 import { useStudentRoomAccess } from "../../../hooks/useStudentRoomAccess";
 
-// Cores de acento lateral dos cards de problema (elevação escura M3)
-const PROBLEM_ACCENTS = ["border-l-primary", "border-l-accent"];
-
 export default function StudentRoomDetailsPage() {
   const params = useParams();
   const router = useRouter();
@@ -43,9 +40,7 @@ export default function StudentRoomDetailsPage() {
       ? `${room.code} - ${room.semester.trim()}`
       : room.code
     : "...";
-  const problems = disciplines.flatMap((discipline) =>
-    discipline.problems.map((problem) => ({ ...problem, disciplineName: discipline.name }))
-  );
+  const problems = disciplines.flatMap((discipline) => discipline.problems);
   const emptyMessage = isLoading ? "Carregando problemas..." : "Nenhum problema cadastrado nesta sala.";
 
   const handleOpenProblem = (problemId: string) => {
@@ -87,9 +82,9 @@ export default function StudentRoomDetailsPage() {
               {room?.name ?? "Sala"}
             </h1>
             <div className="w-full h-px bg-surface-high mb-3" />
-            <p className="text-sm text-on-surface-variant leading-relaxed">
-              {disciplines.map((d) => d.name).join(" · ") || "Disciplinas da sala"}
-            </p>
+            {room?.tutor && (
+              <p className="text-sm text-on-surface-variant leading-relaxed">Tutor: {room.tutor}</p>
+            )}
           </div>
 
           {/* Lista de Problemas */}
@@ -99,12 +94,12 @@ export default function StudentRoomDetailsPage() {
             </h2>
 
             {problems.length === 0 && <p className="text-sm text-on-surface-variant">{emptyMessage}</p>}
-            {problems.map((problem, index) => (
+            {problems.map((problem) => (
               <button
                 key={problem.id}
                 type="button"
                 onClick={() => handleOpenProblem(problem.id)}
-                className={`w-full text-left bg-surface border border-outline border-l-4 ${PROBLEM_ACCENTS[index % PROBLEM_ACCENTS.length]} text-on-surface rounded-3xl p-5 shadow-sm transition-all hover:bg-surface-high hover:border-outline-strong active:scale-[0.98] cursor-pointer group`}
+                className={`w-full text-left bg-surface border border-outline text-on-surface rounded-3xl p-5 shadow-sm transition-all hover:bg-surface-high hover:border-outline-strong active:scale-[0.98] cursor-pointer group`}
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0 flex-1 space-y-1.5">
@@ -112,7 +107,7 @@ export default function StudentRoomDetailsPage() {
                       {problem.title}
                     </p>
                     <p className="text-sm text-on-surface-variant leading-relaxed">
-                      {problem.description} — {problem.disciplineName}
+                      {problem.description}
                     </p>
                   </div>
                   <div className="min-w-11 min-h-11 w-11 h-11 rounded-2xl bg-primary-container text-accent flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
@@ -132,7 +127,7 @@ export default function StudentRoomDetailsPage() {
             className="w-full min-h-11 bg-danger-container hover:bg-danger-container/80 active:scale-[0.99] text-on-danger-container border border-danger/40 py-3.5 px-6 rounded-2xl font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             <LogOut size={17} />
-            <span>Sair da Sala</span>
+            <span>Sair da sala</span>
           </button>
         </div>
       </div>
@@ -144,13 +139,15 @@ export default function StudentRoomDetailsPage() {
           <div
             className={`bg-surface rounded-3xl shadow-sm border border-outline p-6 w-full lg:col-span-full lg:row-start-1 lg:border-0 lg:px-8 lg:py-7 lg:min-h-[148px] lg:flex lg:flex-col lg:justify-end ${bannerLgBgClass}`}
           >
-            <h1 className="text-2xl lg:text-[32px] font-bold text-on-surface lg:text-on-primary leading-tight lg:leading-[1.15] mb-2 lg:mb-1.5">
+            <h1 className="text-2xl lg:text-[32px] font-bold text-on-surface lg:text-on-room leading-tight lg:leading-[1.15] mb-2 lg:mb-1.5">
               {room?.name ?? "Sala"}
             </h1>
             <div className="w-full h-px bg-outline/60 mb-3 lg:hidden" />
-            <p className="text-sm lg:text-[15px] text-on-surface-variant lg:text-on-primary-subtle leading-relaxed">
-              {disciplines.map((d) => d.name).join(" · ") || "Disciplinas da sala"}
-            </p>
+            {room?.tutor && (
+              <p className="text-sm lg:text-[15px] text-on-surface-variant lg:text-on-room-subtle leading-relaxed">
+                Tutor: {room.tutor}
+              </p>
+            )}
           </div>
 
           <button
@@ -159,7 +156,7 @@ export default function StudentRoomDetailsPage() {
             className="w-full min-h-11 lg:h-12 lg:min-h-12 bg-danger-container lg:bg-transparent hover:bg-danger-container/80 lg:hover:bg-danger-container/40 active:scale-[0.99] text-on-danger-container lg:text-danger border border-danger/40 lg:border-danger-outline py-3.5 lg:py-0 px-6 rounded-2xl lg:rounded-full font-semibold text-sm lg:text-[15px] shadow-sm lg:shadow-none transition-all flex items-center justify-center gap-2 cursor-pointer xl:col-start-2 xl:row-start-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <LogOut size={17} className="lg:hidden" aria-hidden="true" />
-            <span>Sair da Sala</span>
+            <span>Sair da sala</span>
           </button>
         </div>
 
@@ -170,12 +167,12 @@ export default function StudentRoomDetailsPage() {
           </h2>
 
           {problems.length === 0 && <p className="text-sm text-on-surface-variant">{emptyMessage}</p>}
-          {problems.map((problem, index) => (
+          {problems.map((problem) => (
             <button
               key={problem.id}
               type="button"
               onClick={() => handleOpenProblem(problem.id)}
-              className={`w-full text-left bg-surface border border-outline border-l-4 ${PROBLEM_ACCENTS[index % PROBLEM_ACCENTS.length]} text-on-surface rounded-3xl lg:rounded-[20px] p-5 lg:px-6 lg:py-5 shadow-sm transition-all hover:bg-surface-high hover:border-outline-strong active:scale-[0.99] cursor-pointer group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`}
+              className={`w-full text-left bg-surface border border-outline text-on-surface rounded-3xl lg:rounded-[20px] p-5 lg:px-6 lg:py-5 shadow-sm transition-all hover:bg-surface-high hover:border-outline-strong active:scale-[0.99] cursor-pointer group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`}
             >
               <div className="flex items-start lg:items-center justify-between gap-4">
                 <div className="min-w-0 flex-1 space-y-1.5">
@@ -183,7 +180,7 @@ export default function StudentRoomDetailsPage() {
                     {problem.title}
                   </p>
                   <p className="text-sm text-on-surface-variant leading-relaxed lg:leading-normal">
-                    {problem.description} — {problem.disciplineName}
+                    {problem.description}
                   </p>
                 </div>
                 <div className="min-w-11 min-h-11 w-11 h-11 rounded-2xl lg:rounded-full bg-primary-container text-accent lg:text-on-primary-container flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">

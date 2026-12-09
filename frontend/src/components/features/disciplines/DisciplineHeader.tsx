@@ -34,7 +34,7 @@ export function DisciplineHeader({
       >
         <h1
           className={`text-2xl font-bold text-on-surface tracking-tight leading-tight text-center ${
-            hasBanner ? "lg:text-[32px] lg:leading-[1.15] lg:text-on-primary lg:text-left" : ""
+            hasBanner ? "lg:text-[32px] lg:leading-[1.15] lg:text-on-room lg:text-left" : ""
           }`}
         >
           {name}
@@ -54,7 +54,7 @@ export function DisciplineHeader({
       {/* Discipline description */}
       <p
         className={`text-sm text-on-surface-variant leading-relaxed text-center max-w-2xl mx-auto mb-3 ${
-          hasBanner ? "lg:text-[15px] lg:text-on-primary-subtle lg:text-left lg:mx-0 lg:mb-0 lg:max-w-3xl" : ""
+          hasBanner ? "lg:text-[15px] lg:text-on-room-subtle lg:text-left lg:mx-0 lg:mb-0 lg:max-w-3xl" : ""
         }`}
       >
         {description}

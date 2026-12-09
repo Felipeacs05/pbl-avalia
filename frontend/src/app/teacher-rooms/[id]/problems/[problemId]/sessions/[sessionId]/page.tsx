@@ -4,6 +4,7 @@
 import React from "react";
 import { useParams, useRouter } from "next/navigation";
 import { AttendanceSessionView } from "@/components/features/attendance/AttendanceSessionView";
+import { BottomTabBar } from "@/components/features/navigation/BottomTabBar";
 import { authFetch } from "@/services/authFetch";
 
 export default function SessionAttendancePage() {
@@ -28,12 +29,15 @@ export default function SessionAttendancePage() {
   };
 
   return (
-    <AttendanceSessionView
-      roomId={roomId}
-      problemId={problemId}
-      sessionId={sessionId}
-      onBack={handleBack}
-      onEndSession={handleEndSession}
-    />
+    <div className="lg:pl-[264px]">
+      <BottomTabBar activeTab="teacher" desktopOnly />
+      <AttendanceSessionView
+        roomId={roomId}
+        problemId={problemId}
+        sessionId={sessionId}
+        onBack={handleBack}
+        onEndSession={handleEndSession}
+      />
+    </div>
   );
 }
