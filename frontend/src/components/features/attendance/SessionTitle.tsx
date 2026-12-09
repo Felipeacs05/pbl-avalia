@@ -6,19 +6,13 @@ interface SessionTitleProps {
   dateLabel: string;
 }
 
-/**
- * Mobile: título em pílula branca centralizado (Figma).
- * Desktop: título alinhado à esquerda, sem a pílula.
- */
+/** Título da sessão: "Sessão de 05/12" (só "Sessão" enquanto a data não chega). */
 export function SessionTitle({ dateLabel }: SessionTitleProps) {
   return (
     <div className="w-full flex flex-col items-center">
       <h1 className="text-2xl sm:text-3xl font-bold text-on-surface tracking-tight">
-        Sessão
+        {dateLabel ? `Sessão de ${dateLabel}` : "Sessão"}
       </h1>
-      <p className="mt-1 text-base sm:text-lg font-medium text-on-surface-variant tracking-tight">
-        Dia {dateLabel || "24/03"}
-      </p>
     </div>
   );
 }

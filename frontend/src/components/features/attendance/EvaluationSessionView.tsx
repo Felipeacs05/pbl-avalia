@@ -34,7 +34,7 @@ export function EvaluationSessionView({
   const { publishedIds, isLoading: isLoadingGrades, isSubmitting, publishGrades, unpublishGrades } =
     useSessionGrades(sessionId);
 
-  // Alunos marcados com o check: são eles que recebem a ação dos botões de publicar/atualizar/despublicar
+  // Alunos marcados com o check: são eles que recebem a ação dos botões de publicar/atualizar/ocultar
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const toggleSelect = (student: SessionStudent) =>
     setSelectedIds((prev) => {
@@ -46,7 +46,7 @@ export function EvaluationSessionView({
   const [toast, setToast] = useState<{ type: "success" | "error"; message: string } | null>(null);
   const clearToast = useCallback(() => setToast(null), []); // função estável: o Toast reinicia o timer se ela mudar
 
-  // Depois da primeira publicação o botão passa a se chamar "Atualizar notas"
+  // Depois da primeira publicação o botão passa a se chamar "Atualizar notas publicadas"
   const hasPublished = publishedIds.size > 0;
   const selectedList = Array.from(selectedIds);
   const canPublish = selectedList.length > 0 && !isSubmitting && !isLoadingGrades;
@@ -67,9 +67,9 @@ export function EvaluationSessionView({
   const handleUnpublish = async () => {
     try {
       await unpublishGrades(selectedList.filter((id) => publishedIds.has(id)));
-      setToast({ type: "success", message: "Notas despublicadas." });
+      setToast({ type: "success", message: "Notas ocultadas." });
     } catch (error) {
-      setToast({ type: "error", message: error instanceof Error ? error.message : "Não foi possível despublicar as notas." });
+      setToast({ type: "error", message: error instanceof Error ? error.message : "Não foi possível ocultar as notas." });
     }
   };
 
@@ -102,18 +102,12 @@ export function EvaluationSessionView({
 
       {/* Main Content Area */}
       <main className="flex-1 w-full max-w-md md:max-w-2xl lg:max-w-3xl mx-auto px-4 sm:px-6 py-6 flex flex-col gap-6">
-        {/* Title Box: "Avaliar Alunos" */}
-        <div className="w-full flex flex-col items-center">
-          <div className="w-full max-w-[280px] sm:max-w-xs bg-surface border-2 border-outline-strong rounded-2xl py-2.5 px-6 shadow-sm text-center">
-            <h1 className="text-2xl sm:text-3xl font-bold text-on-surface tracking-tight">
-              Avaliar Alunos
-            </h1>
-          </div>
-          <p className="mt-4 text-2xl sm:text-3xl font-bold text-on-surface tracking-tight">
-            Dia {dateLabel || "24/03"}
-          </p>
-          <p className="mt-2 text-center text-xs text-on-surface-variant">
-            Marque os alunos que receberão as ações de publicar notas.
+        <div className="w-full">
+          <h1 className="text-2xl sm:text-3xl font-bold text-on-surface tracking-tight">
+            Avaliar alunos
+          </h1>
+          <p className="mt-1 text-sm text-on-surface-variant">
+            {dateLabel ? `Sessão de ${dateLabel}. ` : ""}Marque os alunos que vão receber a publicação das notas.
           </p>
         </div>
 
@@ -155,31 +149,31 @@ export function EvaluationSessionView({
 
         {/* Botões de Ação do Rodapé */}
         <div className="w-full pt-2 pb-6 mt-auto flex flex-col gap-3">
-          {/* Botão: Publicar notas (vira "Atualizar notas" depois da 1ª publicação), só para os alunos marcados */}
+          {/* Botão principal: Publicar notas (vira "Atualizar notas publicadas" depois da 1ª publicação), só para os alunos marcados */}
           <button
             type="button"
             onClick={handlePublish}
             disabled={!canPublish}
             className="w-full bg-primary hover:bg-primary-hover active:scale-[0.99] text-on-primary py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all text-center cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100"
           >
-            {hasPublished ? "Atualizar notas" : "Publicar notas"}
+            {hasPublished ? "Atualizar notas publicadas" : "Publicar notas"}
           </button>
 
-          {/* Botão: Despublicar notas dos alunos marcados que já estão publicados */}
+          {/* Botão secundário: oculta as notas dos alunos marcados que já estão publicados */}
           <button
             type="button"
             onClick={handleUnpublish}
             disabled={!canUnpublish}
-            className="w-full bg-primary hover:bg-primary-hover active:scale-[0.99] text-on-primary py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all text-center cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100"
+            className="w-full bg-surface border border-outline-strong hover:bg-surface-high active:scale-[0.99] text-on-surface py-3.5 px-6 rounded-2xl font-semibold text-base transition-all text-center cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100"
           >
-            Despublicar notas
+            Ocultar notas
           </button>
 
-          {/* Botão: Sair da sessão (só sai da tela) */}
+          {/* Sair da sessão (só sai da tela): botão discreto */}
           <button
             type="button"
             onClick={onCloseSession}
-            className="w-full bg-primary hover:bg-primary-hover active:scale-[0.99] text-on-primary py-3.5 px-6 rounded-2xl font-semibold text-base shadow-sm transition-all text-center cursor-pointer"
+            className="w-full min-h-11 text-on-surface-variant hover:text-on-surface hover:bg-surface-high py-2.5 px-6 rounded-2xl font-semibold text-sm transition-colors text-center cursor-pointer"
           >
             Sair da sessão
           </button>

@@ -5,7 +5,6 @@ import React from "react";
 import { useParams, useRouter } from "next/navigation";
 import { ProblemDetailsHeader } from "../../../../../components/features/problem-details/ProblemDetailsHeader";
 import { ClassReportPanel } from "../../../../../components/features/reports/ClassReportPanel";
-import { ReportExportPanel } from "../../../../../components/features/reports/ReportExportPanel";
 import { useRooms } from "../../../../../hooks/useRooms";
 import { BottomTabBar } from "../../../../../components/features/navigation/BottomTabBar";
 
@@ -35,7 +34,6 @@ export default function ClassFinalReportPage() {
       />
       <div className="flex-1 w-full max-w-6xl mx-auto px-5 md:px-6 pt-6 pb-10 flex flex-col gap-6">
         <ClassReportPanel roomId={roomId} />
-        <ReportExportPanel scope={{ type: "class", roomId }} />
       </div>
     </main>
   );

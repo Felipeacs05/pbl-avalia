@@ -2,7 +2,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { X, MapPin, Plus, Tag as TagIcon } from "lucide-react";
+import { X, Plus, Tag as TagIcon } from "lucide-react";
 import { authFetch } from "../../../services/authFetch";
 import { IS_TEST, USE_REAL_API } from "../../../services/apiMode";
 
@@ -15,16 +15,21 @@ interface StudentTagsModalProps {
   onSaveTags: (tags: string[]) => void;
 }
 
-const DEFAULT_SUGGESTIONS = [
-  "Uso de celular/notebook fora de contexto",
-  "Atraso",
-  "Não participação",
-  "Participativo",
-  "Boa argumentação",
-  "Liderança colaborativa",
-  "Pontual",
-  "Comunicação clara",
-] as const;
+// Marcações fixas: positivas em verde e de atenção em âmbar; as criadas na sala ficam neutras
+const POSITIVE_TAGS = ["Participativo", "Boa argumentação", "Liderança colaborativa", "Pontual", "Comunicação clara"];
+const ATTENTION_TAGS = ["Uso de celular/notebook fora de contexto", "Atraso", "Não participação"];
+const DEFAULT_SUGGESTIONS = [...POSITIVE_TAGS, ...ATTENTION_TAGS];
+
+function tagToneClass(tag: string): string {
+  const key = tag.toLowerCase();
+  if (POSITIVE_TAGS.some((t) => t.toLowerCase() === key)) {
+    return "border-success/40 bg-success-container text-on-success-container";
+  }
+  if (ATTENTION_TAGS.some((t) => t.toLowerCase() === key)) {
+    return "border-warning/40 bg-warning-container text-on-warning-container";
+  }
+  return "border-outline-strong bg-surface-high text-on-surface";
+}
 
 export function StudentTagsModal({
   isOpen,
@@ -125,24 +130,20 @@ export function StudentTagsModal({
 
         <div className="flex items-center gap-3 mb-2 pr-10">
           <div className="w-10 h-10 rounded-2xl bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
-            <MapPin size={22} />
+            <TagIcon size={22} />
           </div>
           <div>
             <h2 id="student-tags-title" className="text-xl font-bold text-on-surface leading-tight">
-              Tags de Observação
+              Marcações de {studentName}
             </h2>
             <p className="text-xs text-on-surface-variant font-medium">
-              Anotações formativas para <strong className="text-on-surface">{studentName}</strong>
+              Observações rápidas de comportamento e participação.
             </p>
           </div>
         </div>
 
-        <p className="text-xs text-on-surface-variant mb-4 mt-2">
-          Insira marcadores pedagógicos ou observações rápidas de comportamento e participação:
-        </p>
-
         {/* Input para nova tag */}
-        <div className="flex items-center gap-2 mb-4">
+        <div className="flex items-center gap-2 mb-4 mt-4">
           <div className="relative flex-1">
             <TagIcon size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" />
             <input
@@ -167,24 +168,24 @@ export function StudentTagsModal({
         {/* Tags Atuais do Aluno */}
         <div className="mb-4">
           <span className="text-xs font-semibold text-on-surface-variant mb-2 block">
-            Tags aplicadas ({tags.length}):
+            Aplicadas ({tags.length})
           </span>
           {tags.length === 0 ? (
             <p className="text-xs text-on-surface-variant italic py-2">
-              Nenhuma tag adicionada ainda.
+              Nenhuma marcação aplicada ainda.
             </p>
           ) : (
             <div className="flex flex-wrap gap-2 max-h-32 overflow-y-auto p-1">
               {tags.map((tag, idx) => (
                 <span
                   key={idx}
-                  className="inline-flex items-center gap-1.5 bg-primary-container text-on-primary-container text-xs font-semibold px-3 py-1.5 rounded-xl"
+                  className={`inline-flex items-center gap-1.5 border text-xs font-semibold px-3 py-1.5 rounded-xl ${tagToneClass(tag)}`}
                 >
-                  #{tag}
+                  {tag}
                   <button
                     type="button"
                     onClick={() => handleRemoveTag(idx)}
-                    aria-label={`Remover tag ${tag}`}
+                    aria-label={`Remover marcação ${tag}`}
                     className="hover:text-danger transition-colors cursor-pointer"
                   >
                     <X size={13} />
@@ -197,8 +198,8 @@ export function StudentTagsModal({
 
         {/* Sugestões Rápidas */}
         <div className="mb-6 pt-3 border-t border-outline">
-          <span className="text-xs font-semibold text-on-surface-variant uppercase tracking-wider mb-2 block">
-            Marcações rápidas da sala:
+          <span className="text-xs font-semibold text-on-surface-variant mb-2 block">
+            Marcações rápidas da sala
           </span>
           <div className="flex flex-wrap gap-2">
             {allSuggestions.map((suggestion) => {
@@ -212,7 +213,7 @@ export function StudentTagsModal({
                   className={`min-h-9 text-xs px-3 py-1.5 rounded-xl border transition-all cursor-pointer ${
                     alreadyHas
                       ? "border-outline text-on-surface-variant bg-surface-high opacity-50 cursor-not-allowed"
-                      : "border-outline-strong text-on-surface bg-surface-high hover:border-accent hover:bg-primary-container hover:text-on-primary-container"
+                      : `${tagToneClass(suggestion)} hover:brightness-110`
                   }`}
                 >
                   +{suggestion}
