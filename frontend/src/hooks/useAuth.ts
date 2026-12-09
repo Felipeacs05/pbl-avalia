@@ -59,7 +59,7 @@ export function useAuth() {
     if (typeof window !== 'undefined') {
       localStorage.removeItem('token');
       localStorage.removeItem('user');
-      router.push('/');
+      router.push('/login');
     }
   }
 

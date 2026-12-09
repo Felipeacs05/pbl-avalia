@@ -82,8 +82,8 @@ test.describe("[US01] Cadastro de Usuário (Foto Opcional)", () => {
       .filter({ hasText: /conta criada com sucesso! redirecionando\.\.\./i });
     await expect(successToast).toBeVisible();
 
-    // 6. Valida o redirecionamento automático para a tela de login ("/") após o cadastro
-    await expect(page).toHaveURL("/", { timeout: 10_000 });
+    // 6. Valida o redirecionamento automático para a tela de login ("/login") após o cadastro
+    await expect(page).toHaveURL("/login", { timeout: 10_000 });
   });
 
   test("[QA] Deve permitir cadastro com upload de foto de perfil válida (PNG) e exibir feedback visual de seleção", async ({
@@ -124,6 +124,6 @@ test.describe("[US01] Cadastro de Usuário (Foto Opcional)", () => {
 
     // Submete e aguarda redirecionamento para login
     await page.getByRole("button", { name: "Cadastrar" }).click();
-    await expect(page).toHaveURL("/", { timeout: 10_000 });
+    await expect(page).toHaveURL("/login", { timeout: 10_000 });
   });
 });

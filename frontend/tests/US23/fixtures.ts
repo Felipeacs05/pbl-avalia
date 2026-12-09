@@ -54,7 +54,7 @@ import { vi } from "vitest";
 // Rotas completas, como saem do front (caminho relativo reescrito pelo Next)
 export const PROFILE_ROUTE = /\/api\/v1\/users\/me\/profile$/;
 export const PASSWORD_ROUTE = /\/api\/v1\/users\/me\/password$/;
-export const LOGIN_PAGE = "/";
+export const LOGIN_PAGE = "/login";
 export const MAX_REDIRECT_DELAY_MS = 3000;
 
 export const MAX_PHOTO_BYTES = 5 * 1024 * 1024;

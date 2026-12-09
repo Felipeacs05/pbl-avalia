@@ -35,7 +35,7 @@ test.describe("[US02] Autenticação e Dashboard de Salas", () => {
     });
 
     // 1. Acessa a tela inicial de login
-    await page.goto("/");
+    await page.goto("/login");
     await expect(page.getByRole("heading", { name: "Acessar Conta" })).toBeVisible();
 
     // 2. Preenche os campos obrigatórios
@@ -70,7 +70,7 @@ test.describe("[US02] Autenticação e Dashboard de Salas", () => {
       });
     });
 
-    await page.goto("/");
+    await page.goto("/login");
 
     await page.getByLabel("E-mail").fill("usuario.errado@uefs.br");
     await page.getByLabel("Senha").fill("senhaIncorreta");

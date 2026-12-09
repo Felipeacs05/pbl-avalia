@@ -75,7 +75,7 @@ export function useRegistration() {
       showToast("Conta criada com sucesso! Redirecionando...", "success");
 
       setTimeout(() => {
-        router.push("/");
+        router.push("/login");
       }, 2000);
 
     } catch (error: unknown) {

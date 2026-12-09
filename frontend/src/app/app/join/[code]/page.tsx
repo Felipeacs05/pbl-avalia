@@ -36,7 +36,7 @@ export default function JoinByLinkPage() {
       if (typeof window !== "undefined") {
         localStorage.setItem("pendingJoinCode", rawCode);
       }
-      push(`/?joinCode=${rawCode}`);
+      push(`/login?joinCode=${rawCode}`);
       return;
     }
 
@@ -64,7 +64,7 @@ export default function JoinByLinkPage() {
             localStorage.removeItem("user");
             localStorage.setItem("pendingJoinCode", rawCode);
           }
-          push(`/?joinCode=${rawCode}`);
+          push(`/login?joinCode=${rawCode}`);
           return;
         }
 

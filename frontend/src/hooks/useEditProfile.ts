@@ -84,7 +84,7 @@ export function useEditProfile() {
         localStorage.removeItem("token");
         localStorage.removeItem("user");
         window.dispatchEvent(new Event(USER_STORAGE_EVENT));
-        router.push("/");
+        router.push("/login");
       }
     } finally {
       setIsSaving(false);

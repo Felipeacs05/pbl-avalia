@@ -205,7 +205,7 @@ describe("[US01] useRegistration", () => {
     });
   });
 
-  it("Deve exibir toast de sucesso e disparar router.push('/') após exatamente 2000 ms", async () => {
+  it("Deve exibir toast de sucesso e disparar router.push('/login') após exatamente 2000 ms", async () => {
     service.createAccount.mockResolvedValue(undefined);
     const { result } = renderHook(() => useRegistration());
 
@@ -232,12 +232,12 @@ describe("[US01] useRegistration", () => {
     });
     expect(mockPush).not.toHaveBeenCalled();
 
-    // Ao completar os 2000 ms, router.push("/") deve ser chamado
+    // Ao completar os 2000 ms, router.push("/login") deve ser chamado
     act(() => {
       vi.advanceTimersByTime(1);
     });
     expect(mockPush).toHaveBeenCalledTimes(1);
-    expect(mockPush).toHaveBeenCalledWith("/");
+    expect(mockPush).toHaveBeenCalledWith("/login");
   });
 
   it("Deve exibir a mensagem de erro específica da API quando response.data.message estiver presente", async () => {

@@ -13,8 +13,8 @@ import { expect, request as apiRequest, test, type APIRequestContext, type Page,
 
 // Páginas
 const PROFILE_PAGE = "/profile";
-// Login da US02 fica na raiz; comparar o caminho funciona com ou sem porta em E2E_BASE_URL
-const isLoginPage = (url: URL) => url.pathname === "/";
+// Login da US02 fica em /login; comparar o caminho funciona com ou sem porta em E2E_BASE_URL
+const isLoginPage = (url: URL) => url.pathname === "/login";
 const isProfilePage = (url: URL) => url.pathname === PROFILE_PAGE;
 
 // Rotas do backend
