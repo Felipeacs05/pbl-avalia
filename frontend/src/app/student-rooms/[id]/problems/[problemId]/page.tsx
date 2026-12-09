@@ -15,10 +15,12 @@ import { useEvaluationManager } from "../../../../../hooks/useEvaluationManager"
 import { isEvaluationTypeReleased } from "../../../../../types/evaluation";
 
 // Cores alternadas dos cards de sessão
+// No tema claro o primary-container é quase branco e deixava um brilho forte no canto do card:
+// lá o degradê termina num azul mais escuro
 const SESSION_GRADIENTS = [
-  "from-brand to-primary-container",
-  "from-brand to-primary-container",
-  "from-brand to-primary-container",
+  "from-brand to-primary-container in-data-[theme=light]:to-primary-hover",
+  "from-brand to-primary-container in-data-[theme=light]:to-primary-hover",
+  "from-brand to-primary-container in-data-[theme=light]:to-primary-hover",
 ];
 
 export default function StudentProblemSessionsPage() {
