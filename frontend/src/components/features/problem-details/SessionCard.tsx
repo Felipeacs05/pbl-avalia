@@ -67,7 +67,7 @@ export function SessionCard({
                 onEvaluate();
               }}
               aria-label={`Avaliar alunos da sessão ${session.displayDate}`}
-              title="Avaliar alunos"
+              title="Avaliar alunos da sessão"
               className="min-w-11 min-h-11 w-11 h-11 rounded-2xl lg:rounded-full bg-surface-high lg:bg-primary-container border border-outline lg:border-0 flex items-center justify-center text-on-surface lg:text-on-primary-container hover:bg-primary-container hover:text-accent lg:hover:brightness-110 active:scale-95 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <ClipboardCheck size={18} aria-hidden="true" />
@@ -80,8 +80,8 @@ export function SessionCard({
                 e.stopPropagation();
                 onExport();
               }}
-              aria-label={`Extrair relatório da sessão ${session.displayDate}`}
-              title="Extrair relatório da sessão"
+              aria-label={`Relatório da sessão ${session.displayDate}`}
+              title="Relatório da sessão"
               className="min-w-11 min-h-11 w-11 h-11 rounded-2xl lg:rounded-full bg-surface-high lg:bg-primary-container border border-outline lg:border-0 flex items-center justify-center text-on-surface lg:text-on-primary-container hover:bg-primary-container hover:text-accent lg:hover:brightness-110 active:scale-95 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <BarChart3 size={18} aria-hidden="true" />

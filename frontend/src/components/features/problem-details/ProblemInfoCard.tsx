@@ -9,6 +9,7 @@ interface ProblemInfoCardProps {
   description: string;
   onStartSession: () => void;
   isStartingSession: boolean;
+  startLabel?: string; // ex.: "Continuar sessão" quando já há uma sessão aberta
 }
 
 export function ProblemInfoCard({
@@ -16,6 +17,7 @@ export function ProblemInfoCard({
   description,
   onStartSession,
   isStartingSession,
+  startLabel,
 }: ProblemInfoCardProps) {
   return (
     <div className="bg-surface rounded-3xl shadow-sm border border-outline p-6 w-full">
@@ -37,7 +39,7 @@ export function ProblemInfoCard({
         <span className="w-8 h-8 rounded-full bg-on-primary/15 flex items-center justify-center group-hover:bg-on-primary/25 transition-colors">
           <Play size={16} className="text-on-primary fill-on-primary ml-0.5" />
         </span>
-        {isStartingSession ? "Iniciando..." : "Iniciar Sessão"}
+        {startLabel ?? (isStartingSession ? "Iniciando..." : "Iniciar sessão")}
       </button>
     </div>
   );

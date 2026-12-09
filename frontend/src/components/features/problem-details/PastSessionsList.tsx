@@ -22,7 +22,7 @@ export function PastSessionsList({
   return (
     <section className="w-full">
       <h2 className="text-lg font-bold text-on-surface text-center md:text-left mb-4 lg:mb-3.5">
-        Sessões Passadas
+        Sessões
       </h2>
 
       {sessions.length === 0 ? (
