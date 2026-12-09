@@ -110,9 +110,7 @@ export function BottomTabBar({
       className={`fixed bottom-0 left-0 right-0 lg:top-0 lg:right-auto lg:w-[264px] lg:h-dvh bg-surface/95 lg:bg-surface backdrop-blur-md lg:backdrop-blur-none border-t lg:border-t-0 lg:border-r border-outline ${topPaddingClass} pb-4 lg:pb-4 px-4 lg:px-3 z-50 ${visibilityClass} flex-col lg:gap-1.5 lg:justify-start`}
     >
       <div className="hidden lg:flex items-center gap-3 pt-2 px-5 pb-5 shrink-0">
-        <div className="w-10 h-10 rounded-[11px] bg-brand text-on-brand flex items-center justify-center shrink-0">
-          <AvaliaMark size={26} />
-        </div>
+        <AvaliaMark size={40} />
         <span className="text-2xl font-bold leading-none text-on-surface tracking-tight">Avalia</span>
       </div>
 

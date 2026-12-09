@@ -15,9 +15,7 @@ export default function LoginPage() {
     <main className="min-h-screen flex flex-col items-center justify-center bg-bg bg-[radial-gradient(ellipse_at_top,rgba(47,91,211,0.16),transparent_58%)] text-on-surface px-5 py-10 lg:bg-none lg:grid lg:grid-cols-[44%_1fr] lg:items-stretch lg:justify-stretch lg:p-0">
       <aside className="hidden lg:flex flex-col justify-center gap-8 bg-surface border-r border-outline p-12 xl:p-16">
         <div className="flex items-center gap-5" aria-hidden="true">
-          <div className="w-[88px] h-[88px] rounded-[25px] bg-brand text-on-brand flex items-center justify-center shrink-0">
-            <AvaliaMark size={54} />
-          </div>
+          <AvaliaMark size={88} />
           <span className="text-[64px] font-bold leading-none tracking-[-0.02em] text-on-surface">
             Avalia
           </span>
@@ -44,9 +42,7 @@ export default function LoginPage() {
       </aside>
 
       <div className="flex flex-col items-center text-center mb-7 lg:hidden">
-        <div className="w-16 h-16 rounded-[20px] bg-brand text-on-brand flex items-center justify-center shadow-lg shadow-brand/25 ring-1 ring-white/10">
-          <AvaliaMark size={40} />
-        </div>
+        <AvaliaMark size={64} className="shadow-lg shadow-brand/25 ring-1 ring-white/10" />
         <span className="text-[34px] font-bold leading-none tracking-[-0.03em] text-on-surface mt-3.5">
           Avalia
         </span>

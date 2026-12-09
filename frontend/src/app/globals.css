@@ -141,7 +141,7 @@
   --color-room-6: var(--avalia-room-6);
   --color-room-7: var(--avalia-room-7);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-mono: var(--font-jetbrains-mono);
 }
 
 body {
