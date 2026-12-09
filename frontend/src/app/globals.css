@@ -144,6 +144,22 @@
   --font-mono: var(--font-jetbrains-mono);
 }
 
+/* Abertura dos cards da avaliação entre pares: a altura cresce de 0 até o conteúdo e ele aparece */
+@theme {
+  --animate-expand: expand 250ms ease-out;
+
+  @keyframes expand {
+    from {
+      grid-template-rows: 0fr;
+      opacity: 0;
+    }
+    to {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+  }
+}
+
 body {
   background-color: var(--avalia-bg);
   color: var(--avalia-on-surface);

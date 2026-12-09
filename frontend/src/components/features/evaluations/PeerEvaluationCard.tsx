@@ -95,44 +95,49 @@ export function PeerEvaluationCard({
         </span>
       </button>
 
-      {/* Conteúdo do acordeão: só existe na tela quando o card está aberto */}
+      {/* Conteúdo do acordeão: só existe na tela quando o card está aberto.
+          O grid com animate-expand faz a altura crescer ao abrir (sem animação se o sistema pede menos movimento). */}
       {isExpanded && (
-        <div id={contentId} className="px-4 pb-4 flex flex-col gap-2">
-          {PEER_CRITERIA.map(({ key, label }) => {
-            const inputId = `peer-${peer.id}-${key}`;
-            return (
-              <div key={key} className="flex items-center justify-between gap-3 rounded-xl border border-outline px-3 py-2">
-                <label htmlFor={inputId} className="text-sm font-semibold text-on-surface">
-                  {label}
-                </label>
-                {/* Input numérico restrito: min/max/step limitam as setas do teclado, e o parseScore corrige o que for digitado fora da faixa. */}
-                <input
-                  id={inputId}
-                  type="number"
-                  inputMode="numeric"
-                  min={MIN_SCORE}
-                  max={MAX_SCORE}
-                  step={1}
-                  placeholder="-"
-                  value={scores[key] ?? ""}
-                  onChange={(e) => onScoreChange(key, parseScore(e.target.value))}
-                  disabled={disabled}
-                  aria-required="true"
-                  className="w-20 text-center border border-outline-strong rounded-lg py-1.5 text-sm font-semibold text-on-surface placeholder:text-on-surface-variant outline-none focus:border-outline-strong focus:ring-2 focus:ring-accent/15 disabled:bg-surface-high"
-                />
-              </div>
-            );
-          })}
+        <div id={contentId} className="grid animate-expand motion-reduce:animate-none">
+          <div className="min-h-0 overflow-hidden">
+            <div className="px-4 pb-4 flex flex-col gap-2">
+              {PEER_CRITERIA.map(({ key, label }) => {
+                const inputId = `peer-${peer.id}-${key}`;
+                return (
+                  <div key={key} className="flex items-center justify-between gap-3 rounded-xl border border-outline px-3 py-2">
+                    <label htmlFor={inputId} className="text-sm font-semibold text-on-surface">
+                      {label}
+                    </label>
+                    {/* Input numérico restrito: min/max/step limitam as setas do teclado, e o parseScore corrige o que for digitado fora da faixa. */}
+                    <input
+                      id={inputId}
+                      type="number"
+                      inputMode="numeric"
+                      min={MIN_SCORE}
+                      max={MAX_SCORE}
+                      step={1}
+                      placeholder="-"
+                      value={scores[key] ?? ""}
+                      onChange={(e) => onScoreChange(key, parseScore(e.target.value))}
+                      disabled={disabled}
+                      aria-required="true"
+                      className="w-20 text-center border border-outline-strong rounded-lg py-1.5 text-sm font-semibold text-on-surface placeholder:text-on-surface-variant outline-none focus:border-outline-strong focus:ring-2 focus:ring-accent/15 disabled:bg-surface-high"
+                    />
+                  </div>
+                );
+              })}
 
-          <textarea
-            value={comment}
-            onChange={(e) => onCommentChange(e.target.value)}
-            disabled={disabled}
-            aria-label={`Comentário sobre ${peer.name}`}
-            placeholder="Comentário (opcional)"
-            rows={2}
-            className="w-full mt-1 border border-outline rounded-xl px-3 py-2 text-xs placeholder:text-on-surface-variant outline-none focus:border-outline-strong resize-none"
-          />
+              <textarea
+                value={comment}
+                onChange={(e) => onCommentChange(e.target.value)}
+                disabled={disabled}
+                aria-label={`Comentário sobre ${peer.name}`}
+                placeholder="Comentário (opcional)"
+                rows={2}
+                className="w-full mt-1 border border-outline rounded-xl px-3 py-2 text-xs placeholder:text-on-surface-variant outline-none focus:border-outline-strong resize-none"
+              />
+            </div>
+          </div>
         </div>
       )}
     </div>
