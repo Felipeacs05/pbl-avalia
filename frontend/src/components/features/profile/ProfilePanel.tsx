@@ -58,14 +58,14 @@ export function ProfilePanel() {
         <div className="mb-4 lg:mb-0">
           <h2 className="text-lg font-bold text-on-surface">Sessão</h2>
           <p className="text-xs text-on-surface-variant mt-0.5">
-            Encerre sua sessão atual neste dispositivo.
+            Encerre sua sessão neste dispositivo.
           </p>
         </div>
 
         <button
           type="button"
           onClick={handleLogout}
-          className="w-full lg:w-auto min-h-12 lg:min-h-11 lg:h-11 flex items-center justify-center gap-2.5 px-5 py-3 lg:py-0 rounded-2xl lg:rounded-full border border-error/40 bg-error/10 text-error hover:bg-error/20 hover:border-error/60 text-sm font-semibold transition-colors cursor-pointer active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-error lg:shrink-0"
+          className="w-full lg:w-auto min-h-12 lg:min-h-11 lg:h-11 flex items-center justify-center gap-2.5 px-5 py-3 lg:py-0 rounded-2xl lg:rounded-full border border-danger-outline text-danger hover:bg-danger-container/40 text-sm font-semibold transition-colors cursor-pointer active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-danger lg:shrink-0"
         >
           <LogOut size={18} aria-hidden="true" />
           <span>Sair da conta</span>
